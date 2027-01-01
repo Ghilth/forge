@@ -135,9 +135,9 @@ rien à installer ; la voix part chez Google ou Microsoft), la dictée locale Wh
 ```
 ┌──────────────┬───────────────────────────────┬─────────────────────────┐
 │ Projet ▾     │ Conversation                  │ Ce que fait Claude      │
-│ mon-projet     │                               │ 📄 Lu  cours_service.py  │
+│ mon-projet     │                               │ 📄 Lu  panier.js         │
 │              │ Vous : corrige le bug du code│ 🔎 Cherché « promo »     │
-│ Historique   │ Claude : J'ai trouvé…         │ ▶ pytest -k quiz   ✓    │
+│ Historique   │ Claude : J'ai trouvé…         │ ▶ npm test         ✓    │
 │ • Bug panier │                               │ ✏️ panier.js             │
 │ • Cours PDF  │ ┌ Autoriser cette commande ? ┐│   - ancienne ligne      │
 │ + Nouvelle   │ │ git push origin develop    ││   + nouvelle ligne      │
