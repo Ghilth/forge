@@ -97,10 +97,10 @@ test('genreOutil : types des actions', () => {
 });
 
 test('phraseAction : présent, puis passé quand le résultat arrive', () => {
-  const lire = { nom: 'Read', entree: { file_path: 'C:\\p\\backend\\quiz_service.py' } };
-  assert.equal(texteDe(phraseAction(lire, false)), 'Je lis quiz_service.py');
-  assert.equal(texteDe(phraseAction(lire, true)), "J'ai lu quiz_service.py");
-  assert.ok(phraseAction(lire, false).some((m) => m.code && m.texte === 'quiz_service.py'));
+  const lire = { nom: 'Read', entree: { file_path: 'C:\\p\\backend\\panier.js' } };
+  assert.equal(texteDe(phraseAction(lire, false)), 'Je lis panier.js');
+  assert.equal(texteDe(phraseAction(lire, true)), "J'ai lu panier.js");
+  assert.ok(phraseAction(lire, false).some((m) => m.code && m.texte === 'panier.js'));
   assert.equal(texteDe(phraseAction({ nom: 'Edit', entree: { file_path: '/a/b.js' } }, false)), 'Je modifie b.js');
   assert.equal(texteDe(phraseAction({ nom: 'Write', entree: { file_path: '/a/b.js' } }, true)), "J'ai modifié b.js");
   assert.equal(texteDe(phraseAction({ nom: 'Bash', entree: { command: 'node -e "console.log(1)"' } }, false)), 'Je lance : node -e "console.log(1)"');

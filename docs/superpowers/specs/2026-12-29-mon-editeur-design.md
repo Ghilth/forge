@@ -138,7 +138,7 @@ rien à installer ; la voix part chez Google ou Microsoft), la dictée locale Wh
 │ mon-projet     │                               │ 📄 Lu  cours_service.py  │
 │              │ Vous : corrige le bug du quiz │ 🔎 Cherché « tirage »    │
 │ Historique   │ Claude : J'ai trouvé…         │ ▶ pytest -k quiz   ✓    │
-│ • Bug quiz   │                               │ ✏️ quiz_service.py       │
+│ • Bug panier │                               │ ✏️ panier.js             │
 │ • Cours PDF  │ ┌ Autoriser cette commande ? ┐│   - ancienne ligne      │
 │ + Nouvelle   │ │ git push origin develop    ││   + nouvelle ligne      │
 │              │ │ [Une fois][Toujours][Non]  ││                         │
