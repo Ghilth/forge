@@ -1,0 +1,112 @@
+/* FORGE — univers « Station spatiale » : tableau d'instruments calme, ambre et blanc, beaucoup d'air.
+ * Tout est sous :root[data-univers="station"] ; le socle commun des univers est dans page/univers.css. */
+
+/* ═════════════════════════ 3. STATION SPATIALE ═════════════════════════ */
+
+:root[data-univers="station"] {
+  --cadre: var(--border-strong);
+  --shadow-1: none;
+  --shadow-2: 0 1px 0 rgb(255 255 255 / .03) inset, 0 10px 30px -18px rgb(0 0 0 / .8);
+  --shadow-3: 0 30px 70px -24px rgb(0 0 0 / .85), 0 0 0 1px var(--border);
+  --hover: rgb(255 255 255 / .045);
+  --accent-soft: color-mix(in oklab, var(--accent) 12%, var(--surface));
+}
+/* Fond : anthracite, grille fine, horizon ambré à peine visible (statique : rien ne bouge) */
+:root[data-univers="station"] .fond-base { filter: none; background:
+  radial-gradient(80% 50% at 15% -10%, color-mix(in oklab, var(--glow) 9%, transparent), transparent 70%),
+  linear-gradient(180deg, #0f1114, #131619 60%, #0e1013); }
+:root[data-univers="station"] .fond-grille { display: block; }
+:root[data-univers="station"] .fond-grille i { position: absolute; inset: 0; display: block; opacity: .5;
+  background: repeating-linear-gradient(90deg, rgb(255 255 255 / .025) 0 1px, transparent 1px 64px), repeating-linear-gradient(0deg, rgb(255 255 255 / .025) 0 1px, transparent 1px 64px); }
+/* Panneaux : sobres, filets fins, étiquette de code */
+:root[data-univers="station"] :is(.laterale, .centre, .activite, .entete, .tiroir) { border-radius: 4px; border: 1px solid var(--border); background: color-mix(in oklab, var(--bg-elev-1) calc(var(--panel-opacity) * 100% + 10%), transparent); box-shadow: var(--shadow-2); }
+:root[data-univers="station"] :is(.laterale, .centre, .activite)::before { content: ""; position: absolute; left: 14px; right: 14px; top: 0; height: 1px; z-index: 2; background: linear-gradient(90deg, var(--glow) 0 28px, transparent 28px); pointer-events: none; }
+:root[data-univers="station"] .code-panneau { left: 50px; right: auto; top: -6px; padding: 0 6px; background: var(--bg-elev-1); color: var(--accent-text); letter-spacing: .16em; font-size: 10.5px; }
+:root[data-univers="station"] .entete .code-panneau { display: none; }
+:root[data-univers="station"] :is(.laterale, .centre, .activite) { overflow: visible; }
+:root[data-univers="station"] .laterale { overflow: hidden; } /* l'historique défile dedans */
+:root[data-univers="station"] .laterale .code-panneau { top: 3px; left: auto; right: 14px; background: transparent; }
+:root[data-univers="station"] .activite { overflow: hidden; }
+:root[data-univers="station"] .activite .code-panneau { top: 3px; left: auto; right: 14px; background: transparent; }
+:root[data-univers="station"] .centre .code-panneau { top: 3px; left: auto; right: 14px; background: transparent; }
+:root[data-univers="station"] .centre { overflow: hidden; }
+/* Typographie : condensée, petites capitales techniques */
+:root[data-univers="station"] :is(.ariane-titre, .activite-titre h2, .tiroir-entete h2) { text-transform: uppercase; letter-spacing: .1em; font-weight: 600; }
+:root[data-univers="station"] .ariane-titre { font-size: 1.08em; }
+:root[data-univers="station"] .activite-titre h2 { font-size: 1.02em; }
+:root[data-univers="station"] :is(.titre-section, .section-titre, .etiquette, .histo-groupe) { letter-spacing: .16em; font-size: .78em; font-weight: 600; text-transform: uppercase; }
+:root[data-univers="station"] .titre-section { color: var(--text-muted); display: flex; align-items: center; gap: 8px; }
+:root[data-univers="station"] .titre-section::after { content: ""; flex: 1; height: 1px; background: var(--border); }
+:root[data-univers="station"] :is(.btn, .segment button, .type, .risque, .pastille-statut, .badge, .msg-auteur, .travaille-titre) { letter-spacing: .1em; font-size: .92em; }
+:root[data-univers="station"] .btn { font-size: .98em; font-weight: 600; }
+:root[data-univers="station"] .ariane-projet { font-family: var(--font-label); text-transform: uppercase; letter-spacing: .12em; }
+/* Instruments */
+:root[data-univers="station"] .pastille-statut { border-radius: 2px; background: transparent; border: 1px solid color-mix(in oklab, currentColor 40%, transparent); }
+:root[data-univers="station"] .pastille-statut .puce { animation-duration: 2.4s !important; }
+:root[data-univers="station"] .lectures { gap: 0; }
+:root[data-univers="station"] .lect { padding: 0 14px; border-left: 1px solid var(--border); letter-spacing: .14em; }
+:root[data-univers="station"] .lect em { color: var(--text); }
+:root[data-univers="station"] .lect:first-child em { color: var(--accent-text); }
+:root[data-univers="station"] .btn { border-radius: 3px; }
+:root[data-univers="station"] .btn-primaire { box-shadow: inset 0 -2px 0 rgb(0 0 0 / .18); }
+:root[data-univers="station"] :is(.btn-secondaire, .btn-contour, .btn-perso) { background: rgb(255 255 255 / .03); border-color: var(--border-strong); color: var(--text); }
+:root[data-univers="station"] :is(.btn-secondaire, .btn-contour, .btn-perso):hover { border-color: var(--accent); }
+:root[data-univers="station"] :is(.icone-btn, .demo-btn, .segment, .segment button, .choix-projet select, .histo-item, .carte, .carte-claude, .bulle-vous, .composeur, .autor, .commande, .brut, .diff, .puce-piece, .suggestion, .travaille, kbd, .type, .badge, .risque, .res-icone, .statut, .note) { border-radius: 3px; }
+:root[data-univers="station"] :focus-visible { outline-color: var(--accent); box-shadow: 0 0 0 4px color-mix(in oklab, var(--accent) 25%, transparent); border-radius: 3px; }
+/* Latérale */
+:root[data-univers="station"] .logo { border-radius: 3px; background: transparent; border: 1px solid var(--accent); color: var(--accent); box-shadow: none; }
+:root[data-univers="station"] .marque-nom { font-family: var(--font-titre); text-transform: uppercase; letter-spacing: .14em; font-weight: 600; font-size: 1.12em; }
+:root[data-univers="station"] .histo-item[aria-current="true"] { background: rgb(255 255 255 / .05); border-color: var(--border); }
+:root[data-univers="station"] .histo-item[aria-current="true"]::before { left: 0; top: 8px; bottom: 8px; width: 2px; border-radius: 0; }
+:root[data-univers="station"] .badge-app { background: transparent; border: 1px solid color-mix(in oklab, var(--accent) 35%, transparent); }
+:root[data-univers="station"] .laterale-pied { font-family: var(--font-label); text-transform: uppercase; letter-spacing: .14em; }
+:root[data-univers="station"] .point-vert { animation: telemetrie 2.6s ease-in-out infinite; }
+@keyframes telemetrie { 50% { opacity: .35; } }
+/* Conversation : beaucoup d'air */
+:root[data-univers="station"] .fil-colonne { gap: var(--space-5); }
+:root[data-univers="station"] .carte-claude { background: var(--surface); border-color: var(--border); padding: var(--space-4) var(--space-5); border-left: 2px solid var(--accent); }
+:root[data-univers="station"] .bulle-vous { background: rgb(255 255 255 / .045); border-color: var(--border-strong); }
+:root[data-univers="station"] .avatar { border-radius: 3px; background: transparent; border: 1px solid var(--accent); color: var(--accent); }
+:root[data-univers="station"] .msg-auteur { text-transform: uppercase; letter-spacing: .14em; color: var(--text-muted); }
+:root[data-univers="station"] .msg-auteur::before { content: "CL-01 · "; color: var(--accent-text); }
+:root[data-univers="station"] .carte-claude li::marker { content: "— "; color: var(--accent-text); }
+:root[data-univers="station"] .travaille { background: rgb(255 255 255 / .03); border-color: var(--border); border-left: 2px solid var(--accent); }
+:root[data-univers="station"] .orbite span { border-top-color: var(--accent); animation-duration: 1.6s; }
+:root[data-univers="station"] .orbite span:nth-child(2) { border-top-color: var(--accent-2); animation-duration: 2.4s; }
+:root[data-univers="station"] .orbite::after { background: var(--accent); }
+/* Autorisation : barre d'en-tête ambre / rouge */
+:root[data-univers="station"] .autor { background: var(--surface); box-shadow: var(--shadow-2); border: 1px solid color-mix(in oklab, var(--risque) 45%, var(--border)); padding-top: 0; overflow: hidden; }
+:root[data-univers="station"] .autor-alerte { margin: 0 calc(var(--space-4) * -1); padding: 6px var(--space-4); background: color-mix(in oklab, var(--risque) 14%, transparent); border-bottom: 1px solid color-mix(in oklab, var(--risque) 35%, transparent); letter-spacing: .16em; font-size: .8em; }
+:root[data-univers="station"] .autor[data-risque="attention"] .autor-alerte { box-shadow: inset 6px 0 0 var(--danger); background: linear-gradient(90deg, color-mix(in oklab, var(--danger) 20%, transparent), color-mix(in oklab, var(--danger) 8%, transparent)); }
+:root[data-univers="station"] .autor[data-risque="attention"]::after { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 6px; background: repeating-linear-gradient(-45deg, var(--danger) 0 6px, transparent 6px 12px); pointer-events: none; }
+/* Composeur */
+:root[data-univers="station"] .composeur { background: var(--surface); border-color: var(--border-strong); }
+:root[data-univers="station"] .composeur:focus-within { border-color: var(--accent); box-shadow: var(--shadow-3), 0 0 0 3px color-mix(in oklab, var(--accent) 16%, transparent); }
+:root[data-univers="station"] .micro.ecoute { border-radius: 50%; }
+:root[data-univers="station"] .micro-anneau i { background: var(--accent); box-shadow: none; }
+/* Activité : télémétrie */
+:root[data-univers="station"] .segment button[aria-checked="true"] { background: rgb(255 255 255 / .06); box-shadow: inset 0 -2px 0 var(--accent); }
+:root[data-univers="station"] .carte { background: var(--surface); }
+:root[data-univers="station"] .carte[data-statut="cours"] { border-color: color-mix(in oklab, var(--accent) 55%, var(--border)); box-shadow: inset 2px 0 0 var(--accent); }
+:root[data-univers="station"] .res-icone { background: transparent; border: 1px solid color-mix(in oklab, var(--k) 45%, transparent); }
+:root[data-univers="station"] .type { background: transparent; border: 1px solid color-mix(in oklab, var(--k) 40%, transparent); }
+:root[data-univers="station"] .statut-ok { background: transparent; border: 1px solid color-mix(in oklab, var(--success) 50%, transparent); }
+:root[data-univers="station"] .jauge { gap: 0; }
+:root[data-univers="station"] .jauge i { width: 12px; height: 3px; margin-right: 2px; background: var(--border-strong); }
+:root[data-univers="station"] .jauge i.plein { background: var(--accent); box-shadow: none; }
+:root[data-univers="station"] .reticule-cadre { --q: 8px; --e: 1px; filter: none; }
+:root[data-univers="station"] .reticule-cadre::before, :root[data-univers="station"] .reticule-cadre::after { display: none; }
+/* Vide */
+:root[data-univers="station"] .vide-logo { border-radius: 50%; width: 72px; height: 72px; background: transparent; border: 1px solid var(--accent); color: var(--accent); box-shadow: 0 0 0 8px rgb(255 255 255 / .02), 0 0 0 9px var(--border); animation: none; }
+:root[data-univers="station"] .vide h2 { text-transform: uppercase; letter-spacing: .08em; font-weight: 600; font-size: 1.5em; line-height: 1.25; }
+:root[data-univers="station"] .vide-sous { font-family: var(--font-ui); letter-spacing: 0; }
+:root[data-univers="station"] .suggestion { background: var(--surface); }
+:root[data-univers="station"] .suggestion:hover { transform: none; border-color: var(--accent); box-shadow: none; }
+/* Tiroir */
+:root[data-univers="station"] .section-titre svg.ic { color: var(--accent-text); }
+:root[data-univers="station"] :is(.preset, .tuile, .carte-univers, .mes-themes li, .select) { border-radius: 3px; }
+:root[data-univers="station"] .celeb-onde { display: none; }
+:root[data-univers="station"] .celeb-barre { display: block; width: 420px; height: 1px; background: var(--accent); transform-origin: left; }
+:root[data-univers="station"] .celebration.joue .celeb-barre { animation: trait .6s var(--ease) both; }
+@keyframes trait { from { transform: scaleX(0); } }
+:root[data-univers="station"] .celeb-titre { letter-spacing: .3em; font-weight: 600; font-size: 24px; text-shadow: none; }

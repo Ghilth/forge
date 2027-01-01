@@ -1,0 +1,15 @@
+node_modules/
+.superpowers/
+
+# Jamais publiés : journaux, secrets, données locales, fichiers temporaires
+*.log
+*.log.1
+.env
+.env.*
+*.tmp
+donnees/
+mon-editeur/
+forge-donnees/
+Thumbs.db
+desktop.ini
+.DS_Store

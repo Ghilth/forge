@@ -1,0 +1,182 @@
+/* FORGE — univers « Afrofuturisme béninois » : la technologie rencontre l'héritage du Danxomè.
+ * Nuit d'indigo, bronze, cuivre, or et terre cuite, lumière turquoise des circuits. Motifs ORIGINAUX (triangles en
+ * dents de scie, losanges à degrés, bandes) dans l'esprit des bas-reliefs des palais d'Abomey et des tentures
+ * appliquées : silhouettes plates et franches, bordures géométriques — aucun symbole repris. L'avatar de Claude est
+ * une étincelle de forge au-dessus d'une barre de fer.
+ * Tout est sous :root[data-univers="afrofutur"] ; le socle commun des univers est dans page/univers.css. */
+
+:root[data-univers="afrofutur"] {
+  --bronze: #c48446;
+  --cuivre: #dc9158;
+  --or: #f2b544;
+  --terre: #d2603a;
+  --cadre: color-mix(in oklab, var(--bronze) 62%, transparent);
+  --cadre-doux: color-mix(in oklab, var(--bronze) 32%, transparent);
+  --border: color-mix(in oklab, var(--bronze) 26%, var(--bg-elev-2));
+  --shadow-1: none;
+  --shadow-2: 0 14px 34px -20px rgb(0 0 0 / .9);
+  --shadow-3: 0 0 0 1px var(--cadre), 0 30px 70px -24px rgb(0 0 0 / .9);
+  --hover: color-mix(in oklab, var(--or) 9%, transparent);
+  --accent-soft: color-mix(in oklab, var(--glow) 14%, var(--surface));
+  /* Bande d'appliqué : dents de scie or / terre cuite (motif original) */
+  --bande: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='8'%3E%3Cpath d='M0 8 6 0 12 8Z' fill='%23f2b544'/%3E%3Cpath d='M12 8 18 0 24 8Z' fill='%23d2603a'/%3E%3C/svg%3E");
+  --bande-danger: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='8'%3E%3Cpath d='M0 8 5 0 10 8Z' fill='%23ff6b57'/%3E%3Cpath d='M10 8 15 0 20 8Z' fill='%23ffb199'/%3E%3C/svg%3E");
+  /* Étincelle de forge : rayons d'étoile au-dessus d'une barre de fer */
+  --etincelle: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 1.5 13.6 8.4 20.5 10 13.6 11.6 12 18.5 10.4 11.6 3.5 10 10.4 8.4Z'/%3E%3Cpath d='M18.6 3.2 19.3 5 21 5.6 19.3 6.3 18.6 8 17.9 6.3 16.2 5.6 17.9 5Z'/%3E%3Cpath d='M5.2 14.5 5.8 15.9 7.2 16.5 5.8 17.1 5.2 18.5 4.6 17.1 3.2 16.5 4.6 15.9Z'/%3E%3Crect x='6' y='20.2' width='12' height='2.6' rx='.6'/%3E%3C/svg%3E");
+  --losanges: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='56'%3E%3Cg fill='none' stroke='%23c48446' stroke-width='1'%3E%3Cpath d='M28 6 50 28 28 50 6 28Z'/%3E%3Cpath d='M28 16 40 28 28 40 16 28Z'/%3E%3C/g%3E%3Ccircle cx='28' cy='28' r='2' fill='%23f2b544'/%3E%3C/svg%3E");
+}
+
+/* ───────── Fond : nuit d'indigo, halo turquoise en haut, braise de cuivre en bas, treillis de losanges ───────── */
+:root[data-univers="afrofutur"] .fond-base { filter: none; background:
+  radial-gradient(70% 55% at 50% -12%, color-mix(in oklab, var(--glow) 18%, transparent), transparent 70%),
+  radial-gradient(60% 45% at 85% 112%, rgb(220 145 88 / .22), transparent 70%),
+  radial-gradient(50% 40% at 8% 105%, rgb(210 96 58 / .16), transparent 70%),
+  linear-gradient(180deg, #0c0a22, #100d2e 55%, #0c0a20); }
+:root[data-univers="afrofutur"] .fond-grille { display: block; }
+:root[data-univers="afrofutur"] .fond-grille i { position: absolute; inset: 0; display: block; opacity: .07; background: var(--losanges) 0 0 / 56px 56px;
+  mask-image: radial-gradient(ellipse 80% 70% at 50% 40%, #000 20%, transparent 85%); -webkit-mask-image: radial-gradient(ellipse 80% 70% at 50% 40%, #000 20%, transparent 85%); }
+
+/* ───────── Panneaux : cadre de bronze, filet d'or intérieur, bande d'appliqué en tête ───────── */
+:root[data-univers="afrofutur"] :is(.laterale, .centre, .activite, .entete, .tiroir) {
+  border-radius: 4px; border: 1px solid var(--cadre);
+  background: linear-gradient(180deg, color-mix(in oklab, var(--bronze) 6%, transparent), transparent 120px), var(--panel-bg);
+  box-shadow: inset 0 0 0 3px color-mix(in oklab, var(--bg) 70%, transparent), inset 0 0 0 4px color-mix(in oklab, var(--or) 16%, transparent), var(--shadow-2);
+}
+:root[data-univers="afrofutur"] :is(.laterale, .centre, .activite)::after {
+  content: ""; position: absolute; left: 14px; right: 14px; top: 4px; height: 6px; z-index: 2; pointer-events: none; opacity: .9;
+  background: var(--bande) 0 0 / 18px 6px repeat-x;
+  mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent); -webkit-mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent);
+}
+:root[data-univers="afrofutur"] .centre { overflow: hidden; }
+:root[data-univers="afrofutur"] :is(.activite, .centre) .code-panneau { display: none; }
+:root[data-univers="afrofutur"] .code-panneau { top: 12px; color: var(--accent-2); letter-spacing: .22em; font-size: 9.5px; }
+:root[data-univers="afrofutur"] .entete { background: linear-gradient(90deg, color-mix(in oklab, var(--or) 7%, transparent), transparent 35%, transparent 65%, color-mix(in oklab, var(--glow) 7%, transparent)), var(--panel-bg); }
+:root[data-univers="afrofutur"] .entete::after { content: ""; position: absolute; left: 30%; right: 30%; bottom: -1px; height: 3px; background: linear-gradient(90deg, transparent, var(--or), var(--terre), var(--or), transparent); opacity: .75; pointer-events: none; }
+
+/* ───────── Typographie ───────── */
+:root[data-univers="afrofutur"] .ariane-titre { font-size: .9em; font-weight: 600; letter-spacing: .02em; }
+:root[data-univers="afrofutur"] .ariane-projet { text-transform: uppercase; letter-spacing: .14em; font-size: .78em; }
+:root[data-univers="afrofutur"] .marque-nom { font-weight: 800; letter-spacing: .12em; font-size: 1em; color: var(--text); }
+:root[data-univers="afrofutur"] .titre-section { color: var(--accent-2); letter-spacing: .2em; font-size: .72em; display: flex; align-items: center; gap: 8px; }
+:root[data-univers="afrofutur"] .titre-section::before { content: ""; width: 7px; height: 7px; background: var(--terre); transform: rotate(45deg); flex: none; }
+:root[data-univers="afrofutur"] .titre-section::after { content: ""; flex: 1; height: 1px; background: linear-gradient(90deg, var(--cadre), transparent); }
+:root[data-univers="afrofutur"] :is(.histo-groupe, .laterale-pied) { letter-spacing: .16em; font-size: .72em; }
+:root[data-univers="afrofutur"] :is(.btn, .segment button, .type, .risque, .pastille-statut, .badge, .msg-auteur, .travaille-titre) { letter-spacing: .1em; }
+
+/* ───────── Pastille d'état : un losange étiré, la puce en losange ───────── */
+:root[data-univers="afrofutur"] .pastille-statut { border-radius: 0; height: 26px; padding: 0 18px; font-size: .74em; background: color-mix(in oklab, currentColor 13%, transparent);
+  clip-path: polygon(10px 0, calc(100% - 10px) 0, 100% 50%, calc(100% - 10px) 100%, 10px 100%, 0 50%); }
+:root[data-univers="afrofutur"] .pastille-statut .puce { border-radius: 0; transform: rotate(45deg); width: 7px; height: 7px; }
+
+/* ───────── Boutons : plaque d'or et d'appliqué ───────── */
+:root[data-univers="afrofutur"] .btn { border-radius: 3px; font-weight: 650; font-size: .9em; }
+:root[data-univers="afrofutur"] .btn-primaire { background: linear-gradient(180deg, color-mix(in oklab, var(--accent) 88%, #fff), var(--accent)); color: var(--on-accent); box-shadow: inset 0 -3px 0 rgb(0 0 0 / .22), 0 0 0 1px color-mix(in oklab, var(--or) 55%, transparent), 0 6px 18px -8px var(--accent-glow); }
+:root[data-univers="afrofutur"] .btn-primaire:hover { filter: brightness(1.07); }
+:root[data-univers="afrofutur"] :is(.btn-secondaire, .btn-contour, .btn-perso) { background: color-mix(in oklab, var(--bronze) 10%, transparent); border: 1px solid var(--cadre); color: var(--text); }
+:root[data-univers="afrofutur"] :is(.btn-secondaire, .btn-contour, .btn-perso):hover { border-color: var(--or); background: color-mix(in oklab, var(--or) 14%, transparent); }
+:root[data-univers="afrofutur"] .btn-danger { background: var(--danger); color: var(--on-danger); }
+:root[data-univers="afrofutur"] :is(.icone-btn, .demo-btn, .segment, .segment button, .choix-projet select, .histo-item, .carte, .bulle-vous, .composeur, .commande, .brut, .diff, .puce-piece, .suggestion, kbd, .type, .badge, .risque, .res-icone, .note, .preset, .tuile, .carte-univers, .mes-themes li, .select) { border-radius: 3px; }
+:root[data-univers="afrofutur"] :focus-visible { outline-color: var(--accent); box-shadow: 0 0 0 4px color-mix(in oklab, var(--accent) 26%, transparent); border-radius: 3px; }
+
+/* ───────── Barre latérale ───────── */
+:root[data-univers="afrofutur"] .logo { position: relative; border-radius: 0; background: none; box-shadow: none; color: var(--or); }
+:root[data-univers="afrofutur"] .logo::before { content: ""; position: absolute; inset: 1px; transform: rotate(45deg); border: 1px solid var(--cadre); background: color-mix(in oklab, var(--bronze) 18%, transparent); }
+:root[data-univers="afrofutur"] .logo svg.ic { display: none; }
+:root[data-univers="afrofutur"] .logo::after { content: ""; position: relative; width: 20px; height: 20px; background: linear-gradient(160deg, #ffe08a, var(--or) 45%, var(--cuivre)); -webkit-mask: var(--etincelle) center / contain no-repeat; mask: var(--etincelle) center / contain no-repeat; }
+:root[data-univers="afrofutur"] .histo-item[aria-current="true"] { background: linear-gradient(90deg, color-mix(in oklab, var(--or) 16%, transparent), transparent); border-color: var(--cadre-doux); }
+:root[data-univers="afrofutur"] .histo-item[aria-current="true"]::before { border-radius: 0; width: 3px; left: 0; top: 0; bottom: 0; background: linear-gradient(180deg, var(--or), var(--terre)); }
+:root[data-univers="afrofutur"] .badge-app { background: color-mix(in oklab, var(--or) 14%, transparent); color: var(--accent-text); border: 1px solid color-mix(in oklab, var(--or) 35%, transparent); }
+:root[data-univers="afrofutur"] .point-vert { border-radius: 0; transform: rotate(45deg); }
+:root[data-univers="afrofutur"] .choix-projet select, :root[data-univers="afrofutur"] .ajout-form input { border-color: var(--cadre-doux); background: color-mix(in oklab, var(--bronze) 7%, var(--bg-elev-1)); }
+
+/* ───────── Conversation ───────── */
+:root[data-univers="afrofutur"] .avatar { position: relative; width: 32px; height: 32px; border-radius: 0; background: none; box-shadow: none; }
+:root[data-univers="afrofutur"] .avatar::before { content: ""; position: absolute; inset: 3px; transform: rotate(45deg); border: 1px solid var(--cadre); background: radial-gradient(circle, color-mix(in oklab, var(--cuivre) 40%, var(--bg)), var(--bg) 75%); }
+:root[data-univers="afrofutur"] .avatar svg.ic { display: none; }
+:root[data-univers="afrofutur"] .avatar::after { content: ""; position: relative; width: 20px; height: 20px; background: linear-gradient(160deg, #ffe7a3, var(--or) 40%, var(--cuivre)); -webkit-mask: var(--etincelle) center / contain no-repeat; mask: var(--etincelle) center / contain no-repeat; filter: drop-shadow(0 0 4px rgb(242 181 68 / .55)); }
+:root[data-univers="afrofutur"] .brouillon .avatar::after { animation: etincelle-forge 1.8s ease-in-out infinite; }
+@keyframes etincelle-forge { 50% { transform: scale(1.12) rotate(8deg); filter: drop-shadow(0 0 9px rgb(242 181 68 / .85)); } }
+:root[data-univers="afrofutur"] .msg-auteur { color: var(--accent-2); letter-spacing: .18em; font-size: .74em; }
+:root[data-univers="afrofutur"] .msg-auteur .msg-heure { color: var(--text-muted); }
+:root[data-univers="afrofutur"] .carte-claude { border-radius: 2px 14px 2px 14px; border: 1px solid var(--cadre-doux); border-left: 3px solid var(--or);
+  background: linear-gradient(180deg, color-mix(in oklab, var(--bronze) 9%, var(--surface)), var(--surface)); }
+:root[data-univers="afrofutur"] .bulle-vous { border-radius: 14px 2px 14px 2px; background: color-mix(in oklab, var(--glow) 12%, var(--bg-elev-1)); border-color: color-mix(in oklab, var(--glow) 35%, transparent); }
+:root[data-univers="afrofutur"] .carte-claude li::marker { content: "◆ "; color: var(--terre); font-size: .8em; }
+:root[data-univers="afrofutur"] .carte-claude code, :root[data-univers="afrofutur"] .bulle-vous code { border-radius: 3px; border-color: var(--cadre-doux); background: color-mix(in oklab, var(--bronze) 8%, var(--code-bg)); }
+:root[data-univers="afrofutur"] .curseur { background: var(--or); border-radius: 0; }
+
+/* Claude travaille : un losange de bronze qui tourne lentement autour de l'étincelle */
+:root[data-univers="afrofutur"] .travaille { border-radius: 3px; border: 1px solid var(--cadre-doux); background: linear-gradient(90deg, color-mix(in oklab, var(--or) 12%, transparent), transparent); }
+:root[data-univers="afrofutur"] .travaille-titre { color: var(--accent-2); }
+:root[data-univers="afrofutur"] .orbite { width: 34px; height: 34px; }
+:root[data-univers="afrofutur"] .orbite span { border-radius: 0; border: 2px solid var(--or); border-right-color: transparent; border-left-color: var(--terre); animation-duration: 2.4s; }
+:root[data-univers="afrofutur"] .orbite span:nth-child(2) { inset: 7px; border: 1px solid var(--glow); border-top-color: transparent; animation-duration: 3.2s; }
+:root[data-univers="afrofutur"] .orbite::after { inset: 13px; border-radius: 0; transform: rotate(45deg); background: var(--or); box-shadow: 0 0 10px var(--or); }
+
+/* ───────── Autorisations : plaque de bronze ; « Attention » en terre rouge avec sa bande de dents ───────── */
+:root[data-univers="afrofutur"] .autor { border-radius: 3px; border: 1px solid color-mix(in oklab, var(--risque) 55%, var(--bronze)); background: linear-gradient(180deg, color-mix(in oklab, var(--risque) 10%, var(--surface)), var(--surface)); box-shadow: var(--shadow-2); }
+:root[data-univers="afrofutur"] .autor-icone { border-radius: 0; clip-path: polygon(50% 0, 100% 50%, 50% 100%, 0 50%); }
+:root[data-univers="afrofutur"] .autor-alerte { letter-spacing: .18em; }
+:root[data-univers="afrofutur"] .commande { border-color: var(--cadre-doux); }
+:root[data-univers="afrofutur"] .autor[data-risque="attention"] { border: 2px solid var(--danger); padding-top: calc(var(--space-4) + 10px); }
+:root[data-univers="afrofutur"] .autor[data-risque="attention"]::after { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 9px; background: var(--bande-danger) 0 0 / 20px 9px repeat-x; pointer-events: none; }
+:root[data-univers="afrofutur"] .autor[data-risque="attention"]:not(.close) { box-shadow: inset 0 0 50px -14px color-mix(in oklab, var(--danger) 60%, transparent), var(--shadow-2); }
+:root[data-univers="afrofutur"] .autor.close::after { opacity: .35; }
+
+/* ───────── Composeur : cadre de bronze, bande d'appliqué au-dessus ───────── */
+:root[data-univers="afrofutur"] .composeur { border: 1px solid var(--cadre); background: color-mix(in oklab, var(--bronze) 6%, var(--surface)); }
+:root[data-univers="afrofutur"] .composeur::before { content: ""; position: absolute; left: 18px; right: 18px; top: -4px; height: 6px; background: var(--bande) 0 0 / 18px 6px repeat-x; opacity: .85; pointer-events: none; }
+:root[data-univers="afrofutur"] .composeur:focus-within { border-color: var(--accent); box-shadow: 0 0 0 3px color-mix(in oklab, var(--accent) 20%, transparent), 0 0 30px -10px var(--accent-glow); }
+:root[data-univers="afrofutur"] kbd { border-color: var(--cadre-doux); background: color-mix(in oklab, var(--bronze) 10%, transparent); }
+:root[data-univers="afrofutur"] .micro.ecoute { border-radius: 50%; }
+
+/* ───────── Activité ───────── */
+:root[data-univers="afrofutur"] .activite-titre h2 { font-size: .92em; font-weight: 700; letter-spacing: .04em; }
+:root[data-univers="afrofutur"] .segment { border-color: var(--cadre-doux); background: color-mix(in oklab, var(--bronze) 6%, transparent); }
+:root[data-univers="afrofutur"] .segment button[aria-checked="true"] { background: color-mix(in oklab, var(--or) 18%, transparent); color: var(--text); box-shadow: inset 0 -2px 0 var(--or); }
+:root[data-univers="afrofutur"] .carte { border-color: var(--cadre-doux); background: color-mix(in oklab, var(--bronze) 5%, var(--surface)); }
+:root[data-univers="afrofutur"] .carte[data-statut="cours"] { border-color: var(--or); box-shadow: inset 3px 0 0 var(--or); }
+:root[data-univers="afrofutur"] .res-icone { border-radius: 0; clip-path: polygon(50% 0, 100% 50%, 50% 100%, 0 50%); }
+:root[data-univers="afrofutur"] .type { background: transparent; border: 1px solid color-mix(in oklab, var(--k) 45%, transparent); }
+:root[data-univers="afrofutur"] .statut { border-radius: 0; transform: rotate(45deg); width: 18px; height: 18px; margin: 5px 2px 0; }
+:root[data-univers="afrofutur"] .statut svg.ic { transform: rotate(-45deg); }
+:root[data-univers="afrofutur"] .statut-cours { transform: none; }
+:root[data-univers="afrofutur"] .jauge i { width: 10px; height: 6px; clip-path: polygon(0 100%, 50% 0, 100% 100%); background: color-mix(in oklab, var(--or) 22%, transparent); }
+:root[data-univers="afrofutur"] .jauge i.plein { background: var(--or); box-shadow: none; }
+:root[data-univers="afrofutur"] .jauge i:nth-child(even).plein { background: var(--terre); }
+:root[data-univers="afrofutur"] .jauge b { color: var(--accent-2); }
+:root[data-univers="afrofutur"] .reticule-cadre { --q: 10px; }
+
+/* ───────── Accueil : étincelle dans un losange de bronze, ouvrages proposés ───────── */
+:root[data-univers="afrofutur"] .vide-logo { position: relative; width: 92px; height: 92px; border-radius: 0; background: none; box-shadow: none; animation: none; }
+:root[data-univers="afrofutur"] .vide-logo::before { content: ""; position: absolute; inset: 12px; transform: rotate(45deg); border: 2px solid var(--bronze);
+  background: radial-gradient(circle, color-mix(in oklab, var(--cuivre) 34%, transparent), transparent 70%); box-shadow: 0 0 0 6px color-mix(in oklab, var(--bg) 60%, transparent), 0 0 0 7px var(--cadre-doux); }
+:root[data-univers="afrofutur"] .vide-logo svg.ic { display: none; }
+:root[data-univers="afrofutur"] .vide-logo::after { content: ""; position: relative; width: 44px; height: 44px; background: linear-gradient(160deg, #ffe7a3, var(--or) 40%, var(--cuivre)); -webkit-mask: var(--etincelle) center / contain no-repeat; mask: var(--etincelle) center / contain no-repeat; filter: drop-shadow(0 0 10px rgb(242 181 68 / .6)); }
+:root[data-univers="afrofutur"] .vide-anneaux { display: block; position: absolute; inset: -22px; border-radius: 50%; pointer-events: none;
+  background: repeating-conic-gradient(from 0deg, var(--or) 0 4deg, transparent 4deg 11.25deg, var(--terre) 11.25deg 15.25deg, transparent 15.25deg 22.5deg);
+  -webkit-mask: radial-gradient(circle, transparent 64%, #000 65% 70%, transparent 71%); mask: radial-gradient(circle, transparent 64%, #000 65% 70%, transparent 71%); opacity: .55; animation: tourne 90s linear infinite; }
+:root[data-univers="afrofutur"] .vide h2 { font-size: 1.36em; font-weight: 700; letter-spacing: .01em; line-height: 1.3; }
+:root[data-univers="afrofutur"] .vide-sous { font-family: var(--font-ui); color: var(--accent-2) !important; font-weight: 500; letter-spacing: .01em; }
+:root[data-univers="afrofutur"] .suggestion { border: 1px solid var(--cadre-doux); background: linear-gradient(180deg, color-mix(in oklab, var(--bronze) 9%, var(--surface)), var(--surface)); padding-top: calc(var(--space-3) + 6px); overflow: hidden; }
+:root[data-univers="afrofutur"] .suggestion::after { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 5px; background: var(--bande) 0 0 / 15px 5px repeat-x; opacity: .8; }
+:root[data-univers="afrofutur"] .suggestion:hover { transform: translateY(-2px); border-color: var(--or); box-shadow: 0 10px 26px -14px rgb(242 181 68 / .5); }
+:root[data-univers="afrofutur"] .suggestion svg.ic { color: var(--accent-2); }
+:root[data-univers="afrofutur"] .brief { color: var(--accent-2); letter-spacing: .24em; }
+
+/* ───────── Tiroir et palette ───────── */
+:root[data-univers="afrofutur"] .tiroir-entete h2 { font-size: 1em; font-weight: 700; letter-spacing: .04em; }
+:root[data-univers="afrofutur"] .section-titre { letter-spacing: .18em; color: var(--accent-2); }
+:root[data-univers="afrofutur"] .section-titre svg.ic { color: var(--terre); }
+:root[data-univers="afrofutur"] .carte-univers { border-color: var(--cadre-doux); }
+:root[data-univers="afrofutur"] .palette { border-radius: 4px; border-color: var(--cadre); box-shadow: inset 0 0 0 3px var(--bg-elev-1), inset 0 0 0 4px color-mix(in oklab, var(--or) 18%, transparent), 0 24px 60px -16px rgb(0 0 0 / .85); }
+:root[data-univers="afrofutur"] .palette-option[aria-selected="true"] { background: color-mix(in oklab, var(--or) 16%, var(--bg-elev-1)); box-shadow: inset 3px 0 0 var(--or); }
+:root[data-univers="afrofutur"] .invite-sons { border-color: var(--cadre); }
+
+/* ───────── Célébration : une onde de motif doré qui s'élargit ───────── */
+:root[data-univers="afrofutur"] .celeb-onde { border: 0; background: repeating-conic-gradient(from 0deg, var(--or) 0 5deg, transparent 5deg 15deg, var(--terre) 15deg 20deg, transparent 20deg 30deg);
+  -webkit-mask: radial-gradient(circle, transparent 60%, #000 61% 69%, transparent 70%); mask: radial-gradient(circle, transparent 60%, #000 61% 69%, transparent 70%); }
+:root[data-univers="afrofutur"] .celeb-titre { font-size: 24px; letter-spacing: .1em; color: var(--text); text-shadow: 0 0 18px rgb(242 181 68 / .5); background: var(--bg); padding: 6px 22px; border-top: 2px solid var(--or); border-bottom: 2px solid var(--terre); }
+:root[data-univers="afrofutur"] .celeb-sous { color: var(--accent-2); }
+:root[data-univers="afrofutur"] .boot-anneau i { border-radius: 0; border-top-color: var(--or); border-right-color: var(--terre); }
+:root[data-univers="afrofutur"] .boot-titre { letter-spacing: .14em; }

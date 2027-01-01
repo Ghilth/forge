@@ -1,0 +1,10 @@
+/* Carte de l'univers dans Personnaliser (chargée à l'ouverture du tiroir). */
+.carte-univers-nom[data-police="station"] { font-family: "GZ Barlow Condensed", var(--font-ui); letter-spacing: .12em; text-transform: uppercase; font-weight: 600; font-size: 1.02em; }
+[data-apercu="station"] { background: linear-gradient(180deg, #16191d, #0f1114); border: 1px solid #2e333a; }
+[data-apercu="station"] .ap-regle { left: 10px; right: 10px; top: 10px; height: 6px; background: repeating-linear-gradient(90deg, #3a4048 0 1px, transparent 1px 6px), linear-gradient(90deg, #ffb020 0 22px, transparent 22px) top / 100% 1px no-repeat; }
+[data-apercu="station"] .ap-code { left: 10px; top: 22px; font-family: "GZ Barlow Condensed", sans-serif; font-weight: 600; font-size: 13px; letter-spacing: .16em; color: #ffb020; }
+[data-apercu="station"] .ap-valeur { left: 10px; top: 40px; font-family: "GZ Barlow Condensed", sans-serif; font-weight: 600; font-size: 10px; letter-spacing: .18em; color: #eceff2; }
+[data-apercu="station"] .ap-points { right: 10px; top: 25px; display: flex; gap: 4px; }
+[data-apercu="station"] .ap-points b { width: 6px; height: 6px; border-radius: 50%; background: #72d69e; }
+[data-apercu="station"] .ap-points b.eteint { background: #3a4048; }
+[data-apercu="station"] .ap-trait { left: 10px; right: 10px; bottom: 10px; height: 1px; background: #2e333a; }

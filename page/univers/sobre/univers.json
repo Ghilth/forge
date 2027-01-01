@@ -1,0 +1,37 @@
+{
+  "format": "forge-univers",
+  "version": 1,
+  "id": "sobre",
+  "nom": "Sobre",
+  "description": "Façon éditeur de code : Dark Modern, Light Modern et 11 autres thèmes",
+  "famille": "Sobre",
+  "mode": "variable",
+  "code": "STD",
+  "polices": null,
+  "drapeaux": {
+    "boot": false,
+    "decor": false,
+    "lueur": false,
+    "balayage": false,
+    "effets": false,
+    "sons": false,
+    "musique": true
+  },
+  "textes": {
+    "celebration": {
+      "tests": [
+        "Tests réussis",
+        ""
+      ],
+      "fin": [
+        "Terminé",
+        ""
+      ]
+    },
+    "inviteSons": "Activer les petits sons de l'interface ?"
+  },
+  "credits": [
+    "Palettes Dark Modern / Light Modern : thèmes par défaut de VS Code (MIT) ; autres thèmes : voir page/theme.js"
+  ],
+  "hologramme": {"noeud": "discret", "dossier": "texte", "lien": "bordure", "lienOpacite": 0.55, "lueur": 0.25, "fusion": "normale", "forme": "point", "decor": [], "rotation": 0.03, "taille": 0.9}
+}

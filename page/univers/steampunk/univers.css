@@ -1,0 +1,182 @@
+/* FORGE — univers « Steampunk » (famille Calme). Laiton, cuivre, acajou et papier vieilli : cadres de laiton rivetés
+ * sur bois sombre, engrenages qui tournent lentement quand Claude travaille, manomètre pour l'avancement du tour,
+ * ornements victoriens (originaux), plaque rouge « Danger » pour une action irréversible ; célébration : bouffée de
+ * vapeur et engrenage qui tourne (effets.js). Tout est sous :root[data-univers="steampunk"]. */
+
+:root[data-univers="steampunk"] {
+  --laiton: var(--glow);
+  --laiton-clair: color-mix(in oklab, var(--glow) 70%, #fff4d0);
+  --laiton-sombre: color-mix(in oklab, var(--glow) 55%, #2a1a08);
+  --cuivre: #c46a3c;
+  --acajou: #2a1710;
+  --papier: #ecdfc0;
+  --encre: #2a1c10;
+  --encre-douce: #5a4128;
+  --encre-rouge: #8a2e12;
+  --cadre: color-mix(in oklab, var(--glow) 55%, #4d3924);
+  --cadre-doux: color-mix(in oklab, var(--glow) 28%, #4d3924);
+  --border: #4a3622;
+  --shadow-1: none;
+  --shadow-2: 0 2px 0 rgb(0 0 0 / .45), 0 18px 36px -22px rgb(0 0 0 / .95);
+  --shadow-3: 0 0 0 1px var(--cadre), 0 30px 70px -24px rgb(0 0 0 / .95);
+  --hover: rgb(230 180 90 / .07);
+  --accent-soft: color-mix(in oklab, var(--glow) 12%, var(--surface));
+  --bois: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='600' height='300'%3E%3Cfilter id='w'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.004 .09' numOctaves='4' seed='11'/%3E%3CfeColorMatrix values='0 0 0 0 .42 0 0 0 0 .2 0 0 0 0 .1 0 0 0 .8 -.32'/%3E%3C/filter%3E%3Crect width='600' height='300' filter='url(%23w)'/%3E%3C/svg%3E");
+  --grain-papier: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='p'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .4 0 0 0 0 .28 0 0 0 0 .12 0 0 0 .4 0'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23p)'/%3E%3C/svg%3E");
+  --engrenage: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Cpath fill-rule='evenodd' d='M35.3 17.8L38.9 18.3L38.9 21.7L35.3 22.2L34.4 25.7L37.3 28.0L35.5 31.0L32.2 29.6L29.6 32.2L31.0 35.5L28.0 37.3L25.7 34.4L22.2 35.3L21.7 38.9L18.3 38.9L17.8 35.3L14.3 34.4L12.0 37.3L9.0 35.5L10.4 32.2L7.8 29.6L4.5 31.0L2.7 28.0L5.6 25.7L4.7 22.2L1.1 21.7L1.1 18.3L4.7 17.8L5.6 14.3L2.7 12.0L4.5 9.0L7.8 10.4L10.4 7.8L9.0 4.5L12.0 2.7L14.3 5.6L17.8 4.7L18.3 1.1L21.7 1.1L22.2 4.7L25.7 5.6L28.0 2.7L31.0 4.5L29.6 7.8L32.2 10.4L35.5 9.0L37.3 12.0L34.4 14.3L35.3 17.8ZM26 20a6 6 0 1 0 -12 0a6 6 0 1 0 12 0Z'/%3E%3C/svg%3E");
+  --ornement: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 12'%3E%3Cpath d='M0 6h44M76 6h44' stroke='black' stroke-width='1'/%3E%3Cpath d='M60 1.5l4.5 4.5-4.5 4.5-4.5-4.5z'/%3E%3Cpath d='M54 6c-2.6-3.6-6.6-3.6-8.2 0 1.6 3.6 5.6 3.6 8.2 0M66 6c2.6-3.6 6.6-3.6 8.2 0-1.6 3.6-5.6 3.6-8.2 0' fill='none' stroke='black' stroke-width='1'/%3E%3C/svg%3E");
+  --rivet: radial-gradient(circle at 40% 35%, #fff1c4 0 .8px, var(--laiton) 1.4px, var(--laiton-sombre) 2.6px, rgb(0 0 0 / .6) 3.2px, transparent 3.8px);
+}
+
+/* ───────── Fond : boiseries d'acajou dans la pénombre, lueur de chaudière en bas ───────── */
+:root[data-univers="steampunk"] .fond-base { filter: none; background:
+  radial-gradient(70% 40% at 50% 115%, rgb(230 120 50 / .22), transparent 70%),
+  radial-gradient(60% 50% at 80% -10%, rgb(217 164 65 / .1), transparent 70%),
+  var(--bois) 0 0 / 600px 300px,
+  linear-gradient(180deg, #1a110b, #120c08); }
+:root[data-univers="steampunk"] .fond-voile { opacity: 1; background: radial-gradient(120% 90% at 50% 45%, transparent 50%, rgb(0 0 0 / .6)); }
+
+/* ───────── Panneaux : bois sombre, cadre de laiton riveté ───────── */
+:root[data-univers="steampunk"] :is(.laterale, .centre, .activite, .entete, .tiroir) {
+  border-radius: 5px; border: 2px solid var(--cadre);
+  background:
+    var(--rivet) 4px 4px / 10px 10px no-repeat, var(--rivet) calc(100% - 4px) 4px / 10px 10px no-repeat,
+    var(--rivet) 4px calc(100% - 4px) / 10px 10px no-repeat, var(--rivet) calc(100% - 4px) calc(100% - 4px) / 10px 10px no-repeat,
+    linear-gradient(180deg, rgb(255 220 160 / .03), transparent 100px), var(--panel-bg);
+  box-shadow: inset 0 0 0 1px rgb(0 0 0 / .55), inset 0 1px 0 3px rgb(255 220 150 / .03), var(--shadow-2);
+}
+:root[data-univers="steampunk"] .code-panneau { top: 5px; right: 22px; color: var(--accent-text); letter-spacing: .14em; font-size: 10px; }
+:root[data-univers="steampunk"] :is(.centre, .activite) .code-panneau { display: none; }
+:root[data-univers="steampunk"] .entete { border-bottom-color: var(--cadre); }
+
+/* ───────── Typographie : Rye pour l'enseigne, Courier Prime pour les étiquettes, Alegreya pour lire ───────── */
+:root[data-univers="steampunk"] :is(.ariane-titre, .activite-titre h2, .tiroir-entete h2) { font-family: var(--font-ui); font-weight: 700; letter-spacing: .01em; }
+:root[data-univers="steampunk"] .ariane-titre { font-size: 1.08em; }
+:root[data-univers="steampunk"] .marque-nom { font-family: var(--font-titre); font-weight: 400; letter-spacing: .14em; font-size: 1.1em; color: var(--laiton-clair); text-shadow: 0 1px 0 #000, 0 0 12px rgb(217 164 65 / .3); }
+:root[data-univers="steampunk"] :is(.titre-section, .section-titre, .etiquette, .histo-groupe) { letter-spacing: .14em; font-size: .76em; font-weight: 700; color: var(--accent-text); }
+:root[data-univers="steampunk"] .titre-section { display: flex; align-items: center; gap: 8px; }
+:root[data-univers="steampunk"] .titre-section::after { content: ""; flex: 1; height: 10px; background: var(--cadre); -webkit-mask: var(--ornement) center / 100% 10px no-repeat; mask: var(--ornement) center / 100% 10px no-repeat; }
+:root[data-univers="steampunk"] :is(.btn, .segment button, .type, .risque, .pastille-statut, .badge, .msg-auteur, .travaille-titre, .demo-btn) { letter-spacing: .06em; font-weight: 700; }
+:root[data-univers="steampunk"] .ariane-projet { font-family: var(--font-label); font-size: .82em; letter-spacing: .06em; }
+
+/* ───────── Pastille d'état : plaque de laiton gravée ───────── */
+:root[data-univers="steampunk"] .pastille-statut { border-radius: 3px; height: 26px; padding: 0 12px; font-size: .74em; color: #2a1a08; background: linear-gradient(180deg, #e6c477, #c9963c 50%, #a8782c); border: 1px solid #1a1008; box-shadow: inset 0 1px 0 rgb(255 250 220 / .6), 0 1px 2px rgb(0 0 0 / .6); text-shadow: 0 1px 0 rgb(255 240 200 / .35); }
+:root[data-univers="steampunk"] .pastille-statut .puce { width: 10px; height: 10px; background: #2a1a08; -webkit-mask: var(--engrenage) center / contain no-repeat; mask: var(--engrenage) center / contain no-repeat; border-radius: 0; animation: none !important; }
+:root[data-univers="steampunk"] .pastille-statut[data-etat="travail"] .puce { animation: vapeur-tourne 5s linear infinite !important; }
+:root[data-univers="steampunk"] .pastille-statut[data-etat="attente"] { background: linear-gradient(180deg, #f4d487, #e8b44c 55%, #9a6a18); }
+:root[data-univers="steampunk"] .pastille-statut[data-etat="erreur"] { color: #fff; background: linear-gradient(180deg, #c8402a, #9e2414); text-shadow: none; }
+:root[data-univers="steampunk"] .pastille-statut[data-etat="erreur"] .puce { background: #fff; }
+@keyframes vapeur-tourne { to { transform: rotate(360deg); } }
+:root[data-univers="steampunk"] .lect em { color: var(--accent-text); }
+
+/* ───────── Boutons : laiton poli pour l'action principale, bois et laiton pour les autres ───────── */
+:root[data-univers="steampunk"] .btn { border-radius: 3px; font-family: var(--font-label); font-size: .88em; }
+:root[data-univers="steampunk"] .btn-primaire { background: linear-gradient(180deg, color-mix(in oklab, var(--accent) 75%, #fff6d0), var(--accent) 50%, color-mix(in oklab, var(--accent) 75%, #3a2208)); color: var(--on-accent); border: 1px solid #1a1008; box-shadow: inset 0 1px 0 rgb(255 250 220 / .55), inset 0 -2px 0 rgb(0 0 0 / .2), 0 2px 4px rgb(0 0 0 / .5); }
+:root[data-univers="steampunk"] .btn-primaire:hover { filter: brightness(1.07); }
+:root[data-univers="steampunk"] :is(.btn-secondaire, .btn-contour, .btn-perso) { background: linear-gradient(180deg, #33261a, #241a11); border: 1px solid var(--cadre); color: var(--text); box-shadow: inset 0 1px 0 rgb(255 220 150 / .06); }
+:root[data-univers="steampunk"] :is(.btn-secondaire, .btn-contour, .btn-perso):hover { border-color: var(--laiton-clair); }
+:root[data-univers="steampunk"] :is(.icone-btn, .demo-btn, .segment, .segment button, .choix-projet select, .histo-item, .carte, .bulle-vous, .composeur, .commande, .brut, .diff, .puce-piece, .suggestion, kbd, .type, .badge, .risque, .note, .preset, .tuile, .carte-univers, .mes-themes li, .select, .travaille) { border-radius: 3px; }
+:root[data-univers="steampunk"] .res-icone { border-radius: 50%; }
+:root[data-univers="steampunk"] :focus-visible { outline: 2px solid var(--laiton-clair); outline-offset: 2px; box-shadow: 0 0 0 4px rgb(217 164 65 / .25); border-radius: 3px; }
+
+/* ───────── Barre latérale ───────── */
+:root[data-univers="steampunk"] .logo { border-radius: 50%; background: radial-gradient(circle at 40% 35%, #4a3520, #1d140c); border: 2px solid var(--cadre); box-shadow: inset 0 0 8px rgb(0 0 0 / .8); color: var(--laiton); }
+:root[data-univers="steampunk"] .logo svg.ic { display: none; }
+:root[data-univers="steampunk"] .logo::after { content: ""; width: 22px; height: 22px; background: linear-gradient(160deg, var(--laiton-clair), var(--laiton-sombre)); -webkit-mask: var(--engrenage) center / contain no-repeat; mask: var(--engrenage) center / contain no-repeat; }
+:root[data-univers="steampunk"] .histo-item[aria-current="true"] { background: linear-gradient(90deg, rgb(217 164 65 / .14), transparent); border-color: var(--cadre-doux); }
+:root[data-univers="steampunk"] .histo-item[aria-current="true"]::before { left: 0; top: 0; bottom: 0; width: 3px; border-radius: 0; background: linear-gradient(180deg, var(--laiton-clair), var(--cuivre)); }
+:root[data-univers="steampunk"] .badge-app { background: rgb(217 164 65 / .12); color: var(--accent-text); border: 1px solid var(--cadre-doux); }
+:root[data-univers="steampunk"] :is(.choix-projet select, .ajout-form input) { border-color: var(--cadre-doux); background: #140e09; }
+
+/* ───────── Conversation : l'engrenage de Claude, ses réponses sous verre et laiton ───────── */
+:root[data-univers="steampunk"] .avatar { width: 34px; height: 34px; border-radius: 50%; background: radial-gradient(circle at 40% 35%, #4a3520, #1d140c); box-shadow: 0 0 0 2px var(--cadre), inset 0 0 6px rgb(0 0 0 / .8); color: var(--laiton); }
+:root[data-univers="steampunk"] .avatar svg.ic { display: none; }
+:root[data-univers="steampunk"] .avatar::after { content: ""; width: 24px; height: 24px; background: linear-gradient(160deg, var(--laiton-clair), var(--laiton-sombre)); -webkit-mask: var(--engrenage) center / contain no-repeat; mask: var(--engrenage) center / contain no-repeat; }
+:root[data-univers="steampunk"] .brouillon .avatar::after { animation: vapeur-tourne 6s linear infinite; }
+:root[data-univers="steampunk"] .msg-auteur { color: var(--accent-text); font-size: .8em; letter-spacing: .14em; }
+:root[data-univers="steampunk"] .carte-claude { border-radius: 4px; border: 1px solid var(--cadre); background: linear-gradient(180deg, rgb(255 220 160 / .045), transparent 60px), #22190f; box-shadow: inset 0 0 0 3px #17100a, inset 0 0 0 4px var(--cadre-doux), 0 14px 30px -20px rgb(0 0 0 / .95); padding: calc(var(--space-3) + 4px) calc(var(--space-4) + 4px); }
+:root[data-univers="steampunk"] .carte-claude li::marker { content: "⚙ "; color: var(--accent-text); font-size: .85em; }
+:root[data-univers="steampunk"] .carte-claude code { background: #100b07; border-color: var(--cadre-doux); }
+:root[data-univers="steampunk"] .bulle-vous { background: linear-gradient(180deg, #2f2217, #251a11); border: 1px solid var(--cadre-doux); border-left: 3px solid var(--cuivre); }
+
+/* Claude travaille : deux engrenages qui s'entraînent, lentement */
+:root[data-univers="steampunk"] .travaille { background: linear-gradient(90deg, rgb(217 164 65 / .12), transparent 70%), #1d150e; border: 1px solid var(--cadre-doux); }
+:root[data-univers="steampunk"] .travaille-titre { color: var(--accent-text); }
+:root[data-univers="steampunk"] .orbite { width: 42px; height: 32px; }
+:root[data-univers="steampunk"] .orbite span { display: none; }
+:root[data-univers="steampunk"] .orbite::before { content: ""; position: absolute; left: 0; top: 2px; width: 26px; height: 26px; background: linear-gradient(160deg, var(--laiton-clair), var(--laiton-sombre)); -webkit-mask: var(--engrenage) center / contain no-repeat; mask: var(--engrenage) center / contain no-repeat; animation: vapeur-tourne 6s linear infinite; }
+:root[data-univers="steampunk"] .orbite::after { inset: auto; left: 22px; top: 12px; width: 18px; height: 18px; border-radius: 0; background: linear-gradient(160deg, #e9a06c, #7a3a18); -webkit-mask: var(--engrenage) center / contain no-repeat; mask: var(--engrenage) center / contain no-repeat; animation: vapeur-tourne 4.1s linear infinite reverse; }
+
+/* ───────── Autorisations : plaque de laiton ; « Attention » : manomètre dans le rouge ───────── */
+:root[data-univers="steampunk"] .autor { border-radius: 4px; border: 2px solid color-mix(in oklab, var(--risque) 50%, var(--cadre-doux)); background: var(--rivet) 4px 4px / 10px 10px no-repeat, var(--rivet) calc(100% - 4px) 4px / 10px 10px no-repeat, linear-gradient(180deg, color-mix(in oklab, var(--risque) 8%, #22190f), #1d150e); box-shadow: inset 0 0 0 1px rgb(0 0 0 / .5), var(--shadow-2); }
+:root[data-univers="steampunk"] .autor-question { font-family: var(--font-ui); font-size: 1.1em; }
+:root[data-univers="steampunk"] .autor-icone { border-radius: 50%; }
+:root[data-univers="steampunk"] .commande { background: #100b07; border-color: var(--cadre-doux); }
+:root[data-univers="steampunk"] .autor[data-risque="attention"] { border-color: #c8402a; background: linear-gradient(180deg, #2a120b, #1d110b 70%); }
+:root[data-univers="steampunk"] .autor[data-risque="attention"] .autor-alerte { display: none; }
+/* Plaque et bande de danger dans le flux de la carte (premier et dernier éléments) : quand la plaque passe sur deux
+   lignes, elle grandit et pousse le reste ; rien ne passe jamais dessous. */
+:root[data-univers="steampunk"] .autor[data-risque="attention"]::before { content: "DANGER — SURPRESSION · ACTION IRRÉVERSIBLE"; position: static; flex: none; margin: calc(var(--space-4) * -1) calc(var(--space-4) * -1) 0; min-height: 28px; box-sizing: border-box; padding: 5px 22px; display: flex; align-items: center; justify-content: center; text-align: center; line-height: 1.35; font-family: var(--font-label); font-weight: 700; font-size: 11.5px; letter-spacing: .14em; color: #fff;
+  background: var(--rivet) 6px 50% / 10px 10px no-repeat, var(--rivet) calc(100% - 6px) 50% / 10px 10px no-repeat, linear-gradient(180deg, #b8321e, #9e2414); border-bottom: 2px solid #3a0c06; box-shadow: inset 0 1px 0 rgb(255 180 160 / .3); pointer-events: none; }
+:root[data-univers="steampunk"] .autor[data-risque="attention"]::after { content: ""; position: static; flex: none; align-self: flex-end; margin: calc(var(--space-1) - var(--space-3)) -2px -4px 0; width: 54px; height: 6px; background: repeating-linear-gradient(-45deg, #e8b44c 0 6px, #1a1008 6px 12px); border-radius: 1px; opacity: .85; pointer-events: none; }
+:root[data-univers="steampunk"] .autor[data-risque="attention"]:not(.close) { box-shadow: inset 0 0 40px -14px rgb(255 80 40 / .5), 0 0 26px -12px rgb(255 80 40 / .55); }
+:root[data-univers="steampunk"] .autor.close::before { opacity: .55; }
+
+/* ───────── Composeur ───────── */
+:root[data-univers="steampunk"] .composeur { border: 2px solid var(--cadre-doux); background: linear-gradient(180deg, #22190f, #1a120b); box-shadow: inset 0 1px 0 rgb(255 220 150 / .05), var(--shadow-2); }
+:root[data-univers="steampunk"] .composeur:focus-within { border-color: var(--cadre); box-shadow: 0 0 0 3px rgb(217 164 65 / .16); }
+:root[data-univers="steampunk"] kbd { background: #140e09; border-color: var(--cadre-doux); font-family: var(--font-code); }
+
+/* ───────── Activité : journal de bord et manomètre ───────── */
+:root[data-univers="steampunk"] .segment { background: #140e09; border-color: var(--cadre-doux); }
+:root[data-univers="steampunk"] .segment button[aria-checked="true"] { background: linear-gradient(180deg, #3d2c1b, #2a1e13); color: var(--text); box-shadow: inset 0 -2px 0 var(--laiton); }
+:root[data-univers="steampunk"] .carte { background: linear-gradient(180deg, #241a11, #1e160e); border-color: var(--cadre-doux); }
+:root[data-univers="steampunk"] .carte[data-statut="cours"] { border-color: var(--cadre); box-shadow: inset 3px 0 0 var(--laiton); }
+:root[data-univers="steampunk"] .carte[data-statut="cours"] > .carte-tete::after { animation-duration: 3s; }
+:root[data-univers="steampunk"] .type { background: transparent; border: 1px solid color-mix(in oklab, var(--k) 40%, transparent); }
+/* Manomètre : l'aiguille suit la part des actions terminées (les segments de la jauge, cachés, la portent) */
+:root[data-univers="steampunk"] .jauge { --aig: -90deg; position: relative; height: 30px; padding-left: 58px; margin-top: 8px; }
+:root[data-univers="steampunk"] .jauge i { display: none; }
+:root[data-univers="steampunk"] .jauge::before { content: ""; position: absolute; left: 0; top: 0; width: 50px; height: 28px; border-radius: 50px 50px 4px 4px; border: 2px solid var(--cadre); border-bottom-width: 3px;
+  background: repeating-conic-gradient(from -90deg at 50% 100%, rgb(240 220 180 / .7) 0 1.2deg, transparent 1.2deg 15deg) 0 0 / 100% 100%, conic-gradient(from 45deg at 50% 100%, #c8402a 0 45deg, transparent 0) , radial-gradient(circle at 50% 100%, #2d2014, #120c08 70%); box-shadow: inset 0 0 6px rgb(0 0 0 / .8); }
+:root[data-univers="steampunk"] .jauge::after { content: ""; position: absolute; left: 24px; top: 4px; width: 2px; height: 23px; border-radius: 2px; background: linear-gradient(180deg, #ff8a5a, var(--laiton-clair)); transform-origin: 50% 100%; transform: rotate(var(--aig)); transition: transform 1.2s cubic-bezier(.3, 1.4, .5, 1); box-shadow: 0 0 3px rgb(0 0 0 / .8); }
+:root[data-univers="steampunk"] .jauge:has(> i:nth-child(1).plein) { --aig: -75deg; }
+:root[data-univers="steampunk"] .jauge:has(> i:nth-child(2).plein) { --aig: -60deg; }
+:root[data-univers="steampunk"] .jauge:has(> i:nth-child(3).plein) { --aig: -45deg; }
+:root[data-univers="steampunk"] .jauge:has(> i:nth-child(4).plein) { --aig: -30deg; }
+:root[data-univers="steampunk"] .jauge:has(> i:nth-child(5).plein) { --aig: -15deg; }
+:root[data-univers="steampunk"] .jauge:has(> i:nth-child(6).plein) { --aig: 0deg; }
+:root[data-univers="steampunk"] .jauge:has(> i:nth-child(7).plein) { --aig: 15deg; }
+:root[data-univers="steampunk"] .jauge:has(> i:nth-child(8).plein) { --aig: 30deg; }
+:root[data-univers="steampunk"] .jauge:has(> i:nth-child(9).plein) { --aig: 45deg; }
+:root[data-univers="steampunk"] .jauge:has(> i:nth-child(10).plein) { --aig: 60deg; }
+:root[data-univers="steampunk"] .jauge:has(> i:nth-child(11).plein) { --aig: 75deg; }
+:root[data-univers="steampunk"] .jauge:has(> i:nth-child(12).plein) { --aig: 90deg; }
+:root[data-univers="steampunk"] .jauge b { margin-left: 0; align-self: flex-end; font-family: var(--font-label); color: var(--accent-text); }
+:root[data-univers="steampunk"] .reticule-cadre { --q: 10px; }
+:root[data-univers="steampunk"] .reticule-cadre.verrou { animation-duration: .6s; }
+
+/* ───────── Accueil : le mécanisme au repos, les plans sur papier vieilli ───────── */
+:root[data-univers="steampunk"] .vide-logo { position: relative; width: 112px; height: 100px; border-radius: 0; background: transparent; box-shadow: none; animation: none; }
+:root[data-univers="steampunk"] .vide-logo svg.ic { display: none; }
+:root[data-univers="steampunk"] .vide-logo::before { content: ""; position: absolute; left: 4px; top: 6px; width: 70px; height: 70px; background: linear-gradient(160deg, var(--laiton-clair), var(--laiton-sombre)); -webkit-mask: var(--engrenage) center / contain no-repeat; mask: var(--engrenage) center / contain no-repeat; filter: drop-shadow(0 2px 2px rgb(0 0 0 / .7)); animation: vapeur-tourne 40s linear infinite; }
+:root[data-univers="steampunk"] .vide-logo::after { content: ""; position: absolute; left: 64px; top: 48px; width: 46px; height: 46px; background: linear-gradient(160deg, #eba273, #7a3a18); -webkit-mask: var(--engrenage) center / contain no-repeat; mask: var(--engrenage) center / contain no-repeat; filter: drop-shadow(0 2px 2px rgb(0 0 0 / .7)); animation: vapeur-tourne 26s linear infinite reverse; }
+:root[data-univers="steampunk"] .vide h2 { font-size: 1.85em; font-weight: 400; letter-spacing: .04em; color: var(--laiton-clair); text-shadow: 0 2px 0 #000, 0 0 20px rgb(217 164 65 / .25); }
+:root[data-univers="steampunk"] .vide-sous { font-family: var(--font-ui); font-style: italic; font-size: 1.15em; color: var(--text) !important; letter-spacing: 0; }
+:root[data-univers="steampunk"] .suggestion { border: 1px solid #a88c5e; color: var(--encre); background: var(--grain-papier) 0 0 / 200px 200px, radial-gradient(130% 130% at 50% 40%, var(--papier) 55%, #dccaa0); box-shadow: 0 0 0 2px #17100a, 0 0 0 3px var(--cadre-doux), 0 10px 22px -14px #000; }
+:root[data-univers="steampunk"] .suggestion:hover { transform: translateY(-2px); border-color: var(--encre-rouge); }
+:root[data-univers="steampunk"] .suggestion svg.ic { color: var(--encre-rouge); }
+:root[data-univers="steampunk"] .suggestion span { color: var(--encre); }
+:root[data-univers="steampunk"] .suggestion .brief { color: var(--encre-rouge); letter-spacing: .16em; }
+
+/* ───────── Tiroir et palette ───────── */
+:root[data-univers="steampunk"] .carte-univers { background: #1d150e; border-color: var(--cadre-doux); }
+:root[data-univers="steampunk"] .palette { border-radius: 5px; border: 2px solid var(--cadre); box-shadow: inset 0 0 0 1px #000, 0 0 40px -12px rgb(217 164 65 / .35), 0 24px 60px -16px #000; }
+:root[data-univers="steampunk"] .palette-option[aria-selected="true"] { background: linear-gradient(90deg, rgb(217 164 65 / .18), transparent); box-shadow: inset 3px 0 0 var(--laiton); }
+
+/* ───────── Célébration : « Mécanisme accompli ! » (la vapeur vient de effets.js) ───────── */
+:root[data-univers="steampunk"] .celeb-onde { display: none; }
+:root[data-univers="steampunk"] .celeb-scene::before { content: ""; width: 64px; height: 64px; margin-bottom: 4px; background: linear-gradient(160deg, var(--laiton-clair), var(--laiton-sombre)); -webkit-mask: var(--engrenage) center / contain no-repeat; mask: var(--engrenage) center / contain no-repeat; filter: drop-shadow(0 2px 3px #000); }
+:root[data-univers="steampunk"] .celebration.joue .celeb-scene::before { animation: vapeur-tourne 1.2s cubic-bezier(.3, .1, .3, 1) both; }
+:root[data-univers="steampunk"] .celeb-titre { font-weight: 400; font-size: 28px; letter-spacing: .06em; color: var(--laiton-clair); text-shadow: 0 2px 0 #000; background: #1a120b; border: 2px solid var(--cadre); border-radius: 4px; padding: 6px 20px; }
+:root[data-univers="steampunk"] .celeb-sous { color: var(--text); letter-spacing: .2em; }

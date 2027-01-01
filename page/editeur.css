@@ -1,0 +1,169 @@
+/* FORGE — habillage « éditeur de code » (chargé en dernier).
+ *
+ *   1. Socle commun à tous les univers : palette de commandes, séparateur du panneau, bouton « Copier » des blocs
+ *      de code, en-tête des messages en « Lignes simples », groupes repliables de l'historique.
+ *   2. Éléments propres à « Sobre » (barre d'activité, explorateur, onglet, panneau à onglets, barre d'état) : leurs
+ *      règles générales. La disposition façon VS Code elle-même est dans le paquet univers/sobre/univers.css.
+ *
+ * Les univers de science-fiction gardent leur propre présentation : la barre d'activité, les onglets et la barre
+ * d'état n'y apparaissent pas (leur en-tête d'instruments joue ce rôle) ; la palette y prend leurs couleurs et polices.
+ * Mouvement : 150 ms au plus dans « Sobre » ; le garde-fou de theme.css coupe tout.
+ */
+
+/* ═════════════════════════ 1. SOCLE COMMUN ═════════════════════════ */
+
+/* Éléments propres à « Sobre » : masqués ailleurs */
+.barre-activite, .barre-etat, .onglets, .panneau-onglets, .panneau-fermer, .laterale-titre, .section-racine,
+.vue-recherche, .liste-projets, .sep-sobre, .ariane-conv, .histo-icone, .raccourcis-vide { display: none; }
+.vue:not(.vue-recherche) { display: contents; }
+:root:not([data-univers="sobre"]) .sortie { display: none !important; }
+
+/* Groupes de dates de l'historique : boutons repliables (même allure qu'un intitulé dans les univers) */
+button.histo-groupe { display: flex; align-items: center; gap: 4px; width: calc(100% - 2 * var(--space-2)); border: 0; background: none; padding: 0; text-align: left; cursor: pointer; border-radius: var(--radius-sm); }
+button.histo-groupe:hover { color: var(--text); }
+.chevron-groupe { width: 12px !important; height: 12px !important; transition: transform var(--duree) var(--ease); }
+button.histo-groupe[aria-expanded="false"] .chevron-groupe { transform: rotate(-90deg); }
+.histo-groupe-nb { margin-left: auto; font-weight: 500; opacity: .8; }
+.histo-items { display: flex; flex-direction: column; gap: 2px; }
+.histo-bloc { display: flex; flex-direction: column; }
+
+/* Séparateur du panneau d'activité (glisser, ou flèches au clavier) */
+.activite { position: relative; }
+.separateur-panneau { position: absolute; z-index: 5; touch-action: none; }
+.app[data-act="droite"] .separateur-panneau { top: 0; bottom: 0; left: 0; width: 6px; cursor: col-resize; }
+.app[data-act="bas"] .separateur-panneau { left: 0; right: 0; top: 0; height: 6px; cursor: row-resize; }
+.separateur-panneau:hover, .separateur-panneau:focus-visible, .app.redimension .separateur-panneau { background: color-mix(in oklab, var(--accent) 70%, transparent); outline: none; }
+.separateur-panneau:hover { transition: background var(--duree) .25s; }
+.app.redimension, .app.redimension * { cursor: inherit; user-select: none; }
+.app.redimension[data-act="droite"] { cursor: col-resize; }
+.app.redimension[data-act="bas"] { cursor: row-resize; }
+
+/* Blocs de code des réponses : bouton « Copier » (au survol ou au clavier ; toujours visible au toucher) */
+.bloc-code-boite { position: relative; margin: 0 0 .7em; }
+.bloc-code-boite:last-child { margin-bottom: 0; }
+.bloc-code-boite .bloc-code { margin: 0; }
+.copier-code { position: absolute; top: 6px; right: 6px; display: inline-flex; align-items: center; gap: 5px; height: 24px; padding: 0 8px; border-radius: var(--radius-sm); border: 1px solid var(--border); background: var(--bg-elev-2); color: var(--text); font-size: 12px; font-family: var(--font-ui); opacity: 0; transition: opacity var(--duree); }
+.copier-code svg.ic { width: 13px; height: 13px; }
+.bloc-code-boite:hover .copier-code, .copier-code:focus-visible { opacity: 1; }
+.copier-code:hover { border-color: var(--border-strong); }
+@media (hover: none) { .copier-code { opacity: 1; } }
+
+/* En-tête des messages : avatar et « Vous » seulement en « Lignes simples » */
+.avatar-vous, .msg-auteur-vous { display: none; }
+:root[data-bulles="lignes"] .msg-vous::before { content: none; }
+:root[data-bulles="lignes"] .avatar-vous { display: grid; background: var(--bg-elev-3); color: var(--text); }
+:root[data-bulles="lignes"] .msg-auteur-vous { display: flex; }
+:root[data-bulles="lignes"] .msg-vous .msg-corps > .msg-heure { display: none; }
+:root[data-bulles="lignes"] .pieces-msg { justify-content: flex-start; }
+
+/* ───────── Palette de commandes (tous les univers) ───────── */
+.palette-voile { position: fixed; inset: 0; z-index: 54; background: transparent; }
+.palette {
+  position: fixed; z-index: 55; top: 10vh; left: 50%; transform: translateX(-50%);
+  width: min(640px, calc(100vw - 32px)); max-height: min(560px, 76vh);
+  display: flex; flex-direction: column; overflow: hidden;
+  background: var(--bg-elev-1); color: var(--text);
+  border: 1px solid var(--border-strong); border-radius: var(--radius);
+  box-shadow: 0 0 0 1px rgb(0 0 0 / .08), 0 12px 32px -6px rgb(0 0 0 / .55);
+  font-size: 13px; line-height: 1.4;
+}
+.palette-champ { margin: 6px; height: 30px; padding: 0 8px; border-radius: var(--radius-sm); border: 1px solid var(--border-strong); background: var(--bg-elev-2); color: var(--text); outline: none; }
+.palette-champ:focus { border-color: var(--accent); }
+.palette-champ::placeholder { color: var(--text-muted); }
+.palette-liste { list-style: none; margin: 0; padding: 0 0 6px; overflow-y: auto; }
+.palette-option { display: flex; align-items: center; gap: 8px; min-height: 26px; padding: 2px 10px; margin: 0 6px; border-radius: var(--radius-sm); cursor: pointer; }
+.palette-option[aria-selected="true"] { background: var(--bg-elev-3); box-shadow: inset 0 0 0 1px var(--accent); }
+.palette-icone { display: grid; place-items: center; width: 16px; flex: none; color: var(--text-muted); }
+.palette-icone svg.ic { width: 15px; height: 15px; }
+.palette-texte { flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.palette-texte mark, .resultats-recherche mark { background: none; color: var(--accent-text); font-weight: 700; }
+.palette-detail { flex: 0 1 auto; max-width: 45%; color: var(--text-muted); font-size: .92em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.palette-coche { display: grid; color: var(--accent-text); }
+.palette-coche svg.ic { width: 14px; height: 14px; stroke-width: 2.5; }
+.palette-raccourci { display: inline-flex; align-items: center; gap: 2px; color: var(--text-muted); font-size: .9em; flex: none; }
+.palette-raccourci kbd { font-size: 11px; line-height: 1.5; padding: 0 5px; border-bottom-width: 1px; }
+/* Sur la sélection (--bg-elev-3), tout passe en --text (le gris et l'accent n'y tiennent pas toujours 4,5:1) */
+.palette-option[aria-selected="true"] :is(.palette-icone, .palette-detail, .palette-raccourci, .palette-coche, mark) { color: var(--text); }
+.palette-option[aria-selected="true"] mark { text-decoration: underline; text-underline-offset: 2px; }
+.palette-vide { margin: 0; padding: 8px 16px 12px; color: var(--text-muted); }
+
+/* Palette dans les univers : leurs couleurs, leurs polices, leurs formes */
+:root:not([data-univers="sobre"]) .palette { font-family: var(--font-ui); font-size: 14px; border-color: color-mix(in oklab, var(--glow) 55%, var(--border)); box-shadow: 0 0 0 1px color-mix(in oklab, var(--glow) 18%, transparent), 0 0 32px -6px var(--accent-glow), 0 18px 40px -10px rgb(0 0 0 / .7); }
+:root:not([data-univers="sobre"]) .palette-option[aria-selected="true"] { background: color-mix(in oklab, var(--glow) 16%, var(--bg-elev-1)); box-shadow: inset 2px 0 0 var(--glow); }
+:root:not([data-univers="sobre"]) .palette-champ { font-family: var(--font-label); letter-spacing: .04em; }
+/* ═════════════════════════ 2. ÉLÉMENTS PROPRES À « SOBRE » ═════════════════════════ */
+/* Barre d'activité, explorateur, onglet, panneau à onglets, sortie, barre d'état : leurs règles sans [data-univers]
+ * restent ici (ces éléments sont masqués dans les autres univers) ; tout ce qui est propre à l'univers Sobre est dans
+ * univers/sobre/univers.css, chargé seulement quand Sobre est affiché. */
+.ba-btn { position: relative; display: grid; place-items: center; width: 48px; height: 48px; border: 0; background: none; color: var(--text-muted); }
+.ba-btn svg.ic { width: 24px; height: 24px; stroke-width: 1.5; }
+.ba-btn:hover, .ba-btn.actif { color: var(--text); }
+.ba-btn[data-vue].actif::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 2px; background: var(--accent); }
+.ba-btn:focus-visible { outline: 1px solid var(--accent); outline-offset: -1px; }
+.ba-espace { flex: 1; }
+.ba-pastille { position: absolute; right: 9px; bottom: 10px; width: 9px; height: 9px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 0 2px var(--bg-elev-1); }
+.ba-pastille[data-etat="attente"] { background: var(--warning); }
+/* Info-bulle à droite du bouton (souris et clavier) */
+.ba-btn[data-infobulle]:is(:hover, :focus-visible)::after {
+  content: attr(data-infobulle); position: absolute; left: calc(100% + 6px); top: 50%; transform: translateY(-50%); z-index: 30;
+  white-space: nowrap; padding: 4px 8px; border-radius: 3px; font-size: 12px; line-height: 1.4;
+  background: var(--bg-elev-1); color: var(--text); border: 1px solid var(--border-strong); box-shadow: 0 2px 8px rgb(0 0 0 / .36);
+  pointer-events: none; animation: fondu 150ms .4s both;
+}
+.chevron-section svg.ic, svg.ic.chevron-section { width: 16px; height: 16px; transition: transform var(--duree); }
+.section-racine[aria-expanded="false"] svg.ic { transform: rotate(-90deg); }
+.date-courte { display: none; }
+.projet-item { display: flex; align-items: center; gap: 6px; width: 100%; height: 22px; padding: 0 8px 0 20px; border: 0; background: none; color: var(--text); text-align: left; font-size: var(--ui); }
+.projet-item:hover { background: var(--liste-survol); }
+.projet-item[aria-current="true"] { background: var(--liste-selection); }
+.projet-item svg.ic { width: 15px; height: 15px; color: var(--kind-modif-text); flex: none; }
+.projet-nom { flex: none; }
+.projet-chemin { flex: 1; min-width: 0; color: var(--text-muted); font-size: 12px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; direction: rtl; text-align: left; }
+.recherche-champ { margin: 0 12px 0 20px; height: 26px; padding: 0 6px; border-radius: 2px; border: 1px solid var(--border-strong); background: var(--bg-elev-2); color: var(--text); font-size: var(--ui); }
+.recherche-champ:focus { outline: 1px solid var(--accent); outline-offset: -1px; border-color: var(--accent); }
+.recherche-compte { margin: 6px 12px 4px 20px; font-size: 12px; color: var(--text-muted); }
+.resultats-recherche { overflow-y: auto; }
+.onglet {
+  position: relative; display: flex; align-items: center; gap: 6px; min-width: 0; max-width: 320px; padding: 0 6px 0 10px;
+  background: color-mix(in oklab, var(--bg) calc(var(--panel-opacity) * 100%), transparent); color: var(--text);
+  border-right: 1px solid var(--border); box-shadow: inset 0 1px 0 var(--accent);
+}
+.onglet-icone { display: grid; color: var(--kind-lecture-text); flex: none; }
+.onglet-icone svg.ic { width: 15px; height: 15px; }
+.onglet-titre { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.onglet-point, .onglet-fermer { flex: none; width: 20px; height: 20px; }
+.onglet-fermer { display: grid; place-items: center; border: 0; border-radius: 4px; background: none; color: var(--text); padding: 0; }
+.onglet-fermer:hover { background: var(--liste-survol); }
+.onglet-fermer svg.ic { width: 15px; height: 15px; }
+.onglet-point { display: none; position: relative; }
+.onglet-point::after { content: ""; position: absolute; inset: 6px; border-radius: 50%; background: var(--text); }
+/* Claude travaille : un point (comme un fichier modifié) ; au survol, la croix revient. */
+.onglet[data-travail="oui"] .onglet-point { display: block; }
+.onglet[data-travail="oui"] .onglet-fermer { display: none; }
+.onglet[data-travail="oui"]:is(:hover, :focus-within) .onglet-point { display: none; }
+.onglet[data-travail="oui"]:is(:hover, :focus-within) .onglet-fermer { display: grid; }
+.onglet-nouveau { align-self: center; margin-left: 4px; width: 26px !important; height: 26px !important; border-radius: 5px !important; }
+.onglet-nouveau svg.ic { width: 16px !important; height: 16px !important; }
+@keyframes progression { from { background-position: -40% 0; } to { background-position: 140% 0; } }
+.raccourcis-vide dt { text-align: right; }
+.raccourcis-vide dd { margin: 0; text-align: left; display: flex; align-items: center; gap: 3px; }
+.panneau-onglets [role="tab"] { position: relative; display: inline-flex; align-items: center; gap: 6px; padding: 0 8px; border: 0; background: none; color: var(--text-muted); font-size: 11px; letter-spacing: .04em; text-transform: uppercase; }
+.panneau-onglets [role="tab"]:hover, .panneau-onglets [role="tab"][aria-selected="true"] { color: var(--text); }
+.panneau-onglets [role="tab"][aria-selected="true"]::after { content: ""; position: absolute; left: 8px; right: 8px; bottom: 6px; height: 1px; background: var(--accent); }
+.panneau-compte:not(:empty) { min-width: 18px; padding: 0 5px; border-radius: 9px; background: var(--bg-elev-3); color: var(--text); font-size: 11px; line-height: 16px; text-align: center; letter-spacing: 0; }
+.sortie-vide { margin: 8px 20px; color: var(--text-muted); }
+.sortie-texte { flex: 1; margin: 0; padding: 4px 20px 12px; overflow: auto; white-space: pre-wrap; overflow-wrap: anywhere; font-size: 12.5px; line-height: 1.45; color: var(--text); }
+.sortie-invite { color: var(--accent-text); user-select: none; }
+.sortie-commande { font-weight: 700; }
+.sortie-etat { color: var(--text-muted); }
+.sortie-ko { color: var(--danger-text); }
+.be-item { display: inline-flex; align-items: center; gap: 4px; padding: 0 7px; border: 0; background: none; color: inherit; font-size: 12px; }
+button.be-item:hover { background: color-mix(in oklab, currentColor 12%, transparent); }
+.be-item svg.ic { width: 14px; height: 14px; }
+.be-espace { flex: 1; }
+.be-claude { background: var(--accent); color: var(--on-accent); padding: 0 9px; }
+button.be-claude:hover { background: var(--accent-hover); }
+.be-icone { display: grid; }
+.barre-etat[data-etat="travail"] .be-icone svg.ic { animation: tourne 1.2s linear infinite; }
+.be-item:focus-visible { outline: 1px solid currentColor; outline-offset: -2px; }
+

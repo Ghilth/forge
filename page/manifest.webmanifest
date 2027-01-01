@@ -1,0 +1,19 @@
+{
+  "name": "FORGE",
+  "short_name": "FORGE",
+  "description": "FORGE — votre armure de code : discuter avec Claude Code.",
+  "lang": "fr",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#050b14",
+  "theme_color": "#0a1828",
+  "icons": [
+    { "src": "/icones/forge.svg", "sizes": "any", "type": "image/svg+xml" },
+    { "src": "/icones/forge-32.png", "sizes": "32x32", "type": "image/png" },
+    { "src": "/icones/forge-48.png", "sizes": "48x48", "type": "image/png" },
+    { "src": "/icones/forge-64.png", "sizes": "64x64", "type": "image/png" },
+    { "src": "/icones/forge-128.png", "sizes": "128x128", "type": "image/png" },
+    { "src": "/icones/forge-256.png", "sizes": "256x256", "type": "image/png" }
+  ]
+}

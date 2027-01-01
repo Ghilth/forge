@@ -1,0 +1,195 @@
+{
+  "format": "forge-univers",
+  "version": 1,
+  "id": "terminal",
+  "nom": "Terminal rétro",
+  "description": "Phosphore sur écran cathodique, tout en monospace",
+  "famille": "Science-fiction",
+  "mode": "sombre",
+  "code": "MU-TH-UR",
+  "accent": "#33ff66",
+  "arrondi": 0,
+  "polices": {
+    "titre": "\"GZ VT323\", ui-monospace, \"Cascadia Mono\", Consolas, monospace",
+    "ui": "\"GZ Plex Mono\", ui-monospace, \"Cascadia Mono\", Consolas, monospace",
+    "label": "\"GZ Plex Mono\", ui-monospace, \"Cascadia Mono\", Consolas, monospace",
+    "code": "\"GZ Plex Mono\", ui-monospace, \"Cascadia Mono\", Consolas, monospace"
+  },
+  "nuances": {
+    "titre": "Phosphore",
+    "liste": [
+      {
+        "nom": "Vert",
+        "hex": "#33ff66"
+      },
+      {
+        "nom": "Ambre",
+        "hex": "#ffb000"
+      },
+      {
+        "nom": "Cyan",
+        "hex": "#5ff4ff"
+      }
+    ]
+  },
+  "palette": {
+    "bg": {
+      "l": 0.11,
+      "c": 0.02
+    },
+    "elev1": {
+      "l": 0.135,
+      "c": 0.025
+    },
+    "elev2": {
+      "l": 0.175,
+      "c": 0.03
+    },
+    "elev3": {
+      "l": 0.23,
+      "c": 0.04
+    },
+    "surface": {
+      "l": 0.125,
+      "c": 0.022
+    },
+    "text": {
+      "l": 0.93,
+      "cf": 0.55
+    },
+    "muted": {
+      "l": 0.76,
+      "cf": 0.6
+    },
+    "border": {
+      "l": 0.42,
+      "cf": 0.5
+    },
+    "accent2": {
+      "l": 0.86,
+      "cf": 0.85
+    },
+    "success": {
+      "l": 0.85,
+      "cf": 0.8,
+      "h": 145
+    },
+    "warning": "#ffd166",
+    "danger": "#ff6b5a",
+    "info": "@accent2",
+    "kinds": {
+      "lecture": "@accent2",
+      "commande": "@accent2",
+      "modif": "@accent2",
+      "recherche": "@accent2",
+      "agent": "@accent2"
+    },
+    "addBg": {
+      "l": 0.24,
+      "c": 0.06,
+      "h": 145
+    },
+    "addFg": {
+      "l": 0.9,
+      "c": 0.14,
+      "h": 145
+    },
+    "delBg": {
+      "l": 0.24,
+      "c": 0.07,
+      "h": 25
+    },
+    "delFg": {
+      "l": 0.85,
+      "c": 0.12,
+      "h": 25
+    },
+    "code": {
+      "l": 0.085,
+      "c": 0.015
+    }
+  },
+  "drapeaux": {
+    "boot": true,
+    "decor": false,
+    "lueur": true,
+    "balayage": true,
+    "effets": false,
+    "sons": true,
+    "musique": true
+  },
+  "textes": {
+    "statut": {
+      "pret": "PRÊT",
+      "travail": "TRAITEMENT",
+      "attente": "ATTENTE",
+      "erreur": "ERREUR"
+    },
+    "codes": {
+      "laterale": "[ FICHIERS ]",
+      "entete": "",
+      "centre": "[ SESSION ]",
+      "activite": "[ JOURNAL ]"
+    },
+    "verrou": "EN COURS",
+    "lectures": [
+      [
+        "FORGE",
+        "{statut}"
+      ],
+      [
+        "ACT",
+        "{actions}"
+      ],
+      [
+        "T",
+        "{duree}"
+      ],
+      [
+        "LIGNE",
+        "{lien}"
+      ]
+    ],
+    "salut": {
+      "titre": "> FORGE // systèmes prêts",
+      "sous": "EN ATTENTE D’INSTRUCTIONS",
+      "brief": "TÂCHE"
+    },
+    "celebration": {
+      "tests": [
+        ">> OPÉRATION TERMINÉE",
+        "TESTS : 0 ÉCHEC"
+      ],
+      "fin": [
+        ">> OPÉRATION TERMINÉE",
+        "FIN DE TRAITEMENT"
+      ]
+    },
+    "boot": {
+      "titre": "FORGE — AMORÇAGE",
+      "lignes": [
+        [
+          "MÉMOIRE",
+          "OK"
+        ],
+        [
+          "INTERFACE",
+          "OK"
+        ],
+        [
+          "CLAUDE",
+          "EN LIGNE"
+        ]
+      ]
+    },
+    "decode": "frappe",
+    "jauge": "texte",
+    "inviteSons": "Activer les sons du terminal ?",
+    "aideAccent": "Couleur du phosphore (tout l’écran en découle)."
+  },
+  "apercu": "<i class=\"ap-texte\">&gt; FORGE<br>&gt; PRÊT<span class=\"ap-curseur\"></span></i>",
+  "credits": [
+    "Polices : VT323, IBM Plex Mono (OFL 1.1, voir page/polices/LICENCES.md)"
+  ],
+  "hologramme": {"noeud": "accent", "dossier": "accent", "lien": "accent", "lienOpacite": 0.16, "lueur": 0.55, "fusion": "additive", "forme": "anneau", "decor": ["grille"], "balayage": true, "rotation": 0.04}
+}

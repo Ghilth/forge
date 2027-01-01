@@ -1,0 +1,130 @@
+/* Mon éditeur — jetons de thème (réutilisables tels quels).
+ * Les composants n'utilisent QUE ces variables, jamais une couleur brute.
+ * Valeurs par défaut = « Nuit FORGE » ; theme.js les remplace (style en ligne sur <html>).
+ */
+:root {
+  color-scheme: dark;
+
+  /* Palette de base (posée par theme.js) */
+  --bg: #0d1118;
+  --bg-elev-1: #141a24;
+  --bg-elev-2: #1b2331;
+  --bg-elev-3: #243042;
+  --surface: #18202c;
+  --text: #e8ecf4;
+  --text-muted: #9ca6b8;
+  --border: #283345;
+  --accent: #f5994b;
+  --accent-text: #f5994b;
+  --on-accent-js: #101218;
+  --success: #4cc38a;
+  --warning: #f2b84b;
+  --danger: #f0716c;
+  --info: #6cb6ff;
+  --success-text: #4cc38a;
+  --warning-text: #f2b84b;
+  --danger-text: #f0716c;
+  --on-danger: #101218;
+  --diff-add-bg: #16301f;
+  --diff-add-fg: #7ee2a8;
+  --diff-del-bg: #3a1b20;
+  --diff-del-fg: #ff9b97;
+  --code-bg: #0a0e14;
+  --kind-lecture: #6cb6ff;   --kind-lecture-text: #6cb6ff;
+  --kind-commande: #b392f0;  --kind-commande-text: #b392f0;
+  --kind-modif: #f5994b;     --kind-modif-text: #f5994b;
+  --kind-recherche: #4fd1c5; --kind-recherche-text: #4fd1c5;
+  --kind-agent: #f283b6;     --kind-agent-text: #f283b6;
+
+  /* Réglages */
+  --font-ui: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-code: "Cascadia Code", "Cascadia Mono", Consolas, ui-monospace, monospace;
+  --font-size: 15px;
+  --line-height: 1.6;
+  --densite: 1;
+  --radius: 12px;
+  --bulle-max: 72ch;
+  --panel-opacity: .86;
+  --blur: 18px;
+  --bg-dim: 0;
+  --bg-dim-color: #000000;
+  --bg-blur: 0px;
+  --grain: 0;
+  --grain-image: none;
+  --fond-image: none;
+
+  /* Dérivés. color-mix en OKLab (pas OKLCH) : mêler l'accent à un gris ne fait pas tourner la teinte. */
+  --on-accent: var(--on-accent-js);
+  --space-1: calc(4px * var(--densite));
+  --space-2: calc(8px * var(--densite));
+  --space-3: calc(12px * var(--densite));
+  --space-4: calc(16px * var(--densite));
+  --space-5: calc(24px * var(--densite));
+  --space-6: calc(32px * var(--densite));
+  --radius-sm: calc(var(--radius) * .6);
+  --radius-lg: calc(var(--radius) * 1.4);
+  --radius-pill: 999px;
+  --hover-dl: .05;
+
+  --accent-hover: color-mix(in oklab, var(--accent) 85%, var(--text));
+  --accent-soft: color-mix(in oklab, var(--accent) 16%, var(--surface));
+  --accent-softer: color-mix(in oklab, var(--accent) 9%, transparent);
+  --accent-ring: color-mix(in oklab, var(--accent) 60%, transparent);
+  --accent-glow: color-mix(in oklab, var(--accent) 35%, transparent);
+  --border-strong: color-mix(in oklab, var(--border), var(--text) 18%);
+  --text-faint: color-mix(in oklab, var(--text-muted) 75%, transparent);
+  --hover: color-mix(in oklab, var(--text) 6%, transparent);
+  --success-soft: color-mix(in oklab, var(--success) 15%, transparent);
+  --warning-soft: color-mix(in oklab, var(--warning) 15%, transparent);
+  --danger-soft: color-mix(in oklab, var(--danger) 15%, transparent);
+  --panel-bg: color-mix(in oklab, var(--bg-elev-1) calc(var(--panel-opacity) * 100%), transparent);
+  --panel-border: color-mix(in oklab, var(--border) 80%, transparent);
+
+  --shadow-1: 0 1px 2px rgb(0 0 0 / .18);
+  --shadow-2: 0 6px 18px -6px rgb(0 0 0 / .35), 0 2px 4px rgb(0 0 0 / .12);
+  --shadow-3: 0 24px 60px -18px rgb(0 0 0 / .55), 0 4px 12px rgb(0 0 0 / .18);
+
+  --ease: cubic-bezier(.2, .7, .2, 1);
+  --duree: 180ms;
+}
+
+:root[data-mode="clair"] {
+  color-scheme: light;
+  --hover-dl: -.06;
+  --shadow-1: 0 1px 2px rgb(40 30 20 / .08);
+  --shadow-2: 0 8px 20px -8px rgb(40 30 20 / .18), 0 2px 4px rgb(40 30 20 / .06);
+  --shadow-3: 0 28px 60px -20px rgb(40 30 20 / .30), 0 4px 12px rgb(40 30 20 / .08);
+}
+
+/* Syntaxe de couleur relative : survol de l'accent calculé en OKLCH (repli color-mix au-dessus). */
+@supports (color: oklch(from red l c h)) {
+  :root {
+    --accent-hover: oklch(from var(--accent) calc(l + var(--hover-dl)) c h);
+    --accent-glow: oklch(from var(--accent) l c h / .35);
+  }
+}
+/* contrast-color() : amélioration progressive ; theme.js a déjà choisi blanc ou noir selon WCAG. */
+@supports (color: contrast-color(red)) {
+  :root { --on-accent: contrast-color(var(--accent)); }
+}
+
+:root[data-ombres="non"] { --shadow-1: none; --shadow-2: none; --shadow-3: none; }
+
+/* Verre dépoli : seulement les panneaux ; repli opaque si le navigateur ne sait pas flouter. */
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  :root { --panel-opacity: .97 !important; }
+}
+
+/* Garde-fou unique des animations : réglage « Animations » ou préférence du système. */
+:root[data-anim="non"] *, :root[data-anim="non"] *::before, :root[data-anim="non"] *::after {
+  animation: none !important;
+  transition: none !important;
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: .001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .001ms !important;
+    scroll-behavior: auto !important;
+  }
+}

@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mon éditeur — maquette</title>
+  <!-- Thème appliqué avant le premier rendu : aucun flash -->
+  <script src="theme.js"></script>
+  <script>Theme.appliquerAuDemarrage();</script>
+  <link rel="stylesheet" href="theme.css">
+  <link rel="stylesheet" href="maquette.css">
+  <link rel="stylesheet" href="polices/polices.css">
+  <link rel="stylesheet" href="univers.css">
+</head>
+<body>
+  <div class="fond" aria-hidden="true">
+    <div class="fond-base"></div>
+    <div class="fond-voile"></div>
+    <div class="fond-grain"></div>
+    <!-- Décors des univers (univers.css) : un seul canvas, le reste en CSS -->
+    <div class="fond-grille"><i></i></div>
+    <div class="fond-anneaux"></div>
+    <div class="fond-ville"><i class="loin"></i><i class="pres"></i></div>
+    <div class="fond-pluie"><i></i><i></i></div>
+    <canvas class="fond-decor" id="decor"></canvas>
+  </div>
+
+  <a class="evitement" href="#saisie">Aller à la saisie du message</a>
+
+  <div class="app" id="app" data-lat="on" data-act="droite">
+    <aside class="laterale panneau" id="laterale" aria-label="Projets et historique">
+      <div class="marque">
+        <span class="logo" data-icone="sparkles"></span>
+        <span class="marque-nom">Mon éditeur</span>
+        <button class="icone-btn fermer-laterale" id="fermer-laterale" type="button" aria-label="Fermer le panneau" title="Fermer"><span data-icone="x"></span></button>
+      </div>
+
+      <label class="titre-section" for="projet">Projet</label>
+      <div class="choix-projet">
+        <span class="choix-projet-icone" data-icone="folder"></span>
+        <select id="projet">
+          <option>mon-projet</option>
+          <option>mon-editeur</option>
+          <option>site-perso</option>
+        </select>
+        <span class="choix-projet-fleche" data-icone="chevron-down"></span>
+      </div>
+      <details class="ajout-projet">
+        <summary><span data-icone="folder-plus"></span>Ajouter un projet</summary>
+        <form class="ajout-form" onsubmit="return false">
+          <input type="text" placeholder="C:\chemin\du\dossier" autocomplete="off" spellcheck="false" aria-label="Chemin du dossier">
+          <button class="btn btn-secondaire" type="submit">Ajouter</button>
+        </form>
+      </details>
+
+      <button class="btn btn-primaire nouvelle" id="nouvelle" type="button"><span data-icone="plus"></span>Nouvelle</button>
+
+      <h2 class="titre-section">Historique</h2>
+      <nav class="historique" id="historique" aria-label="Conversations"></nav>
+
+      <div class="laterale-pied">
+        <span class="point-vert" aria-hidden="true"></span>
+        Claude Code est prêt
+      </div>
+    </aside>
+
+    <header class="entete panneau" id="entete">
+      <button class="icone-btn" id="bascule-laterale" type="button" aria-label="Afficher ou masquer la barre latérale" title="Barre latérale" aria-pressed="true"><span data-icone="panel-left"></span></button>
+      <div class="ariane">
+        <span class="ariane-projet"><span data-icone="folder"></span><span id="ariane-projet">mon-projet</span></span>
+        <span class="ariane-sep" aria-hidden="true">/</span>
+        <h1 class="ariane-titre" id="titre-conv">Bug du tirage des quiz</h1>
+      </div>
+      <span class="pastille-statut" id="statut" role="status"></span>
+      <div class="lectures" id="lectures" aria-hidden="true"></div>
+      <div class="entete-actions">
+        <div class="demo">
+          <button class="demo-btn" id="demo-btn" type="button" aria-haspopup="menu" aria-expanded="false" title="Simuler des situations (maquette)"><span data-icone="flask"></span>Démo</button>
+          <div class="demo-menu" id="demo-menu" role="menu" hidden>
+            <p class="demo-titre">Simuler</p>
+            <button role="menuitem" type="button" data-demo="stream"><span data-icone="play"></span>Rejouer le scénario</button>
+            <button role="menuitem" type="button" data-demo="destructif"><span data-icone="octagon"></span>Autorisation destructive</button>
+            <button role="menuitem" type="button" data-demo="lecture"><span data-icone="eye"></span>Autorisation de lecture</button>
+            <button role="menuitem" type="button" data-demo="erreur"><span data-icone="alert"></span>Une erreur</button>
+            <button role="menuitem" type="button" data-demo="vide"><span data-icone="message"></span>Conversation vide</button>
+          </div>
+        </div>
+        <span class="separateur" aria-hidden="true"></span>
+        <button class="icone-btn" id="bascule-mode" type="button" aria-label="Passer en thème clair" title="Thème clair / sombre"><span data-icone="sun"></span></button>
+        <button class="btn btn-perso" id="ouvrir-perso" type="button" aria-haspopup="dialog" title="Personnaliser l'apparence"><span data-icone="palette"></span><span class="btn-perso-texte">Personnaliser</span></button>
+        <button class="icone-btn" id="bascule-activite" type="button" aria-label="Afficher ou masquer « Ce que fait Claude »" title="Panneau d'activité" aria-pressed="true"><span data-icone="panel-right"></span></button>
+      </div>
+    </header>
+
+    <main class="centre panneau" id="centre">
+      <div class="fil" id="fil" aria-live="polite">
+        <div class="fil-colonne" id="fil-colonne"></div>
+      </div>
+
+      <form class="composeur" id="composeur" autocomplete="off">
+        <div class="pieces" id="pieces" hidden></div>
+        <div class="saisie-zone">
+          <textarea id="saisie" rows="1" placeholder="Demandez quelque chose à Claude…" aria-label="Votre message"></textarea>
+          <div class="dictee" id="dictee" hidden>
+            <span class="dictee-point" aria-hidden="true"></span>
+            <span class="dictee-temps" id="dictee-temps">0:00</span>
+            <span class="onde" id="onde" aria-hidden="true"></span>
+            <span class="dictee-texte" id="dictee-texte"></span>
+          </div>
+        </div>
+        <div class="composeur-barre">
+          <input id="choix-fichiers" type="file" multiple hidden>
+          <button class="icone-btn" id="joindre" type="button" aria-label="Joindre des images ou des fichiers" title="Joindre des fichiers"><span data-icone="paperclip"></span></button>
+          <button class="icone-btn micro" id="micro" type="button" aria-label="Maintenir pour dicter (ou Ctrl+Espace)" title="Maintenez pour dicter (ou Ctrl+Espace)" aria-pressed="false"><span data-icone="mic"></span><span class="micro-anneau" id="micro-anneau" aria-hidden="true"></span></button>
+          <div class="raccourcis" aria-hidden="true">
+            <span><kbd>Entrée</kbd> envoyer</span>
+            <span><kbd>Maj</kbd>+<kbd>Entrée</kbd> à la ligne</span>
+            <span><kbd>Ctrl</kbd>+<kbd>Espace</kbd> dicter</span>
+          </div>
+          <button class="btn btn-danger arreter" id="arreter" type="button" hidden><span data-icone="square"></span>Arrêter</button>
+          <button class="btn btn-primaire envoyer" id="envoyer" type="submit"><span data-icone="send"></span>Envoyer</button>
+        </div>
+      </form>
+    </main>
+
+    <section class="activite panneau" id="activite" aria-label="Ce que fait Claude">
+      <div class="activite-entete">
+        <div class="activite-titre">
+          <h2>Ce que fait Claude</h2>
+          <span class="activite-compte" id="activite-compte"></span>
+          <span class="jauge" id="jauge" aria-hidden="true"></span>
+        </div>
+        <div class="segment" id="niveau-detail" role="radiogroup" aria-label="Niveau de détail">
+          <button type="button" role="radio" data-detail="resume">Résumé</button>
+          <button type="button" role="radio" data-detail="normal">Normal</button>
+          <button type="button" role="radio" data-detail="detaille">Détaillé</button>
+        </div>
+      </div>
+      <div class="actions" id="actions"></div>
+      <div class="reticule" id="reticule" aria-hidden="true" hidden><div class="reticule-cadre"><span class="reticule-libelle"></span></div></div>
+    </section>
+  </div>
+
+  <div class="voile-tiroir" id="voile-tiroir" hidden></div>
+  <aside class="tiroir" id="tiroir" role="dialog" aria-modal="true" aria-labelledby="tiroir-titre" hidden>
+    <div class="tiroir-entete">
+      <div>
+        <h2 id="tiroir-titre">Personnaliser</h2>
+        <p class="tiroir-sous">Tout s'applique tout de suite, partout.</p>
+      </div>
+      <button class="icone-btn" id="fermer-tiroir" type="button" aria-label="Fermer (Échap)" title="Fermer (Échap)"><span data-icone="x"></span></button>
+    </div>
+    <div class="tiroir-corps" id="tiroir-corps"></div>
+    <p class="tiroir-pied"><span data-icone="save"></span>Enregistré sur cet ordinateur</p>
+  </aside>
+
+  <div class="depot" id="depot" hidden><span data-icone="paperclip"></span>Déposez vos fichiers ici</div>
+  <div class="toast" id="toast" role="status" hidden></div>
+  <div class="invite-sons" id="invite-sons" role="dialog" aria-modal="false" aria-labelledby="invite-sons-titre" hidden>
+    <span class="invite-sons-icone" data-icone="volume"></span>
+    <p id="invite-sons-titre">Activer les sons de l'armure ?</p>
+    <button class="btn btn-primaire btn-petit" type="button" id="invite-sons-oui">Activer</button>
+    <button class="btn btn-contour btn-petit" type="button" id="invite-sons-non">Plus tard</button>
+  </div>
+  <div class="celebration" id="celebration" aria-hidden="true"></div>
+  <div class="crt" aria-hidden="true"></div>
+
+  <script src="sons.js"></script>
+  <script src="effets.js"></script>
+  <script src="maquette.js"></script>
+</body>
+</html>

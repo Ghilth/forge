@@ -1,0 +1,187 @@
+/* FORGE — univers « Jardin zen » (famille Calme, mode clair). Papier de riz, gris de pierre, vert mousse ; le vermillon
+ * ne sert qu'à l'accent (et au sceau « Attention »). Fond : sable ratissé qui glisse très lentement, deux pierres
+ * entourées de cercles ; panneaux en washi bordés d'un trait d'encre fin ; Claude = un ensō tracé au pinceau ; au
+ * travail, l'ensō se dessine lentement et l'eau frémit ; célébration : une feuille d'érable qui tombe (effets.js).
+ * Tout est sous :root[data-univers="zen"] ; le socle commun des univers est dans page/univers.css. */
+
+@property --zen-trace { syntax: "<angle>"; inherits: false; initial-value: 0deg; }
+
+:root[data-univers="zen"] {
+  --encre: #2a2925;
+  --encre-trait: rgb(42 41 37 / .26);
+  --encre-fine: rgb(42 41 37 / .14);
+  --mousse: #4d6a2f;
+  --vermillon: #b0281d;
+  --washi: #fbf9f3;
+  --galet: #e3ddd0;
+  --cadre: var(--encre-trait);
+  --border-strong: rgb(42 41 37 / .34);
+  --shadow-1: none;
+  --shadow-2: 0 1px 0 rgb(255 255 255 / .7) inset, 0 10px 28px -22px rgb(60 50 30 / .45);
+  --shadow-3: 0 0 0 1px var(--encre-trait), 0 30px 70px -30px rgb(60 50 30 / .45);
+  --hover: rgb(77 106 47 / .07);
+  --accent-soft: color-mix(in oklab, var(--accent) 9%, var(--surface));
+  --accent-glow: rgb(176 40 29 / .16);
+  --fibres: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='260'%3E%3Cfilter id='f'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.012 .35' numOctaves='3' seed='9'/%3E%3CfeColorMatrix values='0 0 0 0 .55 0 0 0 0 .5 0 0 0 0 .4 0 0 0 .9 -.52'/%3E%3C/filter%3E%3Crect width='260' height='260' filter='url(%23f)'/%3E%3C/svg%3E");
+  --sable: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='26'%3E%3Cg fill='none' stroke='%239f9480' stroke-opacity='.22' stroke-width='1'%3E%3Cpath d='M0 4.5Q30 1.5 60 4.5T120 4.5T180 4.5T240 4.5'/%3E%3Cpath d='M0 13Q30 10 60 13T120 13T180 13T240 13'/%3E%3Cpath d='M0 21.5Q30 18.5 60 21.5T120 21.5T180 21.5T240 21.5'/%3E%3C/g%3E%3C/svg%3E");
+  --enso: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Cfilter id='b' x='-10%25' y='-10%25' width='120%25' height='120%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' seed='3'/%3E%3CfeDisplacementMap in='SourceGraphic' scale='1.6'/%3E%3C/filter%3E%3Cg filter='url(%23b)' fill='none' stroke='black' stroke-linecap='round'%3E%3Cpath d='M24 5.2C13.5 3.6 5 10.8 5.4 21s8.6 15 16.2 14.2 13-7.6 12.9-14.6c-.1-4.8-2.4-8.6-5.6-11' stroke-width='4.4'/%3E%3Cpath d='M26 6.4c4.5 1.6 7.6 5 8.3 9.4' stroke-width='1.6' opacity='.7'/%3E%3Cpath d='M9 13.5c-1.6 3-2.1 6.2-1.5 9.2' stroke-width='1.1' opacity='.55'/%3E%3C/g%3E%3C/svg%3E");
+  --pinceau: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 8' preserveAspectRatio='none'%3E%3Cpath d='M2 5C40 2.6 90 3.4 150 3.8S260 3 298 4.6L297 5.6C250 6.4 190 5.4 150 5.6S50 6.6 3 6Z'/%3E%3C/svg%3E");
+  --feuille: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Cpath d='M20 3l2.6 8 5.4-4-1 7.4 8.4-1.6-4.4 6.4 6 2.2-7 3.6 2.4 5.6-7.6-1.6L22 37h-1l-.8-8.4-7.6 1.6L15 24.6 8 21l6-2.2-4.4-6.4 8.4 1.6-1-7.4 5.4 4Z'/%3E%3C/svg%3E");
+}
+
+/* ───────── Fond : papier de riz, sable ratissé, deux pierres ───────── */
+:root[data-univers="zen"] .fond-base { filter: none; background:
+  radial-gradient(70% 55% at 85% 0%, rgb(255 255 255 / .55), transparent 70%),
+  var(--sable) 0 0 / 240px 26px,
+  linear-gradient(180deg, #efe9dc, #e9e2d3); }
+:root[data-univers="zen"] .fond-voile { opacity: 1; background: radial-gradient(130% 100% at 50% 45%, transparent 60%, rgb(120 105 80 / .12)); }
+:root[data-univers="zen"] .fond-grain { display: block; opacity: .35; background: var(--fibres) 0 0 / 260px 260px; mix-blend-mode: multiply; }
+/* Le sable « coule » : une couche de lignes glisse d'un motif en deux minutes (à peine perceptible) */
+:root[data-univers="zen"] .fond-grille { display: block; overflow: hidden; }
+:root[data-univers="zen"] .fond-grille i { position: absolute; inset: 0 -240px 0 0; display: block; opacity: .55; background: var(--sable) 0 13px / 240px 26px; animation: zen-sable 150s linear infinite; }
+@keyframes zen-sable { to { transform: translateX(-240px); } }
+/* Les pierres et les cercles ratissés autour (un seul dessin, statique) */
+:root[data-univers="zen"] .fond-anneaux { display: block; background:
+  url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='420' height='300' viewBox='0 0 420 300'%3E%3Cdefs%3E%3CradialGradient id='p' cx='40%25' cy='35%25' r='70%25'%3E%3Cstop offset='0' stop-color='%23a9a395'/%3E%3Cstop offset='.6' stop-color='%23777264'/%3E%3Cstop offset='1' stop-color='%23565246'/%3E%3C/radialGradient%3E%3C/defs%3E%3Cg fill='%23ece6d9'%3E%3Cellipse cx='210' cy='150' rx='196' ry='132'/%3E%3C/g%3E%3Cg fill='none' stroke='%239f9480' stroke-opacity='.4' stroke-width='1.1'%3E%3Cellipse cx='210' cy='150' rx='70' ry='46'/%3E%3Cellipse cx='210' cy='150' rx='92' ry='61'/%3E%3Cellipse cx='210' cy='150' rx='114' ry='76'/%3E%3Cellipse cx='210' cy='150' rx='136' ry='91'/%3E%3Cellipse cx='210' cy='150' rx='158' ry='106'/%3E%3Cellipse cx='210' cy='150' rx='180' ry='121'/%3E%3C/g%3E%3Cellipse cx='214' cy='162' rx='50' ry='14' fill='%23574f3c' opacity='.16'/%3E%3Cpath d='M166 150c2-26 22-42 46-42s42 14 44 36c1 14-14 22-44 22s-48-4-46-16Z' fill='url(%23p)'/%3E%3C/svg%3E") 36% calc(100% - 1vh) / 420px 300px no-repeat,
+  url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='190' viewBox='0 0 260 190'%3E%3Cdefs%3E%3CradialGradient id='p' cx='40%25' cy='35%25' r='70%25'%3E%3Cstop offset='0' stop-color='%23b2ac9e'/%3E%3Cstop offset='1' stop-color='%23605b4e'/%3E%3C/radialGradient%3E%3C/defs%3E%3Cellipse cx='130' cy='95' rx='124' ry='86' fill='%23ece6d9'/%3E%3Cg fill='none' stroke='%239f9480' stroke-opacity='.4' stroke-width='1.1'%3E%3Cellipse cx='130' cy='95' rx='46' ry='30'/%3E%3Cellipse cx='130' cy='95' rx='66' ry='44'/%3E%3Cellipse cx='130' cy='95' rx='86' ry='58'/%3E%3Cellipse cx='130' cy='95' rx='106' ry='72'/%3E%3C/g%3E%3Cpath d='M104 96c1-15 12-25 27-25s25 9 26 21c0 9-9 13-27 13s-27-2-26-9Z' fill='url(%23p)'/%3E%3C/svg%3E") calc(100% - 6vw) 16vh / 260px 190px no-repeat; opacity: .85; }
+
+/* ───────── Panneaux : washi, trait d'encre fin ───────── */
+:root[data-univers="zen"] :is(.laterale, .centre, .activite, .entete, .tiroir) {
+  border-radius: 3px; border: 1px solid var(--encre-trait);
+  background: var(--fibres) 0 0 / 260px 260px, linear-gradient(180deg, rgb(255 255 255 / .5), transparent 120px), color-mix(in oklab, var(--bg-elev-1) 84%, transparent);
+  background-blend-mode: multiply, normal, normal;
+  box-shadow: var(--shadow-2);
+}
+:root[data-univers="zen"] .code-panneau { top: 7px; right: 16px; color: var(--text-muted); letter-spacing: .24em; font-size: 9.5px; font-family: var(--font-label); }
+:root[data-univers="zen"] :is(.centre, .activite) .code-panneau { display: none; }
+/* Un coup de pinceau sous l'en-tête */
+:root[data-univers="zen"] .entete::after { content: ""; position: absolute; left: 18px; right: 30%; bottom: -3px; height: 5px; background: var(--encre); opacity: .32; -webkit-mask: var(--pinceau) 0 0 / 100% 100% no-repeat; mask: var(--pinceau) 0 0 / 100% 100% no-repeat; pointer-events: none; }
+
+/* ───────── Typographie : Marcellus pour les titres, Lexend léger pour le texte ───────── */
+:root[data-univers="zen"] body { font-weight: 350; }
+:root[data-univers="zen"] :is(.ariane-titre, .activite-titre h2, .tiroir-entete h2) { font-weight: 400; letter-spacing: .03em; }
+:root[data-univers="zen"] .ariane-titre { font-size: 1.06em; }
+:root[data-univers="zen"] .ariane-projet { font-family: var(--font-label); letter-spacing: .08em; font-size: .84em; color: var(--text-muted); }
+:root[data-univers="zen"] .marque-nom { font-weight: 400; letter-spacing: .32em; font-size: 1.05em; color: var(--encre); }
+:root[data-univers="zen"] :is(.titre-section, .section-titre, .etiquette, .histo-groupe) { letter-spacing: .2em; font-size: .74em; font-weight: 400; color: var(--text-muted); }
+:root[data-univers="zen"] .titre-section { display: flex; align-items: center; gap: 10px; }
+:root[data-univers="zen"] .titre-section::after { content: ""; flex: 1; height: 4px; background: var(--encre); opacity: .18; -webkit-mask: var(--pinceau) 0 0 / 100% 100% no-repeat; mask: var(--pinceau) 0 0 / 100% 100% no-repeat; }
+:root[data-univers="zen"] :is(.btn, .segment button, .type, .risque, .pastille-statut, .badge, .msg-auteur, .travaille-titre, .demo-btn) { letter-spacing: .1em; font-weight: 400; }
+:root[data-univers="zen"] .autor-question { font-weight: 600; }
+
+/* ───────── Pastille d'état : un galet, un point de mousse ───────── */
+:root[data-univers="zen"] .pastille-statut { height: 26px; padding: 0 14px 0 11px; border-radius: 13px 15px 12px 16px / 14px 12px 15px 13px; background: var(--galet); color: var(--encre); border: 1px solid var(--encre-fine); box-shadow: inset 0 1px 0 rgb(255 255 255 / .6), 0 2px 4px -2px rgb(60 50 30 / .25); font-size: .76em; }
+:root[data-univers="zen"] .pastille-statut .puce { width: 8px; height: 8px; background: var(--mousse); animation: none !important; }
+:root[data-univers="zen"] .pastille-statut[data-etat="travail"] .puce { width: 11px; height: 11px; background: var(--encre); -webkit-mask: var(--enso) center / contain no-repeat; mask: var(--enso) center / contain no-repeat; border-radius: 0; animation: zen-tourne 6s linear infinite !important; }
+:root[data-univers="zen"] .pastille-statut[data-etat="attente"] .puce { background: var(--vermillon); }
+:root[data-univers="zen"] .pastille-statut[data-etat="erreur"] { color: var(--danger-text); }
+:root[data-univers="zen"] .pastille-statut[data-etat="erreur"] .puce { background: var(--vermillon); border-radius: 1px; transform: rotate(45deg); }
+@keyframes zen-tourne { to { transform: rotate(360deg); } }
+:root[data-univers="zen"] .lect b { font-weight: 400; }
+:root[data-univers="zen"] .lect em { color: var(--text); font-weight: 600; }
+
+/* ───────── Boutons : vermillon plein pour l'action principale, trait fin pour les autres ───────── */
+:root[data-univers="zen"] .btn { border-radius: 3px; font-family: var(--font-label); font-size: .9em; }
+:root[data-univers="zen"] .btn-primaire { background: var(--accent); color: var(--on-accent); box-shadow: 0 1px 0 rgb(255 255 255 / .25) inset, 0 6px 14px -10px var(--accent); }
+:root[data-univers="zen"] .btn-primaire:hover { filter: brightness(1.05); }
+:root[data-univers="zen"] :is(.btn-secondaire, .btn-contour, .btn-perso) { background: rgb(255 255 255 / .55); border: 1px solid var(--encre-trait); color: var(--text); }
+:root[data-univers="zen"] :is(.btn-secondaire, .btn-contour, .btn-perso):hover { border-color: var(--mousse); background: rgb(255 255 255 / .85); }
+:root[data-univers="zen"] :is(.icone-btn, .demo-btn, .segment, .segment button, .choix-projet select, .histo-item, .carte, .bulle-vous, .composeur, .commande, .brut, .diff, .puce-piece, .suggestion, kbd, .type, .badge, .risque, .res-icone, .note, .preset, .tuile, .carte-univers, .mes-themes li, .select, .travaille) { border-radius: 3px; }
+:root[data-univers="zen"] :focus-visible { outline: 2px solid var(--mousse); outline-offset: 2px; box-shadow: 0 0 0 4px rgb(77 106 47 / .18); border-radius: 3px; }
+
+/* ───────── Barre latérale ───────── */
+:root[data-univers="zen"] .logo { background: transparent; border: 0; box-shadow: none; color: var(--encre); }
+:root[data-univers="zen"] .logo svg.ic { display: none; }
+:root[data-univers="zen"] .logo::after { content: ""; width: 26px; height: 26px; background: var(--encre); -webkit-mask: var(--enso) center / contain no-repeat; mask: var(--enso) center / contain no-repeat; }
+:root[data-univers="zen"] .histo-item[aria-current="true"] { background: rgb(255 255 255 / .6); border-color: var(--encre-fine); }
+:root[data-univers="zen"] .histo-item[aria-current="true"]::before { left: 0; top: 7px; bottom: 7px; width: 3px; border-radius: 2px; background: var(--mousse); }
+:root[data-univers="zen"] .badge-app { background: rgb(77 106 47 / .1); color: var(--accent-text); border: 1px solid rgb(77 106 47 / .25); }
+:root[data-univers="zen"] :is(.choix-projet select, .ajout-form input) { border-color: var(--encre-trait); background: rgb(255 255 255 / .6); }
+
+/* ───────── Conversation : l'ensō de Claude, le washi des réponses ───────── */
+:root[data-univers="zen"] .avatar { width: 34px; height: 34px; border-radius: 50%; background: transparent; color: var(--encre); box-shadow: none; }
+:root[data-univers="zen"] .avatar svg.ic { display: none; }
+:root[data-univers="zen"] .avatar::after { content: ""; width: 32px; height: 32px; background: var(--encre); -webkit-mask: var(--enso) center / contain no-repeat; mask: var(--enso) center / contain no-repeat; }
+:root[data-univers="zen"] .brouillon .avatar::after { animation: zen-respire 4s ease-in-out infinite; }
+@keyframes zen-respire { 50% { transform: scale(.92) rotate(-8deg); opacity: .75; } }
+:root[data-univers="zen"] .msg-auteur { color: var(--text-muted); font-size: .8em; letter-spacing: .18em; }
+:root[data-univers="zen"] .carte-claude { background: var(--fibres) 0 0 / 260px 260px, var(--washi); background-blend-mode: multiply, normal; border: 1px solid var(--encre-trait); border-radius: 2px; box-shadow: 0 12px 30px -24px rgb(60 50 30 / .55); padding: var(--space-4) var(--space-5); line-height: 1.7; }
+:root[data-univers="zen"] .carte-claude li::marker { content: "◦  "; color: var(--mousse); }
+:root[data-univers="zen"] .carte-claude code { background: #f0ebdf; border-color: var(--encre-fine); }
+:root[data-univers="zen"] .bulle-vous { background: rgb(255 255 255 / .5); border: 1px solid var(--encre-fine); border-left: 3px solid var(--mousse); }
+
+/* Claude travaille : l'ensō se trace lentement, l'eau frémit autour */
+:root[data-univers="zen"] .travaille { background: rgb(255 255 255 / .5); border: 1px solid var(--encre-fine); }
+:root[data-univers="zen"] .travaille-titre { color: var(--text); font-family: var(--font-label); }
+:root[data-univers="zen"] .orbite { width: 34px; height: 34px; }
+:root[data-univers="zen"] .orbite span { inset: 4px; border: 1px solid rgb(77 106 47 / .45); border-radius: 50%; animation: zen-onde 4s ease-out infinite; }
+:root[data-univers="zen"] .orbite span:nth-child(2) { inset: 4px; border-color: rgb(77 106 47 / .45); animation: zen-onde 4s ease-out 2s infinite; }
+:root[data-univers="zen"] .orbite::after { inset: 3px; border-radius: 0; background: var(--encre);
+  -webkit-mask: conic-gradient(from 200deg, #000 var(--zen-trace), transparent 0), var(--enso) center / contain no-repeat; -webkit-mask-composite: source-in;
+  mask: conic-gradient(from 200deg, #000 var(--zen-trace), transparent 0) intersect, var(--enso) center / contain no-repeat;
+  animation: zen-trace 3.6s ease-in-out infinite; }
+@keyframes zen-trace { 0% { --zen-trace: 0deg; opacity: 1; } 70% { --zen-trace: 360deg; opacity: 1; } 100% { --zen-trace: 360deg; opacity: 0; } }
+@keyframes zen-onde { 0% { transform: scale(.4); opacity: 0; } 20% { opacity: 1; } 100% { transform: scale(1.5); opacity: 0; } }
+
+/* ───────── Autorisations : washi ; « Attention » : le sceau vermillon ───────── */
+:root[data-univers="zen"] .autor { border-radius: 2px; border: 1px solid color-mix(in oklab, var(--risque) 40%, var(--encre-trait)); background: var(--fibres) 0 0 / 260px 260px, var(--washi); background-blend-mode: multiply, normal; box-shadow: 0 14px 30px -24px rgb(60 50 30 / .6); }
+:root[data-univers="zen"] .autor-alerte { letter-spacing: .22em; font-family: var(--font-label); font-weight: 400; }
+:root[data-univers="zen"] .autor-icone { border-radius: 50%; }
+:root[data-univers="zen"] .commande { background: #f0ebdf; border-color: var(--encre-fine); }
+:root[data-univers="zen"] .autor[data-risque="attention"] { border: 1px solid var(--vermillon); box-shadow: inset 4px 0 0 var(--vermillon), 0 14px 30px -22px rgb(176 40 29 / .6); }
+:root[data-univers="zen"] .autor[data-risque="attention"] .autor-alerte-code { display: none; }
+/* Le sceau est posé DANS le bandeau (élément du flux, au bout de la ligne) : la ligne grandit à sa taille, rien ne
+   passe jamais dessous — ni l'explication, ni la pastille, ni le dossier, ni les boutons, à toute largeur. */
+:root[data-univers="zen"] .autor[data-risque="attention"] .autor-alerte { margin-bottom: 0; }
+:root[data-univers="zen"] .autor[data-risque="attention"] .autor-alerte-texte { flex: 1; min-width: 0; }
+:root[data-univers="zen"] .autor[data-risque="attention"] .autor-alerte::after { content: "ATTENTION"; flex: none; margin: 4px 6px 2px auto; width: 72px; height: 72px; box-sizing: border-box; display: grid; place-items: center; padding: 4px; text-align: center; font-family: var(--font-label); font-size: 10px; font-weight: 400; letter-spacing: .02em; white-space: nowrap; line-height: 1.1; color: #fff; background: var(--vermillon); border-radius: 6px; box-shadow: inset 0 0 0 3px var(--vermillon), inset 0 0 0 4px rgb(255 255 255 / .75); transform: rotate(-6deg); pointer-events: none; }
+:root[data-univers="zen"] .autor.close .autor-alerte::after { opacity: .4; }
+
+/* ───────── Composeur ───────── */
+:root[data-univers="zen"] .composeur { background: rgb(255 255 255 / .7); border: 1px solid var(--encre-trait); box-shadow: 0 10px 26px -22px rgb(60 50 30 / .6); }
+:root[data-univers="zen"] .composeur:focus-within { border-color: var(--mousse); box-shadow: 0 0 0 3px rgb(77 106 47 / .14); }
+:root[data-univers="zen"] kbd { background: rgb(255 255 255 / .7); border-color: var(--encre-fine); }
+
+/* ───────── Activité : les empreintes laissées dans le sable ───────── */
+:root[data-univers="zen"] .segment { background: rgb(255 255 255 / .5); border-color: var(--encre-fine); }
+:root[data-univers="zen"] .segment button[aria-checked="true"] { background: var(--washi); color: var(--text); box-shadow: inset 0 -2px 0 var(--mousse); }
+:root[data-univers="zen"] .carte { background: rgb(255 255 255 / .55); border-color: var(--encre-fine); }
+:root[data-univers="zen"] .carte[data-statut="cours"] { border-color: rgb(77 106 47 / .5); box-shadow: inset 3px 0 0 var(--mousse); }
+:root[data-univers="zen"] .carte[data-statut="cours"] > .carte-tete::after { background: linear-gradient(100deg, transparent 30%, rgb(77 106 47 / .08) 50%, transparent 70%); background-size: 220% 100%; animation-duration: 4s; }
+:root[data-univers="zen"] .type { background: transparent; border: 1px solid color-mix(in oklab, var(--k) 35%, transparent); }
+:root[data-univers="zen"] .res-icone { border-radius: 50%; }
+:root[data-univers="zen"] .jauge i { width: 7px; height: 7px; border-radius: 50%; background: rgb(42 41 37 / .12); }
+:root[data-univers="zen"] .jauge i.plein { background: var(--mousse); box-shadow: none; }
+:root[data-univers="zen"] .jauge i.actif { background: rgb(77 106 47 / .5); animation-duration: 3s; }
+:root[data-univers="zen"] .reticule-cadre { --q: 8px; --e: 1px; filter: none; }
+:root[data-univers="zen"] .reticule-cadre.verrou { animation-duration: .7s; }
+:root[data-univers="zen"] .reticule-libelle { background: var(--washi); letter-spacing: .18em; font-weight: 400; }
+
+/* ───────── Accueil : un grand ensō sur l'eau immobile ───────── */
+:root[data-univers="zen"] .vide-logo { position: relative; width: 110px; height: 110px; border-radius: 50%; background: transparent; box-shadow: none; color: var(--encre); animation: none; }
+:root[data-univers="zen"] .vide-logo svg.ic { display: none; }
+:root[data-univers="zen"] .vide-logo::after { content: ""; position: absolute; inset: 6px; background: var(--encre); -webkit-mask: var(--enso) center / contain no-repeat; mask: var(--enso) center / contain no-repeat; }
+:root[data-univers="zen"] .vide-anneaux { display: block; position: absolute; inset: 0; }
+:root[data-univers="zen"] .vide-anneaux i { position: absolute; inset: 18px; border-radius: 50%; border: 1px solid rgb(77 106 47 / .35); animation: zen-onde 9s ease-out infinite; }
+:root[data-univers="zen"] .vide-anneaux i:nth-child(2) { animation-delay: 3s; }
+:root[data-univers="zen"] .vide-anneaux i:nth-child(3) { animation-delay: 6s; }
+:root[data-univers="zen"] .vide h2 { font-size: 1.9em; font-weight: 400; letter-spacing: .06em; color: var(--encre); }
+:root[data-univers="zen"] .vide-sous { font-family: var(--font-ui); font-weight: 300; font-size: 1.12em; color: var(--text-muted) !important; letter-spacing: .01em; }
+:root[data-univers="zen"] .suggestion { background: var(--fibres) 0 0 / 260px 260px, rgb(255 255 255 / .6); background-blend-mode: multiply, normal; border: 1px solid var(--encre-fine); box-shadow: none; }
+:root[data-univers="zen"] .suggestion:hover { transform: translateY(-2px); border-color: var(--mousse); box-shadow: 0 10px 24px -20px rgb(60 50 30 / .7); }
+:root[data-univers="zen"] .suggestion svg.ic { color: var(--mousse); }
+:root[data-univers="zen"] .suggestion .brief { color: var(--text-muted); font-weight: 400; letter-spacing: .26em; }
+
+/* ───────── Tiroir et palette ───────── */
+:root[data-univers="zen"] #tiroir { background: var(--fibres) 0 0 / 260px 260px, var(--bg-elev-1); background-blend-mode: multiply, normal; }
+:root[data-univers="zen"] .carte-univers { background: rgb(255 255 255 / .6); border-color: var(--encre-fine); }
+:root[data-univers="zen"] .palette { border-radius: 3px; border: 1px solid var(--encre-trait); background: var(--washi); box-shadow: 0 30px 70px -30px rgb(60 50 30 / .5); }
+:root[data-univers="zen"] .palette-option[aria-selected="true"] { background: rgb(77 106 47 / .1); box-shadow: inset 3px 0 0 var(--mousse); }
+:root[data-univers="zen"] .toast { background: var(--washi); border-color: var(--encre-trait); }
+
+/* ───────── Célébration : discrète, sur une bande de washi (la feuille vient de effets.js) ───────── */
+:root[data-univers="zen"] .celeb-onde { border: 1px solid rgb(77 106 47 / .5); }
+:root[data-univers="zen"] .celebration.joue .celeb-onde { animation-duration: 1.2s; }
+:root[data-univers="zen"] .celeb-onde:nth-child(3) { display: none; }
+:root[data-univers="zen"] .celeb-titre { font-weight: 400; font-size: 27px; letter-spacing: .08em; color: var(--encre); text-shadow: none; background: var(--washi); border-top: 1px solid var(--encre-trait); border-bottom: 1px solid var(--encre-trait); padding: 6px 22px; }
+:root[data-univers="zen"] .celeb-sous { background: transparent; color: var(--text-muted); letter-spacing: .3em; font-weight: 400; }

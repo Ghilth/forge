@@ -1,0 +1,36 @@
+// Terminal rétro — ronronnement grave du tube cathodique et cliquetis épars du télétype (mi éolien, 70 bpm).
+export default {
+  titre: 'Veille du mainframe',
+  tempo: 70,
+  tonique: 'E2',
+  mode: 'eolien',
+  progressions: [[1, 1, 6, 1], [1, 4, 1, 1], [1, 7, 6, 7]],
+  accordParMesures: 4,
+  instruments: {
+    ronron: { type: 'synth', ondes: ['sine', 'sawtooth'], rapports: [1, 1], gain: 0.15, env: { a: 3, d: 1, s: 1, r: 4 },
+      filtre: { type: 'lowpass', f: 140, q: 2 }, vibrato: { f: 0.15, prof: 3 } },
+    sifflement: { type: 'synth', ondes: ['sine'], gain: 0.008, env: { a: 4, d: 1, s: 1, r: 4 } },
+    nappe: { type: 'synth', ondes: ['triangle'], gain: 0.07, env: { a: 3, d: 2, s: 0.7, r: 4 }, filtre: { type: 'lowpass', f: 700 }, reverb: 0.4 },
+    tic: { type: 'bruit', filtre: { type: 'highpass', f: 3500, q: 1 }, duree: 0.012, gain: 0.11, flottementFiltre: 0.3, pan: 0.15 },
+    tac: { type: 'bruit', filtre: { type: 'bandpass', f: 1200, q: 2 }, duree: 0.025, gain: 0.08, pan: -0.15 },
+    bip: { type: 'synth', ondes: ['square'], gain: 0.02, env: { a: 0.002, d: 0.08, s: 0.5, r: 0.03 }, filtre: { type: 'lowpass', f: 2500 } },
+    disque: { type: 'nappe', bruit: 'blanc', filtre: { type: 'bandpass', f: 2200, q: 4 }, lfo: { f: 6, prof: 400 }, gain: 0.012, attaque: 0.3 },
+  },
+  couches: {
+    ronron: { type: 'nappe', instrument: 'ronron', note: 'E1', chevauchement: 1.3 },
+    sifflement: { type: 'nappe', instrument: 'sifflement', note: 'B7', vel: 0.4 },
+    nappe: { type: 'accords', instrument: 'nappe', motif: 'x' + '-'.repeat(63), notes: 3, centre: 'E3', legato: 1.05, chaque: 4, vel: 0.5 },
+    tic: { type: 'rythme', instrument: 'tic', motifs: ['x.x..x...xx.x...', '....x.xx.x......', 'xxx.x..x..x.....', '................', 'x..x.x.x.xx.x.x.'], proba: 0.55, flou: 0.4 },
+    tac: { type: 'rythme', instrument: 'tac', motifs: ['...............x', '.......x........', '................'], proba: 0.6 },
+    bip: { type: 'ponctuel', instrument: 'bip', proba: 0.012, grille: 4, centre: 'B5', etendue: 2, duree: 0.15 },
+    disque: { type: 'rythme', instrument: 'disque', motifs: ['................', 'x---............', '........x-------'], proba: 0.4, chaque: 2 },
+  },
+  sections: [
+    { nom: 'Mise sous tension', mesures: 8, couches: ['ronron', 'sifflement'], facultatives: ['tic'] },
+    { nom: 'Saisie', mesures: 16, couches: ['ronron', 'sifflement', 'tic', 'tac', 'bip'], facultatives: ['nappe', 'disque'] },
+    { nom: 'Calcul', mesures: 16, couches: ['ronron', 'sifflement', 'nappe', 'tic', 'disque'], facultatives: ['tac', 'bip'] },
+    { nom: 'Veille', mesures: 8, couches: ['ronron', 'sifflement', 'nappe'] },
+  ],
+  effets: { reverb: { duree: 1.2, niveau: 0.35 }, delai: { temps: 0.5, retour: 0.2, niveau: 0.2 } },
+  gain: 0.7,
+};

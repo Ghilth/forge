@@ -1,0 +1,22 @@
+FORGE — reconnaissance vocale locale (page/vendor/vosk/)
+
+vosk-worker.js et vosk.wasm proviennent du paquet npm vosk-browser 0.0.8
+(https://github.com/ccoreilly/vosk-browser, Copyright Ciaran O'Reilly), sous licence Apache 2.0 (fichier LICENSE).
+Fichier source du paquet : dist/vosk.js, sha256 29504515526e974f4cb053cf08811c4de5fb2a74007c0a5a957db50eaa8d5d0c.
+Modifications (scripts/vendre-vosk.mjs) : worker et WASM extraits du code en base64 ; les fonctions d'embind qui
+généraient du code (`new Function`) sont remplacées par des fermetures équivalentes ; le journal des messages
+n'est plus sérialisé en JSON hors du niveau « debug » (chaque morceau de son l'était) ; rien d'autre n'est changé.
+
+Le WASM réunit, compilés par Emscripten :
+- Vosk API (Alpha Cephei Inc., Apache 2.0) — https://github.com/alphacep/vosk-api
+- Kaldi (Johns Hopkins University et contributeurs, Apache 2.0) — https://github.com/kaldi-asr/kaldi
+- OpenFst (Google et contributeurs, Apache 2.0) — https://www.openfst.org
+- CLAPACK (Univ. of Tennessee, Univ. of California Berkeley, NAG Ltd., Courant Institute, Argonne National Lab,
+  Rice University ; licence BSD modifiée) — https://www.netlib.org/clapack/
+- libarchive 3.5.1 (Tim Kientzle et contributeurs, licence BSD à 2 clauses) — https://www.libarchive.org
+- zlib (Jean-loup Gailly et Mark Adler, licence zlib)
+- Emscripten runtime (licence MIT / University of Illinois-NCSA)
+Le worker contient aussi tslib (Microsoft, 0BSD : en-tête conservé dans le fichier).
+
+Modèle vocal (jamais livré avec FORGE : téléchargé une fois, sur demande, dans %APPDATA%\mon-editeur\modeles\) :
+vosk-model-small-fr-0.22 (Alpha Cephei Inc., Apache 2.0) — https://alphacephei.com/vosk/models

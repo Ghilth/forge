@@ -1,0 +1,202 @@
+/* FORGE — socle commun des univers (repris de la maquette). Chargé APRÈS style.css.
+ * Un univers restyle toute l'interface : formes, traits, typographie, effets, mouvement. Chaque univers est un paquet
+ * (page/univers/<id>/, format décrit dans docs/univers.md) dont la feuille n'est chargée que s'il est affiché ;
+ * ce fichier garde ce qu'ils partagent :
+ *   0. Socle commun (éléments propres aux univers, accessibilité, démarrage, célébrations)
+ *   5. Aperçus du tiroir (gabarit commun ; chaque paquet a son apercu.css)
+ * Toujours des jetons (theme.js calcule la palette de l'univers depuis l'accent) ; jamais une couleur
+ * de texte « en dur » qui n'ait pas été vérifiée par contraste.cjs.
+ *
+ * Mouvement : transform / opacity seulement. Rien ne clignote plus de 3 fois par seconde.
+ * Le garde-fou « moins d'animations » de theme.css coupe tout ceci sans retirer le style.
+ */
+
+/* ═════════════════════════ 0. SOCLE COMMUN ═════════════════════════ */
+
+.sr-only { position: absolute !important; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+.decode { white-space: pre-wrap; }
+/* Titre de l'en-tête : toujours sur une ligne, coupé par « … » (le texte décodé ne doit pas passer à la ligne) */
+.ariane-titre .decode { white-space: pre; }
+
+/* Éléments qui n'existent que dans les univers */
+.fond-grille, .fond-anneaux, .fond-ville, .fond-pluie, .fond-decor, .crt,
+.lectures, .jauge, .reticule, .code-panneau, .autor-alerte, svg.ic-univers, .micro-anneau, .vide-anneaux, .brief { display: none; }
+:root:not([data-univers="sobre"]) :is(.lectures, .code-panneau, .autor-alerte) { display: flex; }
+:root:not([data-univers="sobre"]) .jauge:not([hidden]) { display: inline-flex; }
+:root:not([data-univers="sobre"]) .reticule:not([hidden]) { display: block; }
+:root:not([data-univers="sobre"]) svg.ic-univers { display: block; }
+:root:not([data-univers="sobre"]) svg.ic-sobre { display: none; }
+:root:not([data-univers="sobre"]) .brief { display: block; }
+:root:not([data-univers="sobre"]) #bascule-mode { display: none; } /* le mode d'un univers est fixé par son manifeste (sombre, ou clair comme le Jardin zen) ; la bascule sert à « Sobre » */
+:where(.activite, .laterale, .entete, .carte-claude, .autor, .composeur, .carte, .bulle-vous, .travaille, .suggestion, .histo-item) { position: relative; }
+
+:where(.fond) > :is(.fond-grille, .fond-anneaux, .fond-ville, .fond-pluie), .fond-decor { position: absolute; inset: 0; pointer-events: none; }
+.fond-decor { width: 100%; height: 100%; }
+/* Le canvas du décor s'affiche quand le paquet de l'univers y dessine (effets.js : boucle du décor) */
+:root:not([data-univers="sobre"]) .fond-decor.actif { display: block; }
+
+/* Typographie commune : titres et étiquettes dans les polices de l'univers */
+:root:not([data-univers="sobre"]) :is(.ariane-titre, .activite-titre h2, .tiroir-entete h2, .vide h2, .marque-nom) { font-family: var(--font-titre); }
+/* La question d'une autorisation reste dans la police de lecture : c'est elle qu'on doit comprendre d'un coup d'œil. */
+:root:not([data-univers="sobre"]) .autor-question { font-weight: 700; font-size: 1.05em; }
+:root:not([data-univers="sobre"]) :is(.titre-section, .section-titre, .etiquette, .histo-groupe, .type, .risque, .pastille-statut, .btn, .segment button, .demo-btn, .msg-auteur, .activite-compte, .diff-morceau, .brief, .autor-alerte, .badge, .travaille-titre, .preset-nom, .sous-titre) {
+  font-family: var(--font-label);
+}
+:root:not([data-univers="sobre"]) :is(.titre-section, .etiquette, .histo-groupe, .type, .risque, .pastille-statut, .btn, .segment button, .demo-btn, .msg-auteur, .badge, .travaille-titre, .sous-titre) {
+  text-transform: uppercase; letter-spacing: .08em;
+}
+:root:not([data-univers="sobre"]) .msg-heure, :root:not([data-univers="sobre"]) .travaille-temps { font-family: var(--font-code); letter-spacing: 0; text-transform: none; }
+
+/* Lectures d'en-tête (décoratives : l'état réel est annoncé par #statut) */
+.lectures { flex: none; align-items: center; gap: var(--space-4); margin-left: var(--space-2); font-family: var(--font-label); font-size: .74em; letter-spacing: .14em; text-transform: uppercase; white-space: nowrap; }
+/* Les lectures cèdent la place en premier : celles qui ne tiennent plus passent sur une ligne cachée (jamais coupées
+   au milieu, jamais par-dessus le titre). */
+.entete > .lectures { flex: 0 1000 auto; min-width: 0; flex-wrap: wrap; align-content: flex-start; height: 1.7em; overflow: hidden; row-gap: 2em; margin-left: 0; }
+/* Premier élément vide : même la première lecture passe à la ligne (cachée) plutôt que d'être coupée en deux. */
+.entete > .lectures::before { content: ''; width: 0; height: 1.7em; }
+.lect { display: inline-flex; align-items: baseline; gap: 7px; }
+.lect b { font-weight: 600; color: var(--text-muted); }
+.lect em { font-style: normal; font-weight: 700; color: var(--accent-text); font-variant-numeric: tabular-nums; }
+.lect-heure em { font-family: var(--font-code); letter-spacing: .04em; color: var(--text); }
+.lectures[data-etat="attente"] .lect:first-child em { color: var(--warning-text); }
+.lectures[data-etat="erreur"] .lect:first-child em { color: var(--danger-text); }
+
+/* Codes des panneaux */
+.code-panneau { position: absolute; top: 5px; right: calc(var(--cut, 10px) + 10px); z-index: 3; font-family: var(--font-label); font-size: 10px; font-weight: 600; letter-spacing: .2em; color: var(--text-muted); pointer-events: none; opacity: .9; }
+
+/* Jauge segmentée (avancement des actions) */
+.jauge { align-items: center; gap: 2px; margin-top: 5px; font-family: var(--font-code); font-size: .72em; color: var(--text-muted); }
+.jauge i { width: 9px; height: 5px; background: color-mix(in oklab, var(--glow) 16%, transparent); }
+.jauge i.plein { background: var(--glow); box-shadow: 0 0 6px color-mix(in oklab, var(--glow) 60%, transparent); }
+.jauge i.actif { background: color-mix(in oklab, var(--glow) 55%, transparent); animation: segment-actif 1.6s ease-in-out infinite; }
+@keyframes segment-actif { 50% { opacity: .35; } }
+.jauge b { margin-left: 8px; font-weight: 700; color: var(--accent-text); }
+
+/* Réticule : se verrouille sur la carte en cours */
+.reticule { position: absolute; top: 0; left: 0; z-index: 6; pointer-events: none; transition: transform .22s var(--ease), opacity .2s; }
+.reticule.repos { opacity: 0; }
+.reticule-cadre { position: absolute; inset: 0; --q: 12px; --e: 2px;
+  background:
+    linear-gradient(var(--glow) 0 0) top left / var(--q) var(--e) no-repeat, linear-gradient(var(--glow) 0 0) top left / var(--e) var(--q) no-repeat,
+    linear-gradient(var(--glow) 0 0) top right / var(--q) var(--e) no-repeat, linear-gradient(var(--glow) 0 0) top right / var(--e) var(--q) no-repeat,
+    linear-gradient(var(--glow) 0 0) bottom left / var(--q) var(--e) no-repeat, linear-gradient(var(--glow) 0 0) bottom left / var(--e) var(--q) no-repeat,
+    linear-gradient(var(--glow) 0 0) bottom right / var(--q) var(--e) no-repeat, linear-gradient(var(--glow) 0 0) bottom right / var(--e) var(--q) no-repeat;
+  filter: drop-shadow(0 0 4px color-mix(in oklab, var(--glow) 70%, transparent));
+}
+.reticule-cadre::before, .reticule-cadre::after { content: ""; position: absolute; top: 50%; width: 14px; height: 1px; background: var(--glow); }
+.reticule-cadre::before { left: -18px; } .reticule-cadre::after { right: -18px; }
+.reticule-cadre.verrou { animation: verrou .34s var(--ease) both; }
+@keyframes verrou { 0% { transform: scale(1.18); opacity: 0; } 60% { transform: scale(.98); opacity: 1; } 100% { transform: none; } }
+.reticule-libelle { position: absolute; right: 22px; top: -7px; padding: 0 6px; line-height: 13px; background: var(--bg-elev-1); font-family: var(--font-label); font-size: 9.5px; font-weight: 700; letter-spacing: .2em; color: var(--accent-text); white-space: nowrap; }
+
+/* Bannière « Autorisation requise » (décorative : la question reste le vrai titre) */
+.autor-alerte { align-items: center; gap: 8px; margin: calc(var(--space-1) * -1) 0 calc(var(--space-1) * -1); font-size: .74em; font-weight: 700; letter-spacing: .2em; color: var(--risque-text); }
+.autor-alerte-icone svg.ic { width: 14px; height: 14px; display: block; }
+.autor-alerte-code { margin-left: auto; font-family: var(--font-code); letter-spacing: .06em; color: var(--text-muted); font-weight: 600; }
+
+/* Invitation à activer les sons */
+.invite-sons { position: fixed; left: 50%; bottom: 96px; z-index: 72; transform: translateX(-50%); display: flex; align-items: center; gap: var(--space-3); padding: 10px 12px 10px 16px; border: 1px solid color-mix(in oklab, var(--glow) 55%, var(--border)); background: var(--bg-elev-2); color: var(--text); border-radius: var(--radius); box-shadow: var(--shadow-3), 0 0 30px -10px var(--accent-glow); animation: entree .3s var(--ease) both; }
+.invite-sons p { margin: 0; font-weight: 650; font-family: var(--font-label); letter-spacing: .03em; }
+.invite-sons-icone { color: var(--accent-text); display: grid; }
+
+/* Toast dans un univers : pas d'inversion, un panneau lumineux */
+:root:not([data-univers="sobre"]) .toast { background: var(--bg-elev-2); color: var(--text); border: 1px solid color-mix(in oklab, var(--glow) 50%, var(--border)); font-family: var(--font-label); letter-spacing: .04em; }
+
+/* Micro : onde circulaire (rayons orientés par maquette.js, transform seulement) */
+.micro { position: relative; overflow: visible; }
+.micro-anneau { position: absolute; inset: 0; pointer-events: none; }
+.micro-anneau i { position: absolute; left: calc(50% - 1px); top: calc(50% - 5px); width: 2px; height: 10px; border-radius: 1px; background: var(--glow); transform-origin: 50% 50%; box-shadow: 0 0 4px var(--glow); }
+:root:not([data-univers="sobre"]) .micro.ecoute .micro-anneau { display: block; }
+
+/* Séquence de démarrage */
+.boot { position: fixed; inset: 0; z-index: 90; display: grid; place-items: center; background: radial-gradient(60% 60% at 50% 50%, color-mix(in oklab, var(--glow) 12%, transparent), transparent 70%); pointer-events: none; transition: opacity .3s; }
+.boot.fin { opacity: 0; }
+.boot-centre { display: flex; flex-direction: column; align-items: center; gap: 14px; text-align: center; }
+.boot-anneau { position: relative; width: 84px; height: 84px; }
+.boot-anneau i { position: absolute; inset: 0; border-radius: 50%; border: 2px solid transparent; border-top-color: var(--glow); border-right-color: var(--glow); animation: tourne 1s linear infinite; filter: drop-shadow(0 0 6px var(--glow)); }
+.boot-anneau i + i { inset: 14px; border-top-color: var(--accent-2); border-right-color: transparent; border-left-color: var(--accent-2); animation-duration: .7s; animation-direction: reverse; }
+.boot-titre { margin: 0; font-family: var(--font-titre); font-weight: 700; letter-spacing: .3em; font-size: 15px; color: var(--text); text-shadow: 0 0 12px var(--accent-glow); animation: boot-ligne .3s var(--ease) both; }
+.boot-lignes { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 4px; font-family: var(--font-code); font-size: 12px; min-width: 330px; }
+.boot-lignes li { display: flex; gap: 10px; justify-content: space-between; color: var(--text-muted); animation: boot-ligne .25s var(--ease) calc(.18s + var(--i) * .17s) both; }
+.boot-lignes li::after { content: ""; order: 1; flex: 1; border-bottom: 1px dotted var(--border-strong); margin-bottom: 5px; }
+.boot-lignes b { order: 2; color: var(--accent-text); }
+.boot-passer { margin: 10px 0 0; font-family: var(--font-label); font-size: 11px; letter-spacing: .12em; text-transform: uppercase; color: var(--text-muted); }
+@keyframes boot-ligne { from { opacity: 0; transform: translateX(-10px); } }
+/* Les panneaux s'allument l'un après l'autre (comme un écran qu'on met sous tension) */
+html.boot-en-cours .laterale { --bi: 0; } html.boot-en-cours .entete { --bi: 1; }
+html.boot-en-cours .centre { --bi: 2; } html.boot-en-cours .activite { --bi: 3; }
+html.boot-en-cours .panneau { animation: allumage .5s var(--ease) calc(.22s + var(--bi) * .12s) both; }
+@keyframes allumage {
+  0% { transform: scaleX(.04) scaleY(.006); opacity: 0; }
+  40% { transform: scaleX(1) scaleY(.006); opacity: 1; }
+  100% { transform: none; opacity: 1; }
+}
+
+/* Célébrations (≤ 1,2 s, jamais bloquantes) */
+.celebration { position: fixed; inset: 0; z-index: 75; pointer-events: none; }
+.celeb-scene { position: absolute; left: var(--cx); top: var(--cy); transform: translate(-50%, -50%); display: flex; flex-direction: column; align-items: center; gap: 6px; }
+.celeb-onde { position: absolute; left: 50%; top: 50%; width: 360px; height: 360px; margin: -180px 0 0 -180px; border-radius: 50%; border: 2px solid var(--glow); opacity: 0; }
+.celebration.joue .celeb-onde { animation: onde-radiale 1.05s var(--ease) both; }
+.celebration.joue .celeb-onde:nth-child(2) { animation-delay: .12s; }
+.celebration.joue .celeb-onde:nth-child(3) { animation-delay: .24s; }
+@keyframes onde-radiale { 0% { transform: scale(.15); opacity: .9; } 100% { transform: scale(1.5); opacity: 0; } }
+.celeb-barre { display: none; }
+.celeb-titre, .celeb-sous { position: relative; margin: 0; padding: 4px 16px; background: color-mix(in oklab, var(--bg) 92%, transparent); white-space: nowrap; }
+.celeb-titre { font-family: var(--font-titre); font-weight: 800; font-size: 26px; letter-spacing: .22em; color: var(--text); text-shadow: 0 0 18px var(--accent-glow); }
+.celeb-sous { font-family: var(--font-label); font-size: 12px; font-weight: 700; letter-spacing: .3em; color: var(--accent-text); }
+.celebration.joue .celeb-scene { animation: celeb-scene 1.2s var(--ease) both; }
+@keyframes celeb-scene { 0% { opacity: 0; transform: translate(-50%, -50%) scale(.92); } 15% { opacity: 1; transform: translate(-50%, -50%) scale(1); } 80% { opacity: 1; } 100% { opacity: 0; } }
+
+/* Suggestions « mission briefs » */
+.brief { font-family: var(--font-label); font-size: .68em; font-weight: 700; letter-spacing: .22em; color: var(--accent-text); }
+:root:not([data-univers="sobre"]) .suggestion { display: grid; grid-template-columns: auto 1fr; align-items: center; column-gap: var(--space-3); row-gap: 4px; align-content: start; }
+:root:not([data-univers="sobre"]) .suggestion .brief { grid-column: 1 / -1; }
+.vide-sous { font-family: var(--font-titre); font-size: 1.12em; color: var(--accent-text) !important; letter-spacing: .04em; margin-top: calc(var(--space-2) * -1) !important; }
+
+/* Tiroir : cartes d'univers et sous-sections */
+/* Univers rangés par famille ; chaque carte a son aperçu « cinéma » (une petite scène dans le style de l'univers) */
+.univers-liste { display: flex; flex-direction: column; gap: var(--space-4); }
+.famille-univers { display: flex; flex-direction: column; gap: var(--space-2); }
+.famille-titre { display: flex; align-items: center; gap: 8px; margin: 0; font-size: .72em; font-weight: 750; letter-spacing: .14em; text-transform: uppercase; color: var(--text-muted); }
+.famille-titre::after { content: ""; flex: 1; height: 1px; background: var(--border); }
+.famille-nb { font-weight: 600; letter-spacing: 0; opacity: .8; }
+.univers-grille { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-2); }
+.carte-univers { position: relative; display: flex; flex-direction: column; align-items: stretch; gap: 6px; padding: 5px 5px 9px; border: 1px solid var(--border); background: var(--surface); border-radius: var(--radius); text-align: left; transition: transform var(--duree) var(--ease), border-color var(--duree), box-shadow var(--duree); }
+.carte-univers:hover { transform: translateY(-2px); border-color: var(--border-strong); box-shadow: var(--shadow-2); }
+.carte-univers[aria-pressed="true"] { border-color: var(--accent); box-shadow: 0 0 0 2px var(--accent-ring), 0 0 24px -8px var(--accent-glow); }
+.carte-univers[data-choix-univers="sobre"] { grid-column: 1 / -1; }
+.carte-univers .coche { top: 10px; right: 10px; }
+.carte-univers-texte { display: flex; flex-direction: column; gap: 2px; min-width: 0; padding: 0 4px; }
+.carte-univers-nom { font-weight: 750; font-size: .95em; line-height: 1.25; }
+.carte-univers-accroche { font-size: .76em; color: var(--text-muted); line-height: 1.35; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.sous-section { display: flex; flex-direction: column; gap: var(--space-3); padding-top: var(--space-3); border-top: 1px dashed var(--border); }
+.sous-titre { display: flex; align-items: center; gap: 6px; font-size: .74em; font-weight: 750; letter-spacing: .08em; text-transform: uppercase; color: var(--text-muted); }
+.sous-titre svg.ic { color: var(--accent-text); width: 14px; height: 14px; }
+.bloc-effets { display: flex; flex-direction: column; gap: var(--space-3); }
+.puce-couleur { width: 10px; height: 10px; border-radius: 50%; box-shadow: 0 0 6px currentColor; }
+.tiroir select.select { width: 100%; }
+
+/* Focus : toujours évident, dans le style de l'univers */
+:root:not([data-univers="sobre"]) :focus-visible { outline: 2px solid var(--glow); outline-offset: 2px; box-shadow: 0 0 0 4px color-mix(in oklab, var(--glow) 28%, transparent); border-radius: 0; }
+
+/* ═════════════════════════ 5. APERÇUS DU TIROIR ═════════════════════════ */
+/* Chaque aperçu garde ses propres couleurs et polices, quel que soit l'univers affiché. */
+.apercu-univers { position: relative; flex: none; width: 100%; height: 92px; overflow: hidden; display: block; border-radius: calc(var(--radius) - 3px); font-style: normal; }
+.carte-univers[data-choix-univers="sobre"] .apercu-univers { height: 74px; }
+/* Les aperçus bougent un peu au survol de leur carte seulement (rien ne s'anime tout seul dans le tiroir) */
+.apercu-univers > i { transition: transform .6s var(--ease); }
+.apercu-univers > i { position: absolute; display: block; font-style: normal; }
+.apercu-univers .mini { height: 100%; border: 0; border-radius: 0; }
+/* Le tiroir de réglages est toujours opaque : on y lit de petits textes d'aide. */
+:root:not([data-univers="sobre"]) #tiroir { background: linear-gradient(180deg, color-mix(in oklab, var(--glow) 6%, var(--bg-elev-1)), var(--bg-elev-1) 160px); -webkit-backdrop-filter: none; backdrop-filter: none; }
+
+/* ═════════════════════════ Écrans étroits ═════════════════════════ */
+@media (max-width: 1640px) { .lect:nth-child(2) { display: none; } }
+@media (max-width: 1360px) { .lect:nth-child(1) { display: none; } }
+@media (max-width: 1100px) { .lectures { display: none !important; } }
+@media (max-width: 820px) {
+  :root:not([data-univers="sobre"]) .code-panneau { display: none; }
+  .celeb-titre { font-size: 20px !important; }
+  .boot-lignes { min-width: 0; width: 80vw; }
+  .invite-sons { left: 8px; right: 8px; transform: none; flex-wrap: wrap; }
+}

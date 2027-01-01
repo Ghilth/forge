@@ -1,0 +1,298 @@
+<!doctype html>
+<html lang="fr" class="demarrage">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>FORGE</title>
+  <link rel="icon" href="/icones/forge.svg" type="image/svg+xml">
+  <link rel="icon" href="/icones/forge-32.png" sizes="32x32" type="image/png">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <meta name="theme-color" content="#0a1828">
+  <!-- Apparence appliquée avant le premier rendu : aucun flash (réglages gardés sur cet ordinateur) -->
+  <!-- Univers : manifestes des paquets (page/univers/<id>/), registre, puis moteur de thème -->
+  <script src="/univers/manifestes.js"></script>
+  <script src="/univers/index.js"></script>
+  <script src="/theme.js"></script>
+  <link rel="stylesheet" href="/theme.css">
+  <link rel="stylesheet" href="/style.css">
+  <link rel="stylesheet" href="/polices.css">
+  <link rel="stylesheet" href="/univers.css">
+  <!-- Ici : la feuille de l'univers affiché (univers/<id>/univers.css), posée par ce script -->
+  <script src="/theme-demarrage.js"></script>
+  <link rel="stylesheet" href="/editeur.css">
+  <link rel="stylesheet" href="/mini-hud.css">
+  <link rel="stylesheet" href="/lecteur.css">
+  <link rel="stylesheet" href="/progression.css">
+  <link rel="stylesheet" href="/hologramme.css">
+  <link rel="stylesheet" href="/voix.css">
+  <link rel="stylesheet" href="/ergonomie.css">
+  <script defer src="/sons.js"></script>
+  <script defer src="/effets.js"></script>
+  <script type="module" src="/app.js"></script>
+</head>
+<body>
+  <div class="fond" aria-hidden="true">
+    <div class="fond-base"></div>
+    <div class="fond-voile"></div>
+    <div class="fond-grain"></div>
+    <div class="fond-grille"><i></i></div>
+    <div class="fond-anneaux"></div>
+    <div class="fond-ville"><i class="loin"></i><i class="pres"></i></div>
+    <div class="fond-pluie"><i></i><i></i></div>
+    <canvas class="fond-decor" id="decor"></canvas>
+  </div>
+
+  <a class="evitement" href="#saisie">Aller à la saisie du message</a>
+  <div id="bandeau" class="bandeau" role="alert" hidden>Connexion au serveur perdue — relancez FORGE si elle ne revient pas</div>
+  <div id="claude-absent" class="claude-absent" role="alert" hidden>
+    <strong>Claude Code est introuvable</strong>
+    <p id="claude-absent-texte"></p>
+    <p class="claude-absent-actions">
+      <a id="claude-absent-lien" href="https://code.claude.com/docs/fr/setup" target="_blank" rel="noopener noreferrer">Ouvrir le guide d’installation</a>
+      <button type="button" id="claude-absent-fermer">Fermer</button>
+    </p>
+  </div>
+
+  <div class="app" id="app" data-lat="on" data-act="droite">
+    <!-- Barre d'activité (univers « Sobre », façon VS Code) : vues de la barre latérale, panneau, palette -->
+    <nav class="barre-activite" id="barre-activite" role="toolbar" aria-orientation="vertical" aria-label="Barre d'activité">
+      <button class="ba-btn" type="button" data-vue="conversations" aria-label="Conversations (Ctrl+Maj+E)" data-infobulle="Conversations (Ctrl+Maj+E)"><span data-icone="messages"></span></button>
+      <button class="ba-btn" type="button" data-vue="recherche" aria-label="Rechercher dans l'historique (Ctrl+Maj+F)" data-infobulle="Rechercher dans l'historique (Ctrl+Maj+F)" tabindex="-1"><span data-icone="search"></span></button>
+      <button class="ba-btn" type="button" data-vue="projets" aria-label="Projets" data-infobulle="Projets" tabindex="-1"><span data-icone="folders"></span></button>
+      <button class="ba-btn" type="button" data-commande="panneau" aria-label="Activité de Claude (Ctrl+J)" data-infobulle="Activité de Claude (Ctrl+J)" tabindex="-1"><span data-icone="layers"></span><span class="ba-pastille" id="ba-pastille" hidden></span></button>
+      <button class="ba-btn" type="button" data-commande="holo" aria-label="Hologramme 3D du projet (Ctrl+Maj+H)" data-infobulle="Hologramme 3D du projet (Ctrl+Maj+H)" tabindex="-1"><span data-icone="orbite"></span></button>
+      <button class="ba-btn" type="button" data-commande="musique" aria-label="Musique" data-infobulle="Musique" tabindex="-1"><span data-icone="music"></span></button>
+      <button class="ba-btn" type="button" data-commande="missions" aria-label="Missions : journal de bord et trophées" data-infobulle="Missions : journal de bord et trophées" tabindex="-1"><span data-icone="trophy"></span></button>
+      <span class="ba-espace" aria-hidden="true"></span>
+      <button class="ba-btn" type="button" data-commande="raccourcis" aria-label="Raccourcis clavier (Ctrl+/)" data-infobulle="Raccourcis clavier (Ctrl+/)" tabindex="-1"><span data-icone="clavier"></span></button>
+      <button class="ba-btn" type="button" data-commande="palette" aria-label="Toutes les commandes (Ctrl+Maj+P)" data-infobulle="Toutes les commandes (Ctrl+Maj+P)" tabindex="-1"><span data-icone="command"></span></button>
+      <button class="ba-btn" type="button" data-commande="perso" aria-label="Personnaliser l'apparence" data-infobulle="Personnaliser l'apparence" tabindex="-1"><span data-icone="settings"></span></button>
+    </nav>
+
+    <aside class="laterale panneau" id="laterale" aria-label="Projets et historique" data-vue="conversations" data-projets="fermes">
+      <div class="marque">
+        <span class="logo" data-icone="reacteur"></span>
+        <span class="marque-nom">FORGE</span>
+        <button class="icone-btn fermer-laterale" id="fermer-laterale" type="button" aria-label="Fermer le panneau" title="Fermer"><span data-icone="x"></span></button>
+      </div>
+      <div class="laterale-titre">
+        <h2 id="laterale-titre-texte">Conversations</h2>
+        <button class="icone-btn" id="titre-nouvelle" type="button" aria-label="Nouvelle conversation" title="Nouvelle conversation"><span data-icone="plus"></span></button>
+        <button class="icone-btn" id="titre-rafraichir" type="button" aria-label="Actualiser l'historique" title="Actualiser"><span data-icone="rotate"></span></button>
+      </div>
+
+      <div class="vue vue-projets">
+      <span class="titre-section" id="titre-projet">Projet</span>
+      <div class="choix-projet">
+        <select id="projet" hidden tabindex="-1" aria-hidden="true"></select>
+        <button class="bouton-projet" id="bouton-projet" type="button" aria-expanded="false" aria-controls="panneau-projets" aria-labelledby="titre-projet bouton-projet-nom" title="Changer de projet, ouvrir un dossier, créer un projet">
+          <span class="choix-projet-icone" data-icone="folder"></span>
+          <span class="bouton-projet-nom" id="bouton-projet-nom">—</span>
+          <span class="choix-projet-fleche" data-icone="chevron-down"></span>
+        </button>
+      </div>
+      <div class="panneau-projets" id="panneau-projets">
+        <div class="projets-actions">
+          <button class="btn btn-secondaire btn-petit" id="ouvrir-dossier" type="button" title="Choisir un dossier de votre ordinateur, comme dans VS Code"><span data-icone="folder-open"></span>Ouvrir un dossier…</button>
+          <button class="btn btn-contour btn-petit" id="nouveau-projet" type="button" title="Créer un dossier tout neuf pour un nouveau projet"><span data-icone="folder-plus"></span>Nouveau projet…</button>
+        </div>
+        <p class="projets-recents-titre" id="projets-recents-titre">Projets récents</p>
+        <div class="liste-projets" id="liste-projets" role="list" aria-labelledby="projets-recents-titre"></div>
+        <details class="ajout-projet">
+          <summary><span data-icone="pencil"></span>Ajouter par chemin</summary>
+          <form class="ajout-form" id="form-projet">
+            <input id="chemin-projet" type="text" placeholder="C:\chemin\du\dossier" autocomplete="off" spellcheck="false" aria-label="Chemin du dossier">
+            <button class="btn btn-secondaire" type="submit">Ajouter</button>
+          </form>
+          <p id="erreur-projet" class="erreur-champ" role="alert" hidden></p>
+        </details>
+      </div>
+      </div>
+
+      <button class="btn btn-primaire nouvelle" id="nouvelle" type="button"><span data-icone="plus"></span>Nouvelle</button>
+
+      <div class="vue vue-conversations">
+      <h2 class="titre-section">Historique</h2>
+      <button class="section-racine" id="racine-historique" type="button" aria-expanded="true" aria-controls="historique"><span data-icone="chevron-down" class="chevron-section"></span><span id="racine-nom">Projet</span></button>
+      <nav class="historique" id="historique" aria-label="Conversations"></nav>
+      </div>
+
+      <div class="vue vue-recherche">
+        <input class="recherche-champ" id="recherche-historique" type="search" placeholder="Rechercher dans l'historique" aria-label="Rechercher dans l'historique" autocomplete="off" spellcheck="false">
+        <p class="recherche-compte" id="recherche-compte" aria-live="polite"></p>
+        <div class="resultats-recherche" id="resultats-recherche" role="list" aria-label="Résultats"></div>
+      </div>
+
+      <div class="laterale-pied" id="laterale-pied">
+        <span class="point-vert" aria-hidden="true"></span>
+        <span id="pied-texte">Connexion…</span>
+      </div>
+    </aside>
+
+    <header class="entete panneau" id="entete">
+      <div class="onglets" role="group" aria-label="Conversation ouverte">
+        <div class="onglet" id="onglet" data-travail="non">
+          <span class="onglet-icone" data-icone="messages"></span>
+          <span class="onglet-titre" id="onglet-titre">Nouvelle conversation</span>
+          <span class="onglet-point" aria-hidden="true" title="Claude travaille"></span>
+          <button class="onglet-fermer" id="onglet-fermer" type="button" aria-label="Fermer la conversation" title="Fermer la conversation"><span data-icone="x"></span></button>
+        </div>
+        <button class="icone-btn onglet-nouveau" id="onglet-nouveau" type="button" aria-label="Nouvelle conversation" title="Nouvelle conversation"><span data-icone="plus"></span></button>
+      </div>
+      <button class="icone-btn" id="bascule-laterale" type="button" aria-label="Afficher ou masquer la barre latérale (Ctrl+B)" title="Barre latérale (Ctrl+B)" aria-pressed="true"><span data-icone="panel-left"></span></button>
+      <div class="ariane">
+        <span class="ariane-projet"><span data-icone="folder"></span><span id="ariane-projet">—</span></span>
+        <span class="ariane-sep" aria-hidden="true"><span class="sep-univers">/</span><span class="sep-sobre" data-icone="chevron-right"></span></span>
+        <span class="ariane-conv" aria-hidden="true" data-icone="messages"></span>
+        <h1 class="ariane-titre" id="titre-conv">Nouvelle conversation</h1>
+      </div>
+      <span class="pastille-statut" id="statut" role="status" data-etat="pret"><span class="puce"></span><span id="statut-texte">Prêt</span></span>
+      <div class="lectures" id="lectures" aria-hidden="true"></div>
+      <div class="entete-actions" role="toolbar" aria-label="Barre d'outils">
+        <button class="icone-btn" id="outil-nouvelle" type="button" aria-label="Nouvelle conversation" title="Nouvelle conversation" data-infobulle="Nouvelle conversation"><span data-icone="plus"></span></button>
+        <button class="icone-btn" id="outil-holo" type="button" aria-label="Hologramme 3D du projet (Ctrl+Maj+H)" title="Hologramme 3D du projet (Ctrl+Maj+H)"><span data-icone="orbite"></span></button>
+        <button class="icone-btn" id="outil-palette" type="button" aria-label="Toutes les commandes (Ctrl+Maj+P)" title="Toutes les commandes (Ctrl+Maj+P)"><span data-icone="command"></span></button>
+        <button class="icone-btn" id="ouvrir-minihud" type="button" aria-label="Ouvrir le mini-HUD (Ctrl+Maj+M)" title="Mini-HUD : une petite fenêtre qui garde FORGE à l'œil (Ctrl+Maj+M)" aria-pressed="false" hidden><span data-icone="pip"></span></button>
+        <button class="icone-btn" id="bascule-mode" type="button" aria-label="Passer en thème clair" title="Thème clair / sombre"><span data-icone="sun"></span></button>
+        <button class="btn btn-perso" id="ouvrir-perso" type="button" aria-haspopup="dialog" aria-expanded="false" aria-label="Personnaliser l'apparence" title="Personnaliser l'apparence"><span data-icone="palette"></span><span class="btn-perso-texte">Personnaliser</span></button>
+        <button class="icone-btn" id="bascule-activite" type="button" aria-label="Afficher ou masquer « Ce que fait Claude »" title="Panneau « Ce que fait Claude » (Ctrl+J)" aria-pressed="true"><span data-icone="panel-right"></span></button>
+      </div>
+    </header>
+
+    <main class="centre panneau" id="centre">
+      <div class="fil" id="fil" aria-live="polite">
+        <div class="fil-colonne" id="fil-colonne"></div>
+      </div>
+
+      <form class="composeur" id="composeur" autocomplete="off">
+        <div class="pieces" id="pieces" hidden></div>
+        <p id="erreur-pieces" class="erreur-champ" role="alert" hidden></p>
+        <div class="saisie-zone">
+          <textarea id="saisie" rows="1" placeholder="Demandez quelque chose à Claude…" aria-label="Votre message"></textarea>
+          <div class="dictee" id="dictee" hidden>
+            <span class="dictee-point" aria-hidden="true"></span>
+            <span class="dictee-temps" id="dictee-temps">0:00</span>
+            <span class="onde" id="onde" aria-hidden="true"></span>
+            <span class="dictee-texte" id="dictee-texte" aria-live="polite"></span>
+          </div>
+        </div>
+        <div class="composeur-barre">
+          <input id="choix-fichiers" type="file" multiple hidden>
+          <button class="icone-btn" id="joindre" type="button" aria-label="Joindre des images ou des fichiers" title="Joindre des fichiers"><span data-icone="paperclip"></span></button>
+          <button class="icone-btn micro" id="micro" type="button" aria-label="Maintenir pour dicter (ou Ctrl+Espace)" title="Dicter : maintenez le bouton et parlez (Ctrl+Espace)" aria-pressed="false"><span data-icone="mic"></span><span class="micro-anneau" id="micro-anneau" aria-hidden="true"></span></button>
+          <span class="composeur-espace" aria-hidden="true"></span>
+          <button class="icone-btn aide-raccourcis" id="aide-raccourcis" type="button" aria-haspopup="dialog" aria-label="Raccourcis clavier (Ctrl+/)" title="Raccourcis clavier (Ctrl+/)"><span data-icone="aide"></span></button>
+          <button class="btn btn-danger arreter" id="arreter" type="button" hidden><span data-icone="square"></span>Arrêter</button>
+          <button class="btn btn-primaire envoyer" id="envoyer" type="submit"><span data-icone="send"></span>Envoyer</button>
+        </div>
+      </form>
+    </main>
+
+    <section class="activite panneau" id="activite" aria-label="Ce que fait Claude" data-onglet="activite">
+      <div class="separateur-panneau" id="separateur" role="separator" tabindex="0" aria-label="Redimensionner le panneau (flèches)" title="Glissez pour redimensionner (double-clic : taille d'origine)"></div>
+      <div class="activite-entete">
+        <div class="panneau-onglets" role="tablist" aria-label="Panneau">
+          <button type="button" role="tab" id="onglet-activite" data-onglet="activite" aria-controls="actions" aria-selected="true">Activité<span class="panneau-compte" id="panneau-compte"></span></button>
+          <button type="button" role="tab" id="onglet-sortie" data-onglet="sortie" aria-controls="sortie" aria-selected="false" tabindex="-1">Sortie</button>
+          <button type="button" role="tab" id="onglet-holo" data-onglet="hologramme" aria-controls="holo" aria-selected="false" tabindex="-1">Hologramme</button>
+        </div>
+        <div class="activite-titre">
+          <h2>Ce que fait Claude</h2>
+          <span class="activite-compte" id="activite-compte"></span>
+          <span class="jauge" id="jauge" aria-hidden="true"></span>
+        </div>
+        <div class="segment" id="niveau-detail" role="radiogroup" aria-label="Niveau de détail">
+          <button type="button" role="radio" data-detail="resume">Résumé</button>
+          <button type="button" role="radio" data-detail="normal">Normal</button>
+          <button type="button" role="radio" data-detail="detaille">Détaillé</button>
+        </div>
+        <button class="icone-btn bascule-holo" id="bascule-holo" type="button" aria-pressed="false" aria-label="Hologramme 3D du projet (Ctrl+Maj+H)" title="Hologramme 3D du projet (Ctrl+Maj+H)"><span data-icone="orbite"></span></button>
+        <button class="icone-btn panneau-fermer" id="panneau-fermer" type="button" aria-label="Fermer le panneau (Ctrl+J)" title="Fermer le panneau (Ctrl+J)"><span data-icone="x"></span></button>
+      </div>
+      <div class="actions" id="actions"></div>
+      <div class="sortie" id="sortie" role="tabpanel" aria-labelledby="onglet-sortie" tabindex="0" hidden>
+        <p class="sortie-vide" id="sortie-vide">Aucune commande lancée pour l'instant. La sortie brute de la dernière commande s'affichera ici.</p>
+        <pre class="sortie-texte" id="sortie-texte" hidden></pre>
+      </div>
+      <div class="holo" id="holo" role="tabpanel" aria-labelledby="onglet-holo" hidden>
+        <div class="holo-barre">
+          <span class="holo-titre">Hologramme</span>
+          <span class="holo-info" id="holo-info"></span>
+          <button class="icone-btn" id="holo-suivre" type="button" aria-pressed="false" title="Suivre Claude : la vue glisse vers le fichier en cours"><span data-icone="viser"></span><span class="holo-btn-texte">Suivre Claude</span></button>
+          <button class="icone-btn" id="holo-recentrer" type="button" aria-label="Recentrer la vue" title="Recentrer la vue"><span data-icone="rotate"></span></button>
+          <button class="icone-btn" id="holo-plein" type="button" aria-pressed="false" aria-label="Plein écran (Échap pour sortir)" title="Plein écran (Échap pour sortir)"><span data-icone="agrandir"></span></button>
+        </div>
+        <div class="holo-scene" id="holo-scene" tabindex="0" role="application" aria-roledescription="vue 3D"
+          aria-label="Hologramme du projet. Flèches : tourner. Plus et moins : zoomer. Tab : fichiers récemment actifs. Entrée : fiche du fichier. Échap : désélectionner."
+          aria-describedby="holo-annonce">
+          <div class="holo-balayage" aria-hidden="true"></div>
+          <div class="holo-etiquettes" id="holo-etiquettes" aria-hidden="true"></div>
+          <div class="holo-infobulle" id="holo-infobulle" role="tooltip" hidden></div>
+          <p class="holo-attente" id="holo-attente" hidden></p>
+        </div>
+        <p class="sr-only" id="holo-annonce" aria-live="polite"></p>
+        <section class="holo-fiche" id="holo-fiche" aria-label="Fichier choisi" hidden>
+          <div class="holo-fiche-tete">
+            <span class="holo-fiche-chemin" id="holo-fiche-chemin"></span>
+            <button class="icone-btn" id="holo-fiche-fermer" type="button" aria-label="Fermer la fiche" title="Fermer"><span data-icone="x"></span></button>
+          </div>
+          <p class="holo-fiche-meta" id="holo-fiche-meta"></p>
+          <ul class="holo-fiche-actions" id="holo-fiche-actions"></ul>
+          <div class="holo-fiche-boutons">
+            <button class="btn btn-contour btn-petit" id="holo-filtrer" type="button"><span data-icone="layers"></span>Filtrer l'activité</button>
+            <button class="btn btn-contour btn-petit" id="holo-copier" type="button"><span data-icone="copy"></span>Copier le chemin</button>
+          </div>
+        </section>
+        <section class="holo-liste sr-only" id="holo-liste" aria-labelledby="holo-liste-titre">
+          <h3 id="holo-liste-titre">Fichiers touchés pendant ce tour</h3>
+          <p class="holo-liste-note" id="holo-liste-note"></p>
+          <ul id="holo-liste-items"></ul>
+        </section>
+      </div>
+      <div class="reticule" id="reticule" aria-hidden="true" hidden><div class="reticule-cadre"><span class="reticule-libelle"></span></div></div>
+    </section>
+
+    <!-- Barre d'état (univers « Sobre ») -->
+    <footer class="barre-etat" id="barre-etat" data-etat="pret" aria-label="Barre d'état">
+      <button class="be-item be-claude" id="be-claude" type="button" title="État de Claude Code : afficher l'activité"><span class="be-icone" id="be-claude-icone"></span><span id="be-claude-texte">Claude Code</span></button>
+      <button class="be-item" id="be-projet" type="button" title="Changer de projet"><span data-icone="folder"></span><span id="be-projet-texte">—</span></button>
+      <span class="be-item be-passif" id="be-actions" title="Actions de Claude pendant ce tour"></span>
+      <span class="be-espace" aria-hidden="true"></span>
+      <button class="be-item" id="be-detail" type="button" title="Niveau de détail du panneau"><span data-icone="layers"></span><span id="be-detail-texte">Résumé</span></button>
+      <button class="be-item" id="be-theme" type="button" title="Changer de thème"><span data-icone="palette"></span><span id="be-theme-texte">Dark Modern</span></button>
+      <button class="be-item" id="be-palette" type="button" title="Palette de commandes (Ctrl+Maj+P)" aria-label="Palette de commandes"><span data-icone="command"></span></button>
+      <span class="be-item be-passif" id="be-heure"></span>
+    </footer>
+  </div>
+
+  <div class="voile-tiroir" id="voile-tiroir" hidden></div>
+  <aside class="tiroir" id="tiroir" role="dialog" aria-modal="true" aria-labelledby="tiroir-titre" hidden>
+    <div class="tiroir-entete">
+      <div>
+        <h2 id="tiroir-titre">Personnaliser</h2>
+        <p class="tiroir-sous">Tout change tout de suite, et reste enregistré.</p>
+      </div>
+      <button class="icone-btn" id="fermer-tiroir" type="button" aria-label="Fermer (Échap)" title="Fermer (Échap)"><span data-icone="x"></span></button>
+    </div>
+    <div class="tiroir-recherche">
+      <span data-icone="search"></span>
+      <input type="search" id="recherche-reglages" placeholder="Chercher un réglage…" aria-label="Chercher un réglage" autocomplete="off" spellcheck="false">
+    </div>
+    <p class="recherche-reglages-vide" id="recherche-reglages-vide" role="status" hidden>Aucun réglage ne correspond. Essayez un autre mot (couleur, police, son…).</p>
+    <div class="tiroir-corps" id="tiroir-corps"></div>
+    <p class="tiroir-pied"><span data-icone="save"></span>Enregistré sur cet ordinateur</p>
+  </aside>
+
+  <div class="depot" id="depot" hidden><span data-icone="paperclip"></span>Déposez vos fichiers ici</div>
+  <div class="toast" id="toast" role="status" hidden></div>
+  <button class="invite-minihud" id="invite-minihud" type="button" hidden><span data-icone="pip"></span>Cliquez pour garder FORGE à l'œil</button>
+  <div class="invite-sons" id="invite-sons" role="dialog" aria-modal="false" aria-labelledby="invite-sons-titre" hidden>
+    <span class="invite-sons-icone" data-icone="volume"></span>
+    <p id="invite-sons-titre">Activer les sons de l'armure ?</p>
+    <button class="btn btn-primaire btn-petit" type="button" id="invite-sons-oui">Activer</button>
+    <button class="btn btn-contour btn-petit" type="button" id="invite-sons-non">Plus tard</button>
+  </div>
+  <div class="celebration" id="celebration" aria-hidden="true" hidden></div>
+  <div class="crt" aria-hidden="true"></div>
+</body>
+</html>

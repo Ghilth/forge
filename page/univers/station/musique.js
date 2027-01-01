@@ -1,0 +1,37 @@
+// Station spatiale — bourdons calmes, souffle de la ventilation, bips de télémétrie (fa lydien, 60 bpm).
+export default {
+  titre: 'Orbite basse',
+  tempo: 60,
+  tonique: 'F2',
+  mode: 'lydien',
+  progressions: [[1, 2, 1, 2], [1, 2, 7, 1], [1, 5, 2, 1], [6, 2, 1, 1]],
+  accordParMesures: 2,
+  instruments: {
+    bourdon: { type: 'synth', ondes: ['sine', 'triangle'], rapports: [1, 2], gain: 0.16, env: { a: 4, d: 2, s: 0.9, r: 5 }, reverb: 0.4 },
+    quinte: { type: 'synth', ondes: ['sine'], gain: 0.09, env: { a: 5, d: 2, s: 0.9, r: 5 }, vibrato: { f: 0.2, prof: 4 }, reverb: 0.5 },
+    nappe: { type: 'synth', ondes: ['triangle', 'sawtooth'], desaccord: 8, gain: 0.07, env: { a: 3.5, d: 2, s: 0.8, r: 4.5 },
+      filtre: { type: 'lowpass', f: 1100, q: 0.6 }, reverb: 0.7 },
+    bip: { type: 'synth', ondes: ['sine'], gain: 0.045, env: { a: 0.002, d: 0.06, s: 0, r: 0.05 }, delai: 0.5, reverb: 0.3, pan: 0.4 },
+    morse: { type: 'synth', ondes: ['square'], gain: 0.018, env: { a: 0.002, d: 0.03, s: 0.6, r: 0.02 },
+      filtre: { type: 'bandpass', f: 1700, q: 3 }, pan: -0.45, reverb: 0.2 },
+    ventilation: { type: 'nappe', bruit: 'rose', filtre: { type: 'lowpass', f: 260, q: 0.4 }, lfo: { f: 0.03, prof: 60 }, gain: 0.08, attaque: 3 },
+    verre: { type: 'cloche', rapport: 2.76, indice: 0.9, decroissance: 4, gain: 0.04, reverb: 0.8, pan: 0.2 },
+  },
+  couches: {
+    bourdon: { type: 'nappe', instrument: 'bourdon', note: 'F1', chevauchement: 1.3 },
+    quinte: { type: 'nappe', instrument: 'quinte', note: 'C3', chevauchement: 1.3, vel: 0.5 },
+    nappe: { type: 'accords', instrument: 'nappe', motif: 'x' + '-'.repeat(31), notes: 4, centre: 'A4', legato: 1.1, chaque: 2, vel: 0.6 },
+    bip: { type: 'ponctuel', instrument: 'bip', proba: 0.06, grille: 2, centre: 'F6', etendue: 7, gamme: 'pentaMajeure', duree: 0.1 },
+    morse: { type: 'rythme', instrument: 'morse', motifs: ['x.x.x-x.........', '..x-x.x-........', '................', 'x.x.x...x-x-x-..'], proba: 0.7, chaque: 2, decalage: 1 },
+    ventilation: { type: 'nappe', instrument: 'ventilation' },
+    verre: { type: 'ponctuel', instrument: 'verre', proba: 0.02, grille: 4, centre: 'C5', etendue: 9, duree: 4 },
+  },
+  sections: [
+    { nom: 'Arrimage', mesures: 8, couches: ['bourdon', 'ventilation'], facultatives: ['bip'] },
+    { nom: 'Rotation', mesures: 16, couches: ['bourdon', 'quinte', 'nappe', 'ventilation', 'bip'], facultatives: ['verre'] },
+    { nom: 'Télémétrie', mesures: 16, couches: ['bourdon', 'nappe', 'ventilation', 'bip', 'morse'], facultatives: ['quinte', 'verre'] },
+    { nom: 'Nuit orbitale', mesures: 8, couches: ['bourdon', 'quinte', 'ventilation', 'verre'] },
+  ],
+  effets: { reverb: { duree: 3, amorti: 1.8, niveau: 0.8 }, delai: { temps: 1.5, retour: 0.45, niveau: 0.45, coupe: 2500 } },
+  gain: 0.9,
+};

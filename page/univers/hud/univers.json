@@ -1,0 +1,156 @@
+{
+  "format": "forge-univers",
+  "version": 1,
+  "id": "hud",
+  "nom": "Hologramme HUD",
+  "description": "Cockpit d'armure : cadres lumineux, réticule, réacteur",
+  "famille": "Science-fiction",
+  "mode": "sombre",
+  "code": "HUD-01",
+  "accent": "#38d6ff",
+  "arrondi": 2,
+  "polices": {
+    "titre": "\"GZ Orbitron\", sans-serif",
+    "ui": "\"GZ Exo 2\", system-ui, sans-serif",
+    "label": "\"GZ Rajdhani\", system-ui, sans-serif",
+    "code": "\"GZ JetBrains Mono\", ui-monospace, \"Cascadia Mono\", Consolas, monospace"
+  },
+  "palette": {
+    "bg": {
+      "l": 0.13,
+      "c": 0.03
+    },
+    "elev1": {
+      "l": 0.17,
+      "c": 0.035
+    },
+    "elev2": {
+      "l": 0.215,
+      "c": 0.04
+    },
+    "elev3": {
+      "l": 0.27,
+      "c": 0.05
+    },
+    "surface": {
+      "l": 0.185,
+      "c": 0.035
+    },
+    "text": {
+      "l": 0.965,
+      "c": 0.018
+    },
+    "muted": {
+      "l": 0.8,
+      "c": 0.05
+    },
+    "border": {
+      "l": 0.42,
+      "c": 0.08
+    },
+    "accent2": "#ffb547",
+    "success": "#3ef0a0",
+    "warning": "#ffb547",
+    "danger": "#ff5a6a",
+    "info": "accent",
+    "kinds": {
+      "lecture": {
+        "l": 0.84,
+        "c": 0.11
+      },
+      "commande": "#aaa4ff",
+      "modif": "#ffb547",
+      "recherche": "#3ef0c8",
+      "agent": "#ff7ad9"
+    },
+    "addBg": "#0a2a22",
+    "addFg": "#6ff5bf",
+    "delBg": "#2e1019",
+    "delFg": "#ff8d99",
+    "code": {
+      "l": 0.105,
+      "c": 0.025
+    }
+  },
+  "drapeaux": {
+    "boot": true,
+    "decor": true,
+    "lueur": true,
+    "balayage": false,
+    "effets": true,
+    "sons": true,
+    "musique": true
+  },
+  "textes": {
+    "statut": {
+      "pret": "EN LIGNE",
+      "travail": "ACTIF",
+      "attente": "EN ATTENTE",
+      "erreur": "DÉFAUT"
+    },
+    "codes": {
+      "laterale": "NAV·01",
+      "centre": "COM·02",
+      "activite": "TLM·03"
+    },
+    "verrou": "VERROUILLÉ",
+    "lectures": [
+      [
+        "SYS·CLAUDE",
+        "◉ {statut}"
+      ],
+      [
+        "ACTIONS",
+        "{actions}"
+      ],
+      [
+        "DURÉE",
+        "{duree}"
+      ],
+      [
+        "LIAISON",
+        "{lien}"
+      ]
+    ],
+    "salut": {
+      "titre": "FORGE // systèmes prêts",
+      "sous": "Que construisons-nous aujourd’hui ?",
+      "brief": "BRIEF"
+    },
+    "celebration": {
+      "tests": [
+        "MISSION ACCOMPLIE",
+        "TOUS LES TESTS AU VERT"
+      ],
+      "fin": [
+        "TÂCHE TERMINÉE",
+        "SYSTÈMES PRÊTS"
+      ]
+    },
+    "boot": {
+      "titre": "FORGE // INITIALISATION",
+      "lignes": [
+        [
+          "NOYAU CLAUDE",
+          "OK"
+        ],
+        [
+          "LIAISON LOCALE",
+          "OK"
+        ],
+        [
+          "INTERFACE HOLOGRAPHIQUE",
+          "EN LIGNE"
+        ]
+      ]
+    },
+    "decode": "scramble",
+    "inviteSons": "Activer les sons de l'armure ?",
+    "aideAccent": "Recolore la lueur des hologrammes, du réticule et du réacteur."
+  },
+  "apercu": "<i class=\"ap-grille\"></i><i class=\"ap-anneau\"><b></b></i><i class=\"ap-cadre\"></i><i class=\"ap-texte\">SYS·CLAUDE<br><em>◉ EN LIGNE</em></i><i class=\"ap-segments\"><b></b><b></b><b></b><b></b><b></b><b></b><b class=\"vide\"></b><b class=\"vide\"></b></i>",
+  "credits": [
+    "Polices : Orbitron, Exo 2, Rajdhani, JetBrains Mono (OFL 1.1, voir page/polices/LICENCES.md)"
+  ],
+  "hologramme": {"lecture": "accent", "noeud": "accent", "dossier": "texte", "lien": "accent", "lienOpacite": 0.2, "lueur": 1.0, "fusion": "additive", "forme": "lueur", "decor": ["anneau", "grille"], "balayage": true, "rotation": 0.06}
+}

@@ -1,0 +1,125 @@
+/* FORGE — lecteur de musique (en-tête, barre d'état de « Sobre »), son panneau, vue « Crédits musicaux », ligne du
+   mini-HUD. Les univers peuvent le restyler sous :root[data-univers="…"] .lecteur (docs/univers.md). */
+
+.lecteur { position: relative; display: inline-flex; align-items: center; gap: 2px; min-width: 0; margin-right: var(--space-2);
+  padding: 2px 4px 2px 2px; border: 1px solid var(--border); border-radius: var(--radius-pill, 999px); background: color-mix(in oklab, var(--surface) 70%, transparent); }
+.lecteur .icone-btn { width: 30px; height: 30px; border-radius: 999px; }
+.lecteur .icone-btn svg.ic { width: 15px; height: 15px; }
+.lecteur[data-lecture="oui"] .lecteur-jouer { color: var(--accent-text); }
+.lecteur[data-lecture="non"] .lecteur-suivante { display: none; }
+.lecteur-titre { display: inline-flex; align-items: center; gap: 6px; min-width: 0; max-width: 220px; height: 30px; padding: 0 8px 0 4px;
+  border: 0; border-radius: 999px; background: none; color: var(--text-muted); font-size: 12.5px; cursor: pointer; }
+.lecteur-titre:hover { background: var(--hover); color: var(--text); }
+.lecteur-note svg.ic { width: 14px; height: 14px; }
+.lecteur[data-lecture="oui"] .lecteur-note { color: var(--accent-text); }
+.lecteur[data-erreur="oui"] .lecteur-titre { color: var(--warning-text); }
+.lecteur-fenetre { display: block; overflow: hidden; min-width: 0; max-width: 150px; white-space: nowrap; text-overflow: ellipsis; }
+.lecteur-texte { display: inline-block; white-space: nowrap; }
+/* Défilement lent du titre trop long, seulement pendant la lecture ; sinon coupé avec « … ». */
+.lecteur[data-lecture="oui"] .lecteur-fenetre[data-defile="oui"] { text-overflow: clip;
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 8px, #000 calc(100% - 12px), transparent);
+          mask-image: linear-gradient(90deg, transparent, #000 8px, #000 calc(100% - 12px), transparent); }
+.lecteur[data-lecture="oui"] .lecteur-fenetre[data-defile="oui"] .lecteur-texte { animation: lecteur-defile var(--duree-defile, 12s) linear infinite alternate; }
+@keyframes lecteur-defile { 0%, 15% { transform: translateX(0); } 85%, 100% { transform: translateX(var(--decal, 0)); } }
+:root[data-anim="non"] .lecteur-texte { animation: none !important; transform: none !important; }
+@media (prefers-reduced-motion: reduce) { .lecteur-texte { animation: none !important; } }
+
+/* Barre d'état de « Sobre » : sobre, plat, à la hauteur de la barre. */
+.lecteur[data-place="barre-etat"] { margin: 0 4px; padding: 0; border: 0; border-radius: 0; background: none; height: 100%; }
+.lecteur[data-place="barre-etat"] .icone-btn { width: 22px; height: 22px; border-radius: 0; color: inherit; }
+.lecteur[data-place="barre-etat"] .icone-btn svg.ic { width: 13px; height: 13px; }
+.lecteur[data-place="barre-etat"] .lecteur-titre { height: 22px; border-radius: 0; color: inherit; font-size: 12px; max-width: 260px; }
+.lecteur[data-place="barre-etat"] .lecteur-titre:hover, .lecteur[data-place="barre-etat"] .icone-btn:hover { background: color-mix(in oklab, currentColor 12%, transparent); }
+@media (max-width: 1500px) { .lecteur:not([data-place="barre-etat"]) .lecteur-fenetre { max-width: 110px; } }
+@media (max-width: 1150px) { .lecteur:not([data-place="barre-etat"]) .lecteur-fenetre { max-width: 70px; } }
+@media (max-width: 760px) { .lecteur:not([data-place="barre-etat"]) .lecteur-fenetre { display: none; } }
+
+/* Panneau rapide (source, style, ambiance, volume) */
+.lecteur-panneau { position: fixed; z-index: 900; width: 380px; max-width: calc(100vw - 24px); max-height: calc(100vh - 80px); overflow-y: auto;
+  display: flex; flex-direction: column; gap: var(--space-3); padding: var(--space-4); border-radius: var(--radius-lg);
+  background: var(--surface); color: var(--text); box-shadow: var(--shadow-3); text-transform: none; letter-spacing: normal; }
+.lecteur-panneau[hidden] { display: none; }
+.lecteur-panneau-titre { margin: 0; font-weight: 700; font-size: 14px; }
+.lecteur-panneau .segment { display: flex; flex-wrap: nowrap; }
+.lecteur-panneau .segment [role="radio"] { flex: 1 1 auto; min-width: 0; padding-inline: 6px; font-size: 12px; white-space: nowrap; }
+.lecteur-panneau .champ { display: flex; flex-direction: column; gap: 4px; }
+.lecteur-panneau .champ[hidden], .lecteur-panneau .champ-aide[hidden] { display: none; }
+.lecteur-volume { display: flex; align-items: center; gap: var(--space-2); }
+.lecteur-volume input { flex: 1; }
+.lecteur-panneau-pied { display: flex; flex-wrap: wrap; gap: var(--space-2); }
+
+/* Crédits musicaux */
+.credits-musique { width: min(640px, calc(100vw - 32px)); max-height: min(80vh, 760px); padding: 0; border: 1px solid var(--border);
+  border-radius: var(--radius-lg); background: var(--surface); color: var(--text); box-shadow: var(--shadow-3); overflow: hidden; }
+.credits-musique[open] { display: flex; flex-direction: column; }
+.credits-musique::backdrop { background: rgb(0 0 0 / .55); }
+.credits-tete { display: flex; align-items: center; justify-content: space-between; gap: var(--space-3); padding: var(--space-4) var(--space-4) 0 var(--space-5, 24px); }
+.credits-tete h2 { margin: 0; font-size: 18px; }
+.credits-musique > .champ-aide { margin: var(--space-2) var(--space-5, 24px) 0; }
+.credits-corps { overflow: auto; padding: var(--space-3) var(--space-5, 24px) var(--space-5, 24px); }
+.credits-style h3 { margin: var(--space-4) 0 var(--space-2); font-size: 13px; letter-spacing: .06em; text-transform: uppercase; color: var(--text-muted); }
+.credits-style ul { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: var(--space-3); }
+.credits-style li { padding: var(--space-3); border: 1px solid var(--border); border-radius: var(--radius); }
+.credits-piste { margin: 0; }
+.credits-infos { margin: 4px 0 0; font-size: 13px; }
+.credits-infos a { color: var(--accent-text); }
+.credits-texte { margin: 4px 0 0; font-size: 12px; color: var(--text-muted); overflow-wrap: anywhere; }
+
+/* Mini-HUD : lecture/pause et titre */
+.mh-musique { display: flex; align-items: center; gap: 6px; min-height: 24px; color: var(--text-muted); font-size: 12px; }
+.mh-musique[hidden] { display: none; }
+.mh-musique .icone-btn { width: 24px; height: 24px; }
+.mh-musique .icone-btn svg.ic { width: 13px; height: 13px; }
+.mh-musique-titre { flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+/* Lecteur compact : grand bouton lecture, suivant, volume (haut-parleur + glissière), titre (ouvre le choix) */
+.lecteur .lecteur-jouer { width: 34px; height: 34px; }
+.lecteur .lecteur-jouer svg.ic { width: 18px; height: 18px; }
+.lecteur .lecteur-suivante { width: 32px; height: 32px; }
+.lecteur[data-lecture="non"] .lecteur-suivante { display: inline-grid; opacity: .55; }
+.lecteur-volume-compact { display: inline-flex; align-items: center; gap: 2px; }
+.lecteur .lecteur-hp { width: 30px; height: 30px; }
+.lecteur-glissiere { width: 64px; accent-color: var(--accent); }
+.lecteur[data-lecture="non"] .lecteur-texte { color: var(--text-muted); }
+@media (max-width: 1500px) { .lecteur:not([data-place="barre-etat"]) .lecteur-glissiere { display: none; } }
+.lecteur[data-place="barre-etat"] .lecteur-glissiere { width: 56px; height: 12px; }
+.lecteur[data-place="barre-etat"] .lecteur-hp { width: 22px; height: 22px; }
+
+/* « Que voulez-vous écouter ? » (panneau du lecteur et Personnaliser) */
+.choix-musique { display: flex; flex-direction: column; gap: var(--space-3); }
+.mu-question { margin: 0; font-weight: 700; font-size: 15px; }
+.mu-cartes { display: flex; flex-direction: column; gap: 6px; }
+.mu-carte { display: flex; align-items: center; gap: 12px; width: 100%; min-height: 56px; padding: 8px 12px; border: 1px solid var(--border);
+  border-radius: var(--radius, 8px); background: var(--bg-elev-2, transparent); color: var(--text); font: inherit; text-align: left; cursor: pointer; }
+.mu-carte:hover { border-color: var(--border-strong); background: var(--hover); }
+.mu-carte:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.mu-carte[aria-checked="true"] { border-color: var(--accent); background: color-mix(in oklab, var(--accent) 14%, transparent); }
+.mu-carte svg.ic { width: 22px; height: 22px; flex: none; color: var(--accent-text, var(--accent)); }
+.mu-carte-texte { display: flex; flex-direction: column; gap: 2px; line-height: 1.3; }
+.mu-carte-texte strong { font-size: 14px; }
+.mu-carte-texte span { font-size: 12.5px; color: var(--text-muted); }
+.mu-detail { display: flex; flex-direction: column; gap: 6px; }
+.mu-detail[hidden] { display: none; }
+.mu-detail .btn { align-self: flex-start; }
+.mu-libelle { font-weight: 600; font-size: 13px; }
+.mu-aide { margin: 0; font-size: 12.5px; color: var(--text-muted); word-break: break-word; }
+.mu-genres { display: flex; flex-wrap: wrap; gap: 6px; font-size: 12.5px; color: var(--text-muted); }
+.mu-genre { display: inline-flex; align-items: center; gap: 6px; min-height: 32px; padding: 0 12px; border: 1px solid var(--border);
+  border-radius: 999px; background: none; color: var(--text); font: inherit; font-size: 13px; cursor: pointer; }
+.mu-genre:hover { border-color: var(--border-strong); background: var(--hover); }
+.mu-genre:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.mu-genre[aria-checked="true"] { border-color: var(--accent); background: var(--accent); color: var(--on-accent); }
+.mu-genre svg.ic { width: 15px; height: 15px; }
+.mu-encours { display: flex; align-items: center; gap: 10px; padding: 8px 10px; border-radius: var(--radius, 8px); background: color-mix(in oklab, var(--text) 6%, transparent); }
+.mu-encours-icone svg.ic { width: 18px; height: 18px; color: var(--accent-text, var(--accent)); }
+.mu-encours-texte { display: flex; flex-direction: column; min-width: 0; line-height: 1.3; }
+.mu-encours-texte strong { font-size: 13.5px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.mu-encours-texte span { font-size: 12px; color: var(--text-muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.mu-commandes { display: flex; gap: var(--space-2); }
+.mu-commandes .btn { flex: 1; min-height: 38px; justify-content: center; }
+.mu-volume { display: flex; align-items: center; gap: var(--space-2); }
+.mu-volume input { flex: 1; accent-color: var(--accent); }
+.mu-volume-texte { min-width: 64px; text-align: right; font-size: 12.5px; color: var(--text-muted); }
+.mu-options { display: flex; flex-direction: column; gap: 8px; font-size: 13px; }
+.mu-pied { display: flex; flex-wrap: wrap; gap: var(--space-2); }
+:root .lecteur-panneau.panneau { background: var(--bg-elev-1, var(--surface)); border: 1px solid var(--border-strong); } /* toujours opaque, même sur un fond en verre */

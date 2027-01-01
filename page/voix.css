@@ -1,0 +1,63 @@
+/* FORGE — voix mains libres : indicateur de l'en-tête (sphère qui suit la voix) et panneau de la commande.
+   Couleurs de l'univers (--accent) ; « moins d'animations » : sphère fixe, aucun clignotement. */
+
+.voix-indicateur {
+  --niveau: 0;
+  display: inline-flex; align-items: center; gap: 7px; height: 30px; padding: 0 10px 0 6px;
+  border-radius: 999px; border: 1px solid var(--border); background: transparent; color: var(--text-muted);
+  font: inherit; font-size: 12px; cursor: pointer; white-space: nowrap;
+}
+.voix-indicateur:hover { color: var(--text); border-color: color-mix(in oklch, var(--accent) 50%, var(--border)); }
+.voix-indicateur:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.voix-indicateur[data-etat="eteint"] .voix-libelle { color: var(--text-muted); }
+.voix-indicateur[aria-pressed="true"] { color: var(--accent-text, var(--accent)); border-color: color-mix(in oklch, var(--accent) 60%, transparent); background: color-mix(in oklch, var(--accent) 10%, transparent); }
+.voix-indicateur[data-etat="pause"], .voix-indicateur[data-etat="erreur"] { color: var(--text-muted); }
+
+.voix-sphere {
+  --niveau: 0;
+  position: relative; display: inline-block; width: 16px; height: 16px; border-radius: 50%; flex: none;
+  background: radial-gradient(circle at 35% 30%, color-mix(in oklch, var(--accent) 35%, white), var(--accent) 60%, color-mix(in oklch, var(--accent) 60%, black));
+  transform: scale(calc(1 + var(--niveau) * 0.45)); transition: transform 90ms linear;
+  box-shadow: 0 0 calc(4px + var(--niveau) * 14px) color-mix(in oklch, var(--accent) 70%, transparent);
+}
+.voix-sphere i { position: absolute; inset: -4px; border-radius: 50%; border: 1px solid color-mix(in oklch, var(--accent) 55%, transparent); opacity: 0; }
+.voix-indicateur[data-etat="eteint"] .voix-sphere { background: color-mix(in oklch, var(--text) 28%, transparent); box-shadow: none; transform: none; }
+.voix-indicateur[data-etat="pause"] .voix-sphere, .voix-indicateur[data-etat="erreur"] .voix-sphere { filter: grayscale(1); opacity: 0.6; box-shadow: none; }
+.voix-indicateur[data-etat="charge"] .voix-sphere { opacity: 0.6; }
+.voix-indicateur[data-etat="veille"] .voix-sphere i:first-child { animation: voix-respire 3.2s ease-in-out infinite; }
+.voix-indicateur[data-etat="ecoute"] .voix-sphere i, .voix-indicateur[data-etat="compte"] .voix-sphere i { opacity: calc(0.3 + var(--niveau) * 0.7); }
+.voix-indicateur.parle .voix-sphere i:last-child { animation: voix-respire 1.6s ease-in-out infinite; }
+@keyframes voix-respire { 0%, 100% { opacity: 0; transform: scale(0.9); } 50% { opacity: 0.6; transform: scale(1.25); } }
+
+/* Panneau au-dessus de la saisie : ce qui a été entendu, puis le compte à rebours (texte toujours visible). */
+.voix-panneau {
+  display: flex; gap: 14px; align-items: center; margin: 0 0 8px; padding: 10px 14px;
+  border: 1px solid color-mix(in oklch, var(--accent) 45%, var(--border)); border-radius: 12px;
+  background: color-mix(in oklch, var(--accent) 8%, var(--surface));
+}
+.voix-panneau[hidden] { display: none; }
+.voix-orbe { width: 34px; height: 34px; margin: 0 10px; transform: scale(calc(1 + var(--niveau) * 0.2)); }
+.voix-orbe i { opacity: calc(0.25 + var(--niveau) * 0.75); inset: -7px; }
+.voix-orbe i + i { inset: -11px; opacity: calc(var(--niveau) * 0.5); }
+.voix-corps { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 6px; }
+.voix-titre { margin: 0; font-size: 12px; color: var(--accent-text, var(--accent)); letter-spacing: 0.02em; }
+.voix-texte { margin: 0; font-size: 15px; color: var(--text); overflow-wrap: anywhere; }
+.voix-barre { height: 4px; border-radius: 2px; background: color-mix(in oklch, var(--text) 14%, transparent); overflow: hidden; }
+.voix-barre[hidden], .voix-boutons[hidden] { display: none; }
+.voix-barre i { display: block; height: 100%; width: 100%; background: var(--accent); }
+.voix-boutons { display: flex; flex-wrap: wrap; gap: 6px; }
+
+/* Personnaliser > Voix : état du modèle et progression. */
+.voix-modele { display: flex; flex-direction: column; gap: 8px; }
+.voix-progression { height: 8px; border-radius: 4px; background: color-mix(in oklch, var(--text) 14%, transparent); overflow: hidden; }
+.voix-progression i { display: block; height: 100%; background: var(--accent); width: 0; transition: width 300ms linear; }
+.voix-note-vie-privee { border-left: 3px solid var(--accent); padding: 6px 10px; background: color-mix(in oklch, var(--accent) 7%, transparent); border-radius: 4px; }
+
+@media (prefers-reduced-motion: reduce) { .voix-sphere, .voix-sphere i { animation: none !important; transition: none; } }
+html.mouvement-reduit .voix-sphere, html.mouvement-reduit .voix-sphere i { animation: none !important; transition: none; }
+@media (max-width: 760px) { .voix-libelle { display: none; } .voix-indicateur { padding: 0 6px; } }
+
+/* Personnaliser > Voix : derniers réveils (texte entendu, confiance, décision). */
+.voix-reveils { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 4px; font-size: 12px; color: var(--text-muted); }
+.voix-reveil { padding: 4px 8px; border-left: 3px solid color-mix(in oklch, var(--text) 25%, transparent); overflow-wrap: anywhere; }
+.voix-reveil.ok { border-left-color: var(--accent); color: var(--text); }

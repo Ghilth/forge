@@ -1,0 +1,37 @@
+// Jardin zen — quelques notes de koto, une cloche lointaine, l'eau qui coule (ré hirajoshi, 56 bpm). Très clairsemé.
+export default {
+  titre: 'Ruisseau sous les érables',
+  tempo: 56,
+  tonique: 'D3',
+  mode: 'hirajoshi',
+  progressions: [[1, 1, 4, 1], [1, 3, 1, 1], [4, 1, 1, 5]],
+  accordParMesures: 2,
+  tailleAccord: 3,
+  humain: 0.02,
+  instruments: {
+    koto: { type: 'pince', onde: 'triangle', harmoniques: [[1, 1], [2, 0.35], [3, 0.12], [4.02, 0.05]], decroissance: 2.6, brillance: 3200, q: 2,
+      gain: 0.13, reverb: 0.55, delai: 0.15, pan: -0.15, flottement: 6 },
+    cloche: { type: 'cloche', rapport: 3.51, indice: 1.6, indiceFin: 0.05, decroissance: 7, gain: 0.06, reverb: 0.8, pan: 0.25 },
+    bol: { type: 'cloche', rapport: 2.76, indice: 0.5, decroissance: 9, gain: 0.05, reverb: 0.6 },
+    ruisseau: { type: 'nappe', bruit: 'rose', filtre: { type: 'bandpass', f: 950, q: 0.9 }, lfo: { f: 0.07, prof: 420 }, gain: 0.09, attaque: 3 },
+    clapotis: { type: 'nappe', bruit: 'gouttes', filtre: { type: 'bandpass', f: 2600, q: 1.2 }, lfo: { f: 0.11, prof: 900 }, gain: 0.03, attaque: 3 },
+    souffle: { type: 'synth', ondes: ['sine'], gain: 0.05, env: { a: 5, d: 2, s: 0.9, r: 6 }, reverb: 0.5 },
+  },
+  couches: {
+    koto: { type: 'melodie', instrument: 'koto', densite: 0.13, mesures: 4, centre: 'A4', vel: 0.75 },
+    egrene: { type: 'arpege', instrument: 'koto', motifs: ['x...x...........', 'x.x.............', '................'], ordre: 'montant', octaves: 2, centre: 'D4', vel: 0.55, chaque: 2 },
+    cloche: { type: 'ponctuel', instrument: 'cloche', proba: 0.012, grille: 4, centre: 'D5', etendue: 5, duree: 6 },
+    bol: { type: 'rythme', instrument: 'bol', motif: 'x' + '.'.repeat(15), chaque: 8, vel: 0.6 },
+    ruisseau: { type: 'nappe', instrument: 'ruisseau' },
+    clapotis: { type: 'nappe', instrument: 'clapotis' },
+    souffle: { type: 'nappe', instrument: 'souffle', note: 'D2', chevauchement: 1.4, vel: 0.5 },
+  },
+  sections: [
+    { nom: 'Rosée', mesures: 8, couches: ['ruisseau', 'clapotis', 'bol'] },
+    { nom: 'Koto', mesures: 16, couches: ['ruisseau', 'koto', 'souffle'], facultatives: ['cloche', 'clapotis'] },
+    { nom: 'Pierres', mesures: 16, couches: ['ruisseau', 'clapotis', 'egrene', 'cloche', 'bol'], facultatives: ['koto'] },
+    { nom: 'Silence', mesures: 8, couches: ['ruisseau', 'souffle'], facultatives: ['cloche'] },
+  ],
+  effets: { reverb: { duree: 3, amorti: 1.8, niveau: 0.7 }, delai: { temps: 1.5, retour: 0.35, niveau: 0.3 } },
+  gain: 1.7,
+};

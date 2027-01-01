@@ -1,0 +1,10 @@
+/* Carte de l'univers dans Personnaliser (chargée à l'ouverture du tiroir). */
+.carte-univers-nom[data-police="pixel"] { font-family: "GZ Press Start 2P", monospace; font-size: .62em; line-height: 1.6; letter-spacing: .02em; }
+[data-apercu="pixel"] { background: linear-gradient(180deg, #0a0a1c, #1c1c50); image-rendering: pixelated; }
+[data-apercu="pixel"] .ap-etoiles { inset: 0; background: radial-gradient(#cfd0ff 1px, transparent 1.5px) 0 0 / 23px 19px, radial-gradient(#fcd848 1px, transparent 1.5px) 11px 7px / 41px 31px; opacity: .6; }
+[data-apercu="pixel"] .ap-sprite { left: 12px; bottom: 12px; width: 32px; height: 32px; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 8' shape-rendering='crispEdges'%3E%3Cpath fill='%23fcd848' d='M3 0h2v1H3z'/%3E%3Cpath fill='%239a9ac8' d='M4 1h1v1H4zM0 3h1v3H0zM7 3h1v3H7z'/%3E%3Cpath fill='%23f8f8f8' d='M1 2h6v5H1z'/%3E%3Cpath fill='%230e0e22' d='M2 3h1v2H2zM5 3h1v2H5zM3 5h2v1H3z'/%3E%3Cpath fill='%233cbcfc' d='M2 7h1v1H2zM5 7h1v1H5z'/%3E%3C/svg%3E") center / contain no-repeat; }
+[data-apercu="pixel"] .ap-dialogue { right: 10px; top: 12px; left: 56px; padding: 6px 8px 10px; background: #101040; box-shadow: 0 -3px 0 #f8f8f8, 0 3px 0 #f8f8f8, -3px 0 0 #f8f8f8, 3px 0 0 #f8f8f8; font-family: "GZ Press Start 2P", monospace; font-size: 10px; color: #fcd848; line-height: 1.4; }
+[data-apercu="pixel"] .ap-dialogue em { display: block; margin-top: 5px; font-style: normal; font-size: 6.5px; color: #f8f8f8; }
+[data-apercu="pixel"] .ap-xp { left: 56px; right: 10px; bottom: 12px; height: 8px; background: #2c2c66; box-shadow: 0 0 0 2px #f8f8f8; }
+[data-apercu="pixel"] .ap-xp b { position: absolute; left: 0; top: 0; bottom: 0; width: 65%; background: linear-gradient(180deg, #a8f8a8 0 30%, #58d858 30%); }
+.carte-univers:hover [data-apercu="pixel"] .ap-sprite { transform: translateY(-4px); }

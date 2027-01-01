@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256">
+  <title>FORGE</title>
+  <defs>
+    <radialGradient id="fond" cx="50%" cy="42%" r="70%">
+      <stop offset="0" stop-color="#13314a"/>
+      <stop offset=".6" stop-color="#0a1828"/>
+      <stop offset="1" stop-color="#050b14"/>
+    </radialGradient>
+    <radialGradient id="coeur" cx="50%" cy="50%" r="50%">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset=".45" stop-color="#bff8ff"/>
+      <stop offset="1" stop-color="#2fd4f5"/>
+    </radialGradient>
+    <filter id="halo" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="9"/>
+    </filter>
+  </defs>
+  <!-- Carré sombre arrondi -->
+  <rect x="8" y="8" width="240" height="240" rx="56" fill="url(#fond)"/>
+  <rect x="9.5" y="9.5" width="237" height="237" rx="54.5" fill="none" stroke="#2a6f8f" stroke-opacity=".55" stroke-width="3"/>
+  <!-- Halo du réacteur -->
+  <circle cx="128" cy="128" r="80" fill="none" stroke="#28e0ff" stroke-width="26" opacity=".55" filter="url(#halo)"/>
+  <!-- Anneau lumineux, entaillé aux quatre points cardinaux (instrument du HUD) -->
+  <circle cx="128" cy="128" r="80" fill="none" stroke="#3be6ff" stroke-width="20"
+          stroke-dasharray="105.66 20" stroke-dashoffset="115.66" stroke-linecap="butt"/>
+  <circle cx="128" cy="128" r="80" fill="none" stroke="#d9fbff" stroke-width="5" opacity=".85"
+          stroke-dasharray="105.66 20" stroke-dashoffset="115.66"/>
+  <!-- Noyau hexagonal : la forge -->
+  <polygon points="128,80 169.6,104 169.6,152 128,176 86.4,152 86.4,104" fill="#0a2236" stroke="#3be6ff" stroke-width="9" stroke-linejoin="round"/>
+  <!-- Étincelle -->
+  <circle cx="128" cy="128" r="30" fill="#5cefff" opacity=".5" filter="url(#halo)"/>
+  <path d="M128 92 L137 119 L164 128 L137 137 L128 164 L119 137 L92 128 L119 119 Z" fill="url(#coeur)"/>
+</svg>

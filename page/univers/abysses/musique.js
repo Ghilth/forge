@@ -1,0 +1,38 @@
+// Abysses océaniques — bourdons profonds, chants de baleine qui glissent, bulles qui remontent (do phrygien, 50 bpm).
+export default {
+  titre: 'Fosse des lueurs',
+  tempo: 50,
+  tonique: 'C2',
+  mode: 'phrygien',
+  progressions: [[1, 1, 2, 1], [1, 7, 1, 1], [1, 6, 7, 1]],
+  accordParMesures: 2,
+  tailleAccord: 3,
+  humain: 0.02,
+  instruments: {
+    abime: { type: 'synth', ondes: ['sine', 'triangle'], rapports: [1, 2.001], gain: 0.2, env: { a: 5, d: 2, s: 0.9, r: 6 },
+      filtre: { type: 'lowpass', f: 220, q: 1 } },
+    nappe: { type: 'synth', ondes: ['sawtooth', 'sawtooth'], desaccord: 10, gain: 0.05, env: { a: 4, d: 2, s: 0.8, r: 5 },
+      filtre: { type: 'lowpass', f: 380, q: 2 }, reverb: 0.7 },
+    baleine: { type: 'synth', ondes: ['sine', 'triangle'], rapports: [1, 1.5], gain: 0.07, env: { a: 1.4, d: 0.6, s: 0.8, r: 1.6 },
+      glisse: 1.42, filtre: { type: 'bandpass', f: 700, q: 1.5 }, vibrato: { f: 3.5, prof: 22 }, reverb: 0.9, delai: 0.3, pan: -0.3 },
+    bulle: { type: 'synth', ondes: ['sine'], gain: 0.045, env: { a: 0.003, d: 0.05, s: 0.2, r: 0.04 }, glisse: 2.6, dureeGlisse: 0.07, reverb: 0.4, pan: 0.35 },
+    houle: { type: 'nappe', bruit: 'rose', filtre: { type: 'lowpass', f: 260, q: 0.6 }, lfo: { f: 0.06, prof: 140 }, gain: 0.12, attaque: 4 },
+    sonar: { type: 'cloche', rapport: 1, indice: 0.2, decroissance: 4, gain: 0.04, reverb: 0.9, delai: 0.5 },
+  },
+  couches: {
+    abime: { type: 'nappe', instrument: 'abime', note: 'C1', chevauchement: 1.35 },
+    nappe: { type: 'accords', instrument: 'nappe', motif: 'x' + '-'.repeat(31), notes: 3, centre: 'G3', legato: 1.1, chaque: 2, vel: 0.55 },
+    baleine: { type: 'ponctuel', instrument: 'baleine', proba: 0.014, grille: 4, centre: 'G3', etendue: 7, duree: 3 },
+    bulles: { type: 'ponctuel', instrument: 'bulle', proba: 0.07, grille: 1, centre: 'C6', etendue: 12, duree: 0.08 },
+    houle: { type: 'nappe', instrument: 'houle' },
+    sonar: { type: 'rythme', instrument: 'sonar', motif: 'x' + '.'.repeat(15), chaque: 4, decalage: 2, vel: 0.5 },
+  },
+  sections: [
+    { nom: 'Plongée', mesures: 8, couches: ['abime', 'houle'], facultatives: ['bulles'] },
+    { nom: 'Courants', mesures: 16, couches: ['abime', 'houle', 'nappe', 'bulles'], facultatives: ['baleine'] },
+    { nom: 'Chant', mesures: 16, couches: ['abime', 'houle', 'nappe', 'baleine'], facultatives: ['bulles', 'sonar'] },
+    { nom: 'Fosse', mesures: 8, couches: ['abime', 'houle', 'sonar', 'bulles'] },
+  ],
+  effets: { reverb: { duree: 3, amorti: 1.6, niveau: 0.8 }, delai: { temps: 1.5, retour: 0.5, niveau: 0.4, coupe: 1500 } },
+  gain: 0.8,
+};

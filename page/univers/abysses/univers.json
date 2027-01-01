@@ -1,0 +1,64 @@
+{
+  "format": "forge-univers",
+  "version": 1,
+  "id": "abysses",
+  "nom": "Abysses océaniques",
+  "description": "Bleu des profondeurs, bulles lentes et lueurs vivantes qui s'éveillent quand Claude travaille",
+  "famille": "Calme",
+  "mode": "sombre",
+  "code": "ABYSS",
+  "accent": "#3fe0cf",
+  "arrondi": 14,
+  "polices": {
+    "titre": "\"GZ Quicksand\", \"Segoe UI\", sans-serif",
+    "ui": "\"GZ Nunito\", \"Segoe UI\", system-ui, sans-serif",
+    "label": "\"GZ Quicksand\", \"Segoe UI\", sans-serif",
+    "code": "\"GZ JetBrains Mono\", ui-monospace, \"Cascadia Mono\", Consolas, monospace"
+  },
+  "palette": {
+    "bg": "#040a15",
+    "elev1": "#07111f",
+    "elev2": "#0c192b",
+    "elev3": "#13243a",
+    "surface": "#091524",
+    "text": "#d6ecf3",
+    "muted": "#8eaebe",
+    "border": "#16304a",
+    "accent2": "#ab8fff",
+    "success": "#5fe0a0",
+    "warning": "#f0c66a",
+    "danger": "#ff5d73",
+    "info": "#5ec8ff",
+    "kinds": {
+      "lecture": "#6cc8ff",
+      "commande": "#b49cff",
+      "modif": "accent",
+      "recherche": "#7ef0c0",
+      "agent": "#ff9ad5"
+    },
+    "addBg": "#0a2a26",
+    "addFg": "#7ff0c8",
+    "delBg": "#2e0f1c",
+    "delFg": "#ff9aae",
+    "code": "#030811"
+  },
+  "drapeaux": { "boot": false, "decor": true, "lueur": true, "balayage": false, "effets": true, "sons": true, "musique": true },
+  "textes": {
+    "statut": { "pret": "EAUX CALMES", "travail": "EN PLONGÉE", "attente": "SIGNAL REÇU", "erreur": "AVARIE" },
+    "codes": { "laterale": "◦ CARNET DE PLONGÉE", "centre": "◦ ABYSSE", "activite": "◦ SONAR" },
+    "verrou": "SONDAGE",
+    "lectures": [["PROFONDEUR", "{statut}"], ["SONDES", "{actions}"], ["DURÉE", "{duree}"], ["LIAISON", "{lien}"]],
+    "salut": { "titre": "Les profondeurs sont calmes", "sous": "Que partons-nous explorer ?", "brief": "PLONGÉE" },
+    "celebration": { "tests": ["Tout est limpide", "LES TESTS REMONTENT AU VERT"], "fin": ["Retour à la surface", "PLONGÉE TERMINÉE"] },
+    "decode": null,
+    "jauge": "segments",
+    "inviteSons": "Entendre le sonar et les bulles ?",
+    "aideAccent": "La couleur des lueurs vivantes."
+  },
+  "apercu": "<i class=\"ap-eau\"></i><i class=\"ap-bulles\"><b></b><b></b><b></b><b></b></i><i class=\"ap-meduse\"></i><i class=\"ap-titre\">Abysses<em>eaux calmes</em></i>",
+  "credits": [
+    "Méduse, bulles, particules lumineuses et sonar : dessins originaux (CSS, canvas)",
+    "Polices : Quicksand, Nunito, JetBrains Mono (OFL 1.1, voir page/polices/LICENCES.md)"
+  ],
+  "hologramme": {"noeud": "accent", "dossier": "recherche", "lien": "accent", "lienOpacite": 0.12, "lueur": 1.2, "fusion": "additive", "forme": "lueur", "decor": ["plancton"], "rotation": 0.03, "taille": 1.1}
+}

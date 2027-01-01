@@ -1,0 +1,163 @@
+/* FORGE — univers « Abysses océaniques » (famille Calme). Bleu nuit qui descend vers le noir, bulles qui montent
+ * lentement et particules bioluminescentes qui s'éveillent quand Claude travaille (effets.js) ; Claude = une méduse
+ * qui luit ; recherche en cours = un ping de sonar ; « Attention » = alerte de profondeur, rouge sombre qui pulse
+ * lentement. Accents cyan, sarcelle et violet. Tout est sous :root[data-univers="abysses"]. */
+
+:root[data-univers="abysses"] {
+  --lueur: var(--glow);
+  --violet: #ab8fff;
+  --profond: #02060d;
+  --cadre: color-mix(in oklab, var(--glow) 22%, #16304a);
+  --cadre-doux: color-mix(in oklab, var(--glow) 12%, #16304a);
+  --border: #14304a;
+  --shadow-1: none;
+  --shadow-2: 0 18px 40px -26px rgb(0 0 0 / .9), 0 0 0 1px rgb(120 220 255 / .03);
+  --shadow-3: 0 30px 80px -30px rgb(0 0 0 / .95), 0 0 0 1px var(--cadre-doux);
+  --hover: rgb(120 220 255 / .06);
+  --accent-soft: color-mix(in oklab, var(--glow) 12%, var(--surface));
+  --meduse: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 44'%3E%3Cpath d='M4 20C4 10 11 3 20 3s16 7 16 17c0 1.6-1.3 2.4-2.6 1.8-1.6-.8-3 .6-4.6 0s-3 .8-4.4 0-3 .8-4.4 0-3 .8-4.4 0-3 .8-4.6 0C5.3 22.4 4 21.6 4 20Z'/%3E%3Cg fill='none' stroke='black' stroke-width='1.6' stroke-linecap='round'%3E%3Cpath d='M11 23c-1 5 2 8 0 13'/%3E%3Cpath d='M17 23c1 6-2 9 0 15'/%3E%3Cpath d='M23 23c-1 6 2 9 0 15'/%3E%3Cpath d='M29 23c1 5-2 8 0 13'/%3E%3C/g%3E%3C/svg%3E");
+}
+
+/* ───────── Fond : la lumière s'éteint en descendant ───────── */
+:root[data-univers="abysses"] .fond-base { filter: none; background:
+  radial-gradient(80% 40% at 50% -12%, rgb(60 150 200 / .22), transparent 70%),
+  radial-gradient(50% 30% at 20% 0%, rgb(80 200 220 / .10), transparent 70%),
+  linear-gradient(180deg, #0a1a33 0%, #061226 35%, #030a17 70%, #01040a 100%); }
+:root[data-univers="abysses"] .fond-voile { opacity: 1; background: radial-gradient(120% 90% at 50% 30%, transparent 50%, rgb(0 0 0 / .55)); }
+/* Rais de lumière venus de la surface, qui oscillent très lentement */
+:root[data-univers="abysses"] .fond-grille { display: block; overflow: hidden; }
+:root[data-univers="abysses"] .fond-grille i { position: absolute; left: -20%; right: -20%; top: -10%; height: 75%; display: block; opacity: .5; transform-origin: 50% 0;
+  background: repeating-linear-gradient(100deg, transparent 0 90px, rgb(120 210 255 / .05) 110px 150px, transparent 170px 260px);
+  -webkit-mask: linear-gradient(180deg, #000, transparent); mask: linear-gradient(180deg, #000, transparent); animation: abysses-rais 40s ease-in-out infinite alternate; }
+@keyframes abysses-rais { from { transform: skewX(-4deg) translateX(-30px); } to { transform: skewX(4deg) translateX(30px); } }
+
+/* ───────── Panneaux : verre sombre, bords arrondis, liseré de lueur ───────── */
+:root[data-univers="abysses"] :is(.laterale, .centre, .activite, .entete, .tiroir) {
+  border-radius: 16px; border: 1px solid var(--cadre-doux);
+  background: linear-gradient(180deg, rgb(120 220 255 / .035), transparent 140px), var(--panel-bg);
+  box-shadow: inset 0 1px 0 rgb(160 230 255 / .06), var(--shadow-2);
+}
+:root[data-univers="abysses"] .code-panneau { top: 8px; right: 18px; color: color-mix(in oklab, var(--glow) 55%, var(--text-muted)); letter-spacing: .26em; font-size: 9.5px; }
+:root[data-univers="abysses"] :is(.centre, .activite) .code-panneau { display: none; }
+:root[data-univers="abysses"] .entete::after { content: ""; position: absolute; left: 10%; right: 10%; bottom: -1px; height: 1px; background: linear-gradient(90deg, transparent, color-mix(in oklab, var(--glow) 55%, transparent), transparent); pointer-events: none; }
+
+/* ───────── Typographie : Quicksand arrondie, Nunito pour lire ───────── */
+:root[data-univers="abysses"] :is(.ariane-titre, .activite-titre h2, .tiroir-entete h2) { font-weight: 600; letter-spacing: .02em; }
+:root[data-univers="abysses"] .marque-nom { font-weight: 600; letter-spacing: .34em; color: var(--text); text-shadow: 0 0 16px color-mix(in oklab, var(--glow) 45%, transparent); }
+:root[data-univers="abysses"] :is(.titre-section, .section-titre, .etiquette, .histo-groupe) { letter-spacing: .2em; font-size: .74em; font-weight: 600; color: var(--text-muted); }
+:root[data-univers="abysses"] :is(.btn, .segment button, .type, .risque, .pastille-statut, .badge, .msg-auteur, .travaille-titre, .demo-btn) { letter-spacing: .1em; font-weight: 700; }
+:root[data-univers="abysses"] .ariane-projet { color: var(--text-muted); }
+
+/* ───────── Pastille d'état : une bulle qui luit ───────── */
+:root[data-univers="abysses"] .pastille-statut { background: rgb(8 24 40 / .8); border: 1px solid var(--cadre); color: var(--text); font-size: .76em; box-shadow: inset 0 0 12px -6px var(--glow); }
+:root[data-univers="abysses"] .pastille-statut .puce { width: 8px; height: 8px; background: radial-gradient(circle at 35% 35%, #fff, var(--glow) 60%); box-shadow: 0 0 8px var(--glow); animation: none !important; }
+:root[data-univers="abysses"] .pastille-statut[data-etat="travail"] .puce { animation: abysses-luit 2.8s ease-in-out infinite !important; }
+:root[data-univers="abysses"] .pastille-statut[data-etat="attente"] { color: var(--warning-text); }
+:root[data-univers="abysses"] .pastille-statut[data-etat="attente"] .puce { background: var(--warning); box-shadow: 0 0 8px var(--warning); }
+:root[data-univers="abysses"] .pastille-statut[data-etat="erreur"] { color: var(--danger-text); }
+:root[data-univers="abysses"] .pastille-statut[data-etat="erreur"] .puce { background: var(--danger); box-shadow: 0 0 8px var(--danger); }
+@keyframes abysses-luit { 50% { opacity: .45; transform: scale(.8); } }
+:root[data-univers="abysses"] .lect em { color: var(--accent-text); }
+
+/* ───────── Boutons ───────── */
+:root[data-univers="abysses"] .btn { border-radius: 999px; font-family: var(--font-label); }
+:root[data-univers="abysses"] .btn-primaire { background: linear-gradient(180deg, color-mix(in oklab, var(--accent) 85%, #fff), var(--accent)); color: var(--on-accent); box-shadow: 0 0 20px -6px var(--accent-glow), inset 0 1px 0 rgb(255 255 255 / .35); }
+:root[data-univers="abysses"] .btn-primaire:hover { box-shadow: 0 0 28px -4px var(--accent-glow), inset 0 1px 0 rgb(255 255 255 / .35); }
+:root[data-univers="abysses"] :is(.btn-secondaire, .btn-contour, .btn-perso) { background: rgb(120 220 255 / .04); border: 1px solid var(--cadre); color: var(--text); }
+:root[data-univers="abysses"] :is(.btn-secondaire, .btn-contour, .btn-perso):hover { border-color: var(--glow); }
+:root[data-univers="abysses"] :is(.icone-btn, .demo-btn, .segment, .choix-projet select, .histo-item, .carte, .bulle-vous, .commande, .brut, .diff, .puce-piece, .suggestion, kbd, .type, .badge, .risque, .note, .preset, .tuile, .carte-univers, .mes-themes li, .select, .travaille) { border-radius: 12px; }
+:root[data-univers="abysses"] :is(.segment button, .type, .risque, .badge) { border-radius: 999px; }
+:root[data-univers="abysses"] .res-icone { border-radius: 50%; }
+:root[data-univers="abysses"] :focus-visible { outline: 2px solid var(--glow); outline-offset: 2px; box-shadow: 0 0 0 5px color-mix(in oklab, var(--glow) 22%, transparent); border-radius: 12px; }
+
+/* ───────── Barre latérale ───────── */
+:root[data-univers="abysses"] .logo { border-radius: 50%; background: radial-gradient(circle at 50% 40%, color-mix(in oklab, var(--glow) 30%, transparent), transparent 70%); border: 1px solid var(--cadre); box-shadow: 0 0 14px -4px var(--glow); color: var(--glow); }
+:root[data-univers="abysses"] .logo svg.ic { display: none; }
+:root[data-univers="abysses"] .logo::after { content: ""; width: 18px; height: 20px; background: var(--glow); -webkit-mask: var(--meduse) center / contain no-repeat; mask: var(--meduse) center / contain no-repeat; }
+:root[data-univers="abysses"] .histo-item[aria-current="true"] { background: linear-gradient(90deg, color-mix(in oklab, var(--glow) 12%, transparent), transparent); border-color: var(--cadre-doux); }
+:root[data-univers="abysses"] .histo-item[aria-current="true"]::before { left: 0; top: 8px; bottom: 8px; width: 3px; border-radius: 3px; background: var(--glow); box-shadow: 0 0 10px var(--glow); }
+:root[data-univers="abysses"] .badge-app { background: color-mix(in oklab, var(--glow) 10%, transparent); color: var(--accent-text); border: 1px solid var(--cadre); }
+:root[data-univers="abysses"] :is(.choix-projet select, .ajout-form input) { border-color: var(--cadre-doux); background: rgb(3 10 20 / .7); }
+
+/* ───────── Conversation : la méduse de Claude ───────── */
+:root[data-univers="abysses"] .avatar { width: 34px; height: 34px; border-radius: 50%; background: radial-gradient(circle at 50% 45%, color-mix(in oklab, var(--glow) 28%, transparent), transparent 70%); box-shadow: 0 0 0 1px var(--cadre); color: var(--glow); }
+:root[data-univers="abysses"] .avatar svg.ic { display: none; }
+:root[data-univers="abysses"] .avatar::after { content: ""; width: 20px; height: 22px; background: linear-gradient(180deg, #e9fffb, var(--glow) 55%, var(--violet)); -webkit-mask: var(--meduse) center / contain no-repeat; mask: var(--meduse) center / contain no-repeat; filter: drop-shadow(0 0 4px var(--glow)); }
+:root[data-univers="abysses"] .brouillon .avatar::after { animation: abysses-nage 3.2s ease-in-out infinite; }
+@keyframes abysses-nage { 0%, 100% { transform: translateY(1px) scaleY(1); } 40% { transform: translateY(-2px) scaleY(.86); } }
+:root[data-univers="abysses"] .msg-auteur { color: var(--accent-text); font-size: .8em; letter-spacing: .18em; }
+:root[data-univers="abysses"] .carte-claude { background: linear-gradient(180deg, rgb(120 220 255 / .045), transparent 80px), var(--surface); border: 1px solid var(--cadre-doux); border-radius: 6px 18px 18px 18px; box-shadow: 0 14px 36px -24px rgb(0 0 0 / .9), inset 0 1px 0 rgb(160 230 255 / .05); }
+:root[data-univers="abysses"] .carte-claude li::marker { content: "○  "; color: var(--accent-text); font-size: .8em; }
+:root[data-univers="abysses"] .carte-claude code { background: #030811; border-color: var(--cadre-doux); }
+:root[data-univers="abysses"] .bulle-vous { background: color-mix(in oklab, var(--violet) 9%, var(--surface)); border: 1px solid color-mix(in oklab, var(--violet) 26%, var(--border)); border-radius: 18px 6px 18px 18px; }
+
+/* Claude travaille : une méduse qui pulse doucement */
+:root[data-univers="abysses"] .travaille { background: linear-gradient(90deg, color-mix(in oklab, var(--glow) 10%, transparent), transparent 70%), var(--surface); border: 1px solid var(--cadre-doux); }
+:root[data-univers="abysses"] .travaille-titre { color: var(--accent-text); }
+:root[data-univers="abysses"] .orbite { width: 34px; height: 38px; }
+:root[data-univers="abysses"] .orbite span { display: none; }
+:root[data-univers="abysses"] .orbite::before { content: ""; position: absolute; inset: -6px; border-radius: 50%; background: radial-gradient(circle, color-mix(in oklab, var(--glow) 35%, transparent), transparent 65%); animation: abysses-halo 3.2s ease-in-out infinite; }
+:root[data-univers="abysses"] .orbite::after { inset: 2px 3px; border-radius: 0; background: linear-gradient(180deg, #e9fffb, var(--glow) 50%, var(--violet)); -webkit-mask: var(--meduse) center / contain no-repeat; mask: var(--meduse) center / contain no-repeat; transform-origin: 50% 20%; animation: abysses-nage 3.2s ease-in-out infinite; filter: drop-shadow(0 0 5px var(--glow)); }
+@keyframes abysses-halo { 50% { opacity: .35; transform: scale(.85); } }
+
+/* ───────── Autorisations ; « Attention » : alerte de profondeur ───────── */
+:root[data-univers="abysses"] .autor { border-radius: 16px; border: 1px solid color-mix(in oklab, var(--risque) 40%, var(--border)); background: linear-gradient(180deg, color-mix(in oklab, var(--risque) 9%, var(--surface)), var(--surface) 70%); box-shadow: var(--shadow-2), 0 0 30px -18px var(--risque); }
+:root[data-univers="abysses"] .autor-alerte { letter-spacing: .22em; }
+:root[data-univers="abysses"] .autor-icone { border-radius: 50%; }
+:root[data-univers="abysses"] .commande { background: #030811; border-color: var(--cadre-doux); }
+:root[data-univers="abysses"] .autor[data-risque="attention"] { border: 1px solid var(--danger); background: radial-gradient(120% 90% at 0% 0%, rgb(160 20 40 / .28), transparent 60%), linear-gradient(180deg, #1a0710, #0c0710 80%); }
+:root[data-univers="abysses"] .autor[data-risque="attention"] .autor-alerte-texte { display: none; }
+:root[data-univers="abysses"] .autor[data-risque="attention"] .autor-alerte::after { content: "ALERTE DE PROFONDEUR · ACTION IRRÉVERSIBLE"; order: 0; }
+:root[data-univers="abysses"] .autor[data-risque="attention"] .autor-alerte-code { order: 1; }
+:root[data-univers="abysses"] .autor[data-risque="attention"]::before { content: ""; position: absolute; inset: -1px; border-radius: inherit; box-shadow: 0 0 0 1px var(--danger), 0 0 28px 2px rgb(255 60 90 / .45), inset 0 0 36px -10px rgb(255 60 90 / .5); pointer-events: none; animation: abysses-alerte 2.6s ease-in-out infinite; }
+:root[data-univers="abysses"] .autor.close::before { animation: none; opacity: .2; }
+@keyframes abysses-alerte { 50% { opacity: .3; } }
+
+/* ───────── Composeur ───────── */
+:root[data-univers="abysses"] .composeur { border-radius: 18px; border: 1px solid var(--cadre); background: rgb(6 16 30 / .85); box-shadow: var(--shadow-2); }
+:root[data-univers="abysses"] .composeur:focus-within { border-color: var(--glow); box-shadow: 0 0 0 3px color-mix(in oklab, var(--glow) 18%, transparent), 0 0 30px -12px var(--glow); }
+:root[data-univers="abysses"] kbd { background: #030811; border-color: var(--cadre-doux); }
+
+/* ───────── Activité : le sonar ───────── */
+:root[data-univers="abysses"] .segment { background: rgb(3 10 20 / .7); border-color: var(--cadre-doux); border-radius: 999px; }
+:root[data-univers="abysses"] .segment button[aria-checked="true"] { background: color-mix(in oklab, var(--glow) 16%, var(--surface)); color: var(--text); box-shadow: 0 0 12px -4px var(--glow); }
+:root[data-univers="abysses"] .carte { background: rgb(9 21 36 / .85); border-color: var(--cadre-doux); }
+:root[data-univers="abysses"] .carte[data-statut="cours"] { border-color: color-mix(in oklab, var(--glow) 55%, var(--border)); box-shadow: 0 0 22px -12px var(--glow); }
+:root[data-univers="abysses"] .carte[data-statut="cours"] > .carte-tete::after { animation-duration: 3.2s; }
+/* Recherche en cours (Grep, Glob…) : un ping de sonar part de son icône */
+:root[data-univers="abysses"] .carte.k-recherche[data-statut="cours"] .res-icone { position: relative; overflow: visible; }
+:root[data-univers="abysses"] .carte.k-recherche[data-statut="cours"] .res-icone::after { content: ""; position: absolute; inset: 0; border-radius: 50%; border: 1px solid var(--kind-recherche); animation: abysses-ping 2.4s ease-out infinite; pointer-events: none; }
+@keyframes abysses-ping { 0% { transform: scale(1); opacity: .9; } 100% { transform: scale(3.2); opacity: 0; } }
+:root[data-univers="abysses"] .type { background: transparent; border: 1px solid color-mix(in oklab, var(--k) 40%, transparent); }
+:root[data-univers="abysses"] .jauge i { width: 7px; height: 7px; border-radius: 50%; background: color-mix(in oklab, var(--glow) 14%, transparent); }
+:root[data-univers="abysses"] .jauge i.plein { background: var(--glow); box-shadow: 0 0 6px var(--glow); }
+:root[data-univers="abysses"] .jauge i.actif { animation-duration: 2.8s; }
+:root[data-univers="abysses"] .reticule-cadre { --q: 10px; --e: 1px; }
+:root[data-univers="abysses"] .reticule-cadre.verrou { animation-duration: .6s; }
+:root[data-univers="abysses"] .reticule-libelle { border-radius: 999px; }
+
+/* ───────── Accueil : une méduse au cœur d'anneaux de sonar ───────── */
+:root[data-univers="abysses"] .vide-logo { position: relative; width: 112px; height: 112px; border-radius: 50%; background: radial-gradient(circle at 50% 45%, color-mix(in oklab, var(--glow) 22%, transparent), transparent 68%); box-shadow: none; animation: none; }
+:root[data-univers="abysses"] .vide-logo svg.ic { display: none; }
+:root[data-univers="abysses"] .vide-logo::after { content: ""; position: absolute; left: 30px; top: 24px; width: 52px; height: 58px; background: linear-gradient(180deg, #f0fffc, var(--glow) 50%, var(--violet)); -webkit-mask: var(--meduse) center / contain no-repeat; mask: var(--meduse) center / contain no-repeat; filter: drop-shadow(0 0 10px var(--glow)); animation: abysses-nage 5s ease-in-out infinite; }
+:root[data-univers="abysses"] .vide-anneaux { display: block; position: absolute; inset: 0; }
+:root[data-univers="abysses"] .vide-anneaux i { position: absolute; inset: 0; border-radius: 50%; border: 1px solid color-mix(in oklab, var(--glow) 40%, transparent); animation: abysses-sonar 7.5s ease-out infinite; }
+:root[data-univers="abysses"] .vide-anneaux i:nth-child(2) { animation-delay: 2.5s; }
+:root[data-univers="abysses"] .vide-anneaux i:nth-child(3) { animation-delay: 5s; }
+@keyframes abysses-sonar { 0% { transform: scale(.5); opacity: 0; } 15% { opacity: .9; } 100% { transform: scale(1.9); opacity: 0; } }
+:root[data-univers="abysses"] .vide h2 { font-size: 1.85em; font-weight: 600; letter-spacing: .04em; color: var(--text); text-shadow: 0 0 24px color-mix(in oklab, var(--glow) 35%, transparent); }
+:root[data-univers="abysses"] .vide-sous { font-family: var(--font-ui); font-size: 1.1em; color: var(--accent-text) !important; letter-spacing: .02em; }
+:root[data-univers="abysses"] .suggestion { background: linear-gradient(180deg, rgb(120 220 255 / .04), transparent), rgb(9 21 36 / .8); border: 1px solid var(--cadre-doux); }
+:root[data-univers="abysses"] .suggestion:hover { transform: translateY(-2px); border-color: color-mix(in oklab, var(--glow) 60%, var(--border)); box-shadow: 0 0 24px -12px var(--glow); }
+:root[data-univers="abysses"] .suggestion svg.ic { color: var(--accent-text); }
+
+/* ───────── Tiroir et palette ───────── */
+:root[data-univers="abysses"] .carte-univers { background: rgb(9 21 36 / .85); border-color: var(--cadre-doux); }
+:root[data-univers="abysses"] .palette { border-radius: 18px; border: 1px solid var(--cadre); box-shadow: 0 0 60px -20px color-mix(in oklab, var(--glow) 40%, transparent), 0 30px 70px -20px #000; }
+:root[data-univers="abysses"] .palette-option[aria-selected="true"] { background: color-mix(in oklab, var(--glow) 14%, transparent); box-shadow: inset 3px 0 0 var(--glow); }
+
+/* ───────── Célébration : « Retour à la surface » (les bulles viennent de effets.js) ───────── */
+:root[data-univers="abysses"] .celeb-onde { border: 1px solid color-mix(in oklab, var(--glow) 60%, transparent); box-shadow: 0 0 20px -6px var(--glow); }
+:root[data-univers="abysses"] .celebration.joue .celeb-onde { animation-duration: 1.2s; }
+:root[data-univers="abysses"] .celeb-titre { font-weight: 600; font-size: 27px; letter-spacing: .08em; color: var(--text); text-shadow: 0 0 18px color-mix(in oklab, var(--glow) 60%, transparent); background: rgb(4 10 21 / .85); border-radius: 999px; padding: 6px 24px; }
+:root[data-univers="abysses"] .celeb-sous { background: transparent; letter-spacing: .3em; }

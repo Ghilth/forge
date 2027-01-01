@@ -1,0 +1,102 @@
+{
+  "format": "forge-pistes",
+  "version": 1,
+  "verifie": "2026-12-30",
+  "styles": {
+    "lofi": "Lofi",
+    "jazz": "Jazz",
+    "piano": "Piano",
+    "disco": "Disco",
+    "monde": "Afrique et monde",
+    "medieval": "Médiéval",
+    "chiptune": "Chiptune",
+    "synthwave": "Synthwave",
+    "ragtime": "Ragtime"
+  },
+  "pistes": [
+    {
+      "id": "holizna-winter-blues", "style": "lofi", "fichier": "lofi/holizna-winter-blues.mp3",
+      "titre": "Winter Blues", "artiste": "HoliznaCC0", "album": "Winter Lofi",
+      "source": "https://freemusicarchive.org/music/holiznacc0/winter-lofi/winter-blues/",
+      "licence": "CC0 1.0", "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "credit": "« Winter Blues » HoliznaCC0 — CC0 1.0 (domaine public)"
+    },
+    {
+      "id": "holizna-snow-drift", "style": "lofi", "fichier": "lofi/holizna-snow-drift.mp3",
+      "titre": "Snow Drift", "artiste": "HoliznaCC0", "album": "Winter Lofi",
+      "source": "https://freemusicarchive.org/music/holiznacc0/winter-lofi/snow-drift/",
+      "licence": "CC0 1.0", "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "credit": "« Snow Drift » HoliznaCC0 — CC0 1.0 (domaine public)"
+    },
+    {
+      "id": "macleod-deuces", "style": "jazz", "fichier": "jazz/macleod-deuces.mp3",
+      "titre": "Deuces", "artiste": "Kevin MacLeod",
+      "source": "https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1700075",
+      "licence": "CC BY 4.0", "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "credit": "\"Deuces\" Kevin MacLeod (incompetech.com) — Licensed under Creative Commons: By Attribution 4.0 — https://creativecommons.org/licenses/by/4.0/"
+    },
+    {
+      "id": "satie-gymnopedie-1", "style": "piano", "fichier": "piano/satie-gymnopedie-1-musopen.ogg",
+      "titre": "Gymnopédie n° 1 (Erik Satie)", "artiste": "Robin Alciatore (Musopen)",
+      "source": "https://commons.wikimedia.org/wiki/File:Erik_Satie_-_gymnopedies_-_la_1_ere._lent_et_douloureux.ogg",
+      "licence": "Domaine public", "licenceUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "credit": "« Gymnopédie n° 1 » d'Erik Satie, jouée par Robin Alciatore (Musopen) — domaine public (Wikimedia Commons)"
+    },
+    {
+      "id": "macleod-stringed-disco", "style": "disco", "fichier": "disco/macleod-stringed-disco.mp3",
+      "titre": "Stringed Disco", "artiste": "Kevin MacLeod",
+      "source": "https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1100059",
+      "licence": "CC BY 4.0", "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "credit": "\"Stringed Disco\" Kevin MacLeod (incompetech.com) — Licensed under Creative Commons: By Attribution 4.0 — https://creativecommons.org/licenses/by/4.0/"
+    },
+    {
+      "id": "macleod-allada", "style": "monde", "fichier": "monde/macleod-allada.mp3",
+      "titre": "Allada", "artiste": "Kevin MacLeod",
+      "source": "https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1500001",
+      "licence": "CC BY 4.0", "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "credit": "\"Allada\" Kevin MacLeod (incompetech.com) — Licensed under Creative Commons: By Attribution 4.0 — https://creativecommons.org/licenses/by/4.0/"
+    },
+    {
+      "id": "randommind-old-tower-inn", "style": "medieval", "fichier": "medieval/randommind-the-old-tower-inn.mp3",
+      "titre": "The Old Tower Inn", "artiste": "RandomMind",
+      "source": "https://opengameart.org/content/medieval-the-old-tower-inn",
+      "licence": "CC0 1.0", "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "credit": "« The Old Tower Inn » RandomMind — CC0 1.0 (domaine public)"
+    },
+    {
+      "id": "randommind-bards-tale", "style": "medieval", "fichier": "medieval/randommind-the-bards-tale.mp3",
+      "titre": "The Bard's Tale", "artiste": "RandomMind",
+      "source": "https://opengameart.org/content/medieval-the-bards-tale",
+      "licence": "CC0 1.0", "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "credit": "« The Bard's Tale » RandomMind — CC0 1.0 (domaine public)"
+    },
+    {
+      "id": "junkala-stage-1", "style": "chiptune", "fichier": "chiptune/junkala-stage-1.ogg",
+      "titre": "Stage 1", "artiste": "Juhani Junkala", "album": "Chiptune Adventures",
+      "source": "https://opengameart.org/content/4-chiptunes-adventure",
+      "licence": "CC0 1.0", "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "credit": "« Stage 1 » Juhani Junkala — CC0 1.0 (domaine public)"
+    },
+    {
+      "id": "junkala-stage-2", "style": "chiptune", "fichier": "chiptune/junkala-stage-2.ogg",
+      "titre": "Stage 2", "artiste": "Juhani Junkala", "album": "Chiptune Adventures",
+      "source": "https://opengameart.org/content/4-chiptunes-adventure",
+      "licence": "CC0 1.0", "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "credit": "« Stage 2 » Juhani Junkala — CC0 1.0 (domaine public)"
+    },
+    {
+      "id": "cynicmusic-synthwave-4k", "style": "synthwave", "fichier": "synthwave/cynicmusic-synthwave-4k.mp3",
+      "titre": "Calm Ambient 1 (Synthwave 4k)", "artiste": "cynicmusic",
+      "source": "https://opengameart.org/content/calm-ambient-1-synthwave-4k",
+      "licence": "CC0 1.0", "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "credit": "« Calm Ambient 1 (Synthwave 4k) » cynicmusic — CC0 1.0 (domaine public)"
+    },
+    {
+      "id": "joplin-maple-leaf-rag-1906", "style": "ragtime", "fichier": "ragtime/joplin-maple-leaf-rag-1906-us-marine-band.ogg",
+      "titre": "Maple Leaf Rag (Scott Joplin, enregistrement de 1906)", "artiste": "United States Marine Band",
+      "source": "https://commons.wikimedia.org/wiki/File:1906_-_Scott_Joplin%27s_Maple_Leaf_Rag_(1899)_played_by_the_United_States_Marine_Band.ogg",
+      "licence": "Domaine public", "licenceUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "credit": "« Maple Leaf Rag » de Scott Joplin, United States Marine Band (1906) — domaine public (Wikimedia Commons)"
+    }
+  ]
+}

@@ -1,0 +1,131 @@
+{
+  "format": "forge-univers",
+  "version": 1,
+  "id": "cyberpunk",
+  "nom": "Cyberpunk néon",
+  "description": "Néons sous la pluie, étiquettes biseautées",
+  "famille": "Science-fiction",
+  "mode": "sombre",
+  "code": "NEURAL.LINK",
+  "accent": "#ff2bd6",
+  "arrondi": 0,
+  "polices": {
+    "titre": "\"GZ Oxanium\", sans-serif",
+    "ui": "\"GZ Exo 2\", system-ui, sans-serif",
+    "label": "\"GZ Rajdhani\", system-ui, sans-serif",
+    "code": "\"GZ JetBrains Mono\", ui-monospace, \"Cascadia Mono\", Consolas, monospace"
+  },
+  "palette": {
+    "bg": "#0b0614",
+    "elev1": "#140a22",
+    "elev2": "#1e1032",
+    "elev3": "#2b1646",
+    "surface": "#170c28",
+    "text": "#f6edff",
+    "muted": "#bfacdc",
+    "border": "#40265f",
+    "accent2": {
+      "proche": 200,
+      "ecart": 45,
+      "si": "#ff2bd6",
+      "sinon": "#19f0ff"
+    },
+    "success": "#2cf5a4",
+    "warning": "#f5e63c",
+    "danger": "#ff3b5c",
+    "info": "#19f0ff",
+    "kinds": {
+      "lecture": "#19f0ff",
+      "commande": "#b98cff",
+      "modif": "#f5e63c",
+      "recherche": "#2cf5a4",
+      "agent": "#ff6ad5"
+    },
+    "addBg": "#0c2a22",
+    "addFg": "#2cf5a4",
+    "delBg": "#36101f",
+    "delFg": "#ff6f88",
+    "code": "#07030e"
+  },
+  "drapeaux": {
+    "boot": true,
+    "decor": true,
+    "lueur": true,
+    "balayage": false,
+    "effets": true,
+    "sons": true,
+    "musique": true
+  },
+  "textes": {
+    "statut": {
+      "pret": "ONLINE",
+      "travail": "EXEC",
+      "attente": "EN ATTENTE",
+      "erreur": "CRASH"
+    },
+    "codes": {
+      "laterale": "//NAV",
+      "centre": "//CHAT",
+      "activite": "//LOG"
+    },
+    "verrou": "CIBLE",
+    "lectures": [
+      [
+        "NET://CLAUDE",
+        "{statut}"
+      ],
+      [
+        "OPS",
+        "{actions}"
+      ],
+      [
+        "T+",
+        "{duree}"
+      ],
+      [
+        "LINK",
+        "{lien}"
+      ]
+    ],
+    "salut": {
+      "titre": "FORGE // systèmes prêts",
+      "sous": "Quelle est la cible ce soir ?",
+      "brief": "JOB"
+    },
+    "celebration": {
+      "tests": [
+        "TRANSFERT TERMINÉ",
+        "TESTS // 100 % VERT"
+      ],
+      "fin": [
+        "TRANSFERT TERMINÉ",
+        "JOB TERMINÉ"
+      ]
+    },
+    "boot": {
+      "titre": "NEURAL.LINK // POIGNÉE DE MAIN",
+      "lignes": [
+        [
+          "DÉCHIFFREMENT",
+          "OK"
+        ],
+        [
+          "ICE",
+          "CONTOURNÉ"
+        ],
+        [
+          "CLAUDE.EXE",
+          "EN LIGNE"
+        ]
+      ]
+    },
+    "decode": "glitch",
+    "inviteSons": "Brancher le son du lien neural ?",
+    "aideAccent": "Le néon principal ; le second néon s’accorde tout seul."
+  },
+  "apercu": "<i class=\"ap-ville\"></i><i class=\"ap-pluie\"></i><i class=\"ap-neon\" data-t=\"NEURAL.LINK\">NEURAL.LINK</i><i class=\"ap-tag\">ONLINE</i>",
+  "credits": [
+    "Polices : Oxanium, Exo 2, Rajdhani, JetBrains Mono (OFL 1.1, voir page/polices/LICENCES.md)"
+  ],
+  "hologramme": {"noeud": "accent", "dossier": "accent2", "lien": "accent2", "lienOpacite": 0.22, "lueur": 1.0, "fusion": "additive", "forme": "lueur", "decor": ["grille", "etoiles"], "balayage": true, "rotation": 0.06}
+}

@@ -1,0 +1,71 @@
+{
+  "format": "forge-univers",
+  "version": 1,
+  "id": "zen",
+  "nom": "Jardin zen",
+  "description": "Papier de riz, sable ratissé et mousse : un ensō pour Claude, une feuille d'érable qui tombe",
+  "famille": "Calme",
+  "mode": "clair",
+  "code": "NIWA",
+  "accent": "#c0442b",
+  "arrondi": 3,
+  "polices": {
+    "titre": "\"GZ Marcellus\", Georgia, serif",
+    "ui": "\"GZ Lexend\", \"Segoe UI\", system-ui, sans-serif",
+    "label": "\"GZ Marcellus\", Georgia, serif",
+    "code": "\"GZ JetBrains Mono\", ui-monospace, \"Cascadia Mono\", Consolas, monospace"
+  },
+  "palette": {
+    "bg": "#ece6d9",
+    "elev1": "#f4f0e6",
+    "elev2": "#e8e2d4",
+    "elev3": "#ddd5c4",
+    "surface": "#f9f6ef",
+    "text": "#2a2925",
+    "muted": "#5c5850",
+    "border": "#d3cbb9",
+    "accent2": "#4d6a2f",
+    "success": "#4a7a35",
+    "warning": "#9a5f14",
+    "danger": "#b0281d",
+    "info": "#3d6a84",
+    "kinds": {
+      "lecture": "#3d6a84",
+      "commande": "#6a4e88",
+      "modif": "accent",
+      "recherche": "#4a7a35",
+      "agent": "#94466a"
+    },
+    "addBg": "#e1ead2",
+    "addFg": "#2d571d",
+    "delBg": "#f3dbd2",
+    "delFg": "#8c2915",
+    "code": "#efeadf"
+  },
+  "drapeaux": { "boot": false, "decor": true, "lueur": false, "balayage": false, "effets": true, "sons": true, "musique": true },
+  "textes": {
+    "statut": { "pret": "PAISIBLE", "travail": "À L’OUVRAGE", "attente": "VOTRE GESTE", "erreur": "PIERRE FENDUE" },
+    "codes": { "laterale": "· SENTIERS", "centre": "· JARDIN", "activite": "· EMPREINTES" },
+    "verrou": "EN COURS",
+    "lectures": [["SOUFFLE", "{statut}"], ["GESTES", "{actions}"], ["DURÉE", "{duree}"], ["LIEN", "{lien}"]],
+    "salut": { "titre": "Le jardin est calme", "sous": "Que voulez-vous faire pousser aujourd’hui ?", "brief": "SENTIER" },
+    "celebration": { "tests": ["Tout est en harmonie", "LES ÉPREUVES SONT PASSÉES"], "fin": ["Le geste est accompli", "LE SABLE EST RATISSÉ"] },
+    "decode": null,
+    "jauge": "segments",
+    "inviteSons": "Entendre la goutte d’eau et le bol chantant ?",
+    "aideAccent": "La couleur du sceau et des gestes importants."
+  },
+  "apercu": "<i class=\"ap-sable\"></i><i class=\"ap-pierre\"></i><i class=\"ap-enso\"></i><i class=\"ap-titre\">Jardin zen<em>le jardin est calme</em></i><i class=\"ap-feuille\"></i>",
+  "credits": [
+    "Ensō, sable ratissé, feuille d’érable et sceau : dessins originaux (SVG)",
+    "Polices : Marcellus, Lexend, JetBrains Mono (OFL 1.1, voir page/polices/LICENCES.md)"
+  ],
+  "contrastesLocaux": [
+    ["Sceau « Attention » : blanc sur vermillon", "#ffffff", "#b0281d"],
+    ["Washi : encre", "#2a2925", "#fbf9f3"],
+    ["Washi : encre douce", "#5c5850", "#f4f0e6"],
+    ["Washi : vermillon", "#a63a22", "#f9f6ef"],
+    ["Pastille galet : encre", "#2a2925", "#e3ddd0"]
+  ],
+  "hologramme": {"fond": "transparent", "noeud": "texte", "dossier": "texte", "lien": "discret", "lienOpacite": 0.35, "lueur": 0, "fusion": "normale", "forme": "point", "taille": 0.9, "decor": [], "rotation": 0.02}
+}

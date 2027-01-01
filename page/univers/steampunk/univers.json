@@ -1,0 +1,71 @@
+{
+  "format": "forge-univers",
+  "version": 1,
+  "id": "steampunk",
+  "nom": "Steampunk",
+  "description": "Laiton, cuivre et acajou : engrenages qui tournent doucement, manomètre et sifflet de vapeur",
+  "famille": "Calme",
+  "mode": "sombre",
+  "code": "VAPEUR",
+  "accent": "#d9a441",
+  "arrondi": 4,
+  "polices": {
+    "titre": "\"GZ Rye\", Georgia, serif",
+    "ui": "\"GZ Alegreya\", Georgia, serif",
+    "label": "\"GZ Courier Prime\", \"Courier New\", monospace",
+    "code": "\"GZ JetBrains Mono\", ui-monospace, \"Cascadia Mono\", Consolas, monospace"
+  },
+  "palette": {
+    "bg": "#15100b",
+    "elev1": "#1d160f",
+    "elev2": "#281e15",
+    "elev3": "#382a1d",
+    "surface": "#211910",
+    "text": "#f1e3c8",
+    "muted": "#c4ad8a",
+    "border": "#4d3924",
+    "accent2": "#e58a55",
+    "success": "#9cc46a",
+    "warning": "#e8b44c",
+    "danger": "#ff6a50",
+    "info": "#7fb6c9",
+    "kinds": {
+      "lecture": "#8fc0d6",
+      "commande": "#d4a8e8",
+      "modif": "accent",
+      "recherche": "#a9cf86",
+      "agent": "#f29a8e"
+    },
+    "addBg": "#1f2a14",
+    "addFg": "#b0dc84",
+    "delBg": "#3a1610",
+    "delFg": "#ff9e8a",
+    "code": "#100b07"
+  },
+  "drapeaux": { "boot": false, "decor": true, "lueur": true, "balayage": false, "effets": true, "sons": true, "musique": true },
+  "textes": {
+    "statut": { "pret": "SOUS PRESSION", "travail": "MACHINE EN MARCHE", "attente": "VOTRE LEVIER", "erreur": "AVARIE" },
+    "codes": { "laterale": "⚙ ARCHIVES", "centre": "⚙ SALLE DES MACHINES", "activite": "⚙ JOURNAL DE BORD" },
+    "verrou": "EN MARCHE",
+    "lectures": [["CHAUDIÈRE", "{statut}"], ["OPÉRATIONS", "{actions}"], ["DURÉE", "{duree}"], ["TÉLÉGRAPHE", "{lien}"]],
+    "salut": { "titre": "La machine est sous pression", "sous": "Quel mécanisme assemblons-nous aujourd’hui ?", "brief": "PLAN N°" },
+    "celebration": { "tests": ["Mécanisme accompli !", "TOUS LES ESSAIS AU VERT"], "fin": ["Mécanisme accompli !", "LA VAPEUR RETOMBE"] },
+    "decode": null,
+    "jauge": "segments",
+    "inviteSons": "Entendre le cliquet, la vapeur et la cloche de laiton ?",
+    "aideAccent": "La couleur du laiton et des cadrans."
+  },
+  "apercu": "<i class=\"ap-bois\"></i><i class=\"ap-engrenage ap-g1\"></i><i class=\"ap-engrenage ap-g2\"></i><i class=\"ap-plaque\">Steampunk<em>sous pression</em></i><i class=\"ap-cadran\"></i>",
+  "credits": [
+    "Engrenages, manomètre, rivets et ornements victoriens : dessins originaux (SVG, CSS)",
+    "Polices : Rye, Courier Prime, Alegreya, JetBrains Mono (OFL 1.1, voir page/polices/LICENCES.md)"
+  ],
+  "contrastesLocaux": [
+    ["Ticket de papier : encre", "#2a1c10", "#ecdfc0"],
+    ["Ticket de papier : encre douce", "#5a4128", "#ecdfc0"],
+    ["Ticket de papier : encre rouge", "#8a2e12", "#e4d4b0"],
+    ["Plaque de laiton : texte gravé", "#2a1a08", "#c9963c"],
+    ["Plaque « Danger » : blanc sur rouge", "#ffffff", "#9e2414"]
+  ],
+  "hologramme": {"noeud": "accent", "dossier": "texte", "lien": "accent", "lienOpacite": 0.25, "lueur": 0.6, "fusion": "additive", "forme": "anneau", "decor": ["anneau"], "rotation": 0.03}
+}

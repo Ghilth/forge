@@ -1,0 +1,100 @@
+/* FORGE — mini-HUD flottant (fenêtre Document Picture-in-Picture, 320 × 200) et invitation à l'ouvrir.
+ * Feuille chargée par la page ET recopiée dans la fenêtre flottante avec les autres : elle n'utilise que des
+ * jetons de theme.css, donc chaque univers l'habille (son réacteur `.orbite`, ses polices, ses couleurs).
+ * Les animations obéissent au garde-fou de theme.css (réglage « Animations », moins d'animations de Windows). */
+
+/* ───────── Invitation (la fenêtre n'a pu s'ouvrir seule : un clic suffit) ───────── */
+.invite-minihud {
+  position: fixed; right: 20px; bottom: 64px; z-index: 71;
+  display: inline-flex; align-items: center; gap: 8px; padding: 10px 14px;
+  border-radius: var(--radius); border: 1px solid color-mix(in oklab, var(--accent) 50%, var(--border));
+  background: var(--bg-elev-2); color: var(--text); font-weight: 650; box-shadow: var(--shadow-3);
+  animation: entree .25s var(--ease) both;
+}
+.invite-minihud:hover { border-color: var(--accent); }
+.invite-minihud svg.ic { color: var(--accent-text); width: 18px; height: 18px; }
+
+/* ───────── Fenêtre flottante ───────── */
+/* Tailles en px : la fenêtre a une taille fixe, quelle que soit la taille de texte choisie pour FORGE. */
+html.mini-hud body { overflow: hidden; font-size: 13px; line-height: 1.35; }
+.mh { height: 100%; display: flex; flex-direction: column; gap: 6px; padding: 8px 10px 10px; overflow: hidden; }
+/* Rien ne doit élargir la fenêtre : chaque bloc se contente de sa largeur (texte coupé ou passé à la ligne). */
+.mh, .mh * { min-width: 0; }
+.mh > * { max-width: 100%; }
+.mh .btn { letter-spacing: .02em; overflow: hidden; }
+.mh .btn-texte { overflow: hidden; text-overflow: ellipsis; }
+
+.mh-tete { display: flex; align-items: center; gap: 8px; min-width: 0; }
+.mh-reacteur { flex: none; width: 40px; height: 40px; display: grid; place-items: center; overflow: visible; }
+.mh-reacteur .orbite { zoom: .82; }
+:root[data-univers="sobre"] .mh-reacteur { width: 22px; height: 22px; }
+:root[data-univers="sobre"] .mh-reacteur .orbite { zoom: 1.1; }
+/* Réacteur au repos quand Claude ne travaille pas : il reste visible, figé. */
+.mh[data-anime="non"] .mh-reacteur .orbite,
+.mh[data-anime="non"] .mh-reacteur .orbite *,
+.mh[data-anime="non"] .mh-reacteur .orbite::before,
+.mh[data-anime="non"] .mh-reacteur .orbite::after { animation-play-state: paused; }
+.mh[data-etat="pret"] .mh-reacteur { opacity: .7; }
+
+.mh-titres { flex: 1; min-width: 0; }
+.mh-statut {
+  margin: 0; font-family: var(--font-label); font-weight: 800; font-size: 10.5px; letter-spacing: .09em;
+  color: var(--accent-text); white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.mh[data-etat="pret"] .mh-statut { color: var(--success-text); }
+.mh[data-etat="attente"] .mh-statut { color: var(--warning-text); }
+.mh[data-etat="erreur"] .mh-statut { color: var(--danger-text); }
+.mh-phrase { margin: 2px 0 0; font-size: 13px; font-weight: 550; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.mh-revenir-icone { width: 30px; height: 30px; }
+.mh-revenir-icone svg.ic { width: 16px; height: 16px; }
+
+.mh-compteurs { display: flex; gap: 14px; padding-left: 48px; color: var(--text-muted); font-size: 12px; font-variant-numeric: tabular-nums; }
+:root[data-univers="sobre"] .mh-compteurs { padding-left: 30px; }
+/* Missions : Mark et barre d'XP, à droite des compteurs. */
+.mh-xp { margin-left: auto; display: inline-flex; align-items: center; gap: 6px; padding-right: 4px; }
+.mh-xp[hidden] { display: none; }
+.mh-xp-jauge { position: relative; width: 44px; height: 4px; border-radius: 2px; overflow: hidden; background: color-mix(in oklch, var(--text) 16%, transparent); }
+.mh-xp-jauge > i { position: absolute; inset: 0 auto 0 0; border-radius: inherit; background: var(--accent); }
+
+.mh-pied { margin-top: auto; display: flex; gap: 6px; }
+:root .mh .mh-pied .btn { flex: 1 1 0; min-height: 34px; padding: 0 8px; font-size: 12.5px; gap: 6px; }
+:root .mh .mh-pied .mh-arreter { flex: 0 1 auto; }
+.mh-pied .btn svg.ic { width: 15px; height: 15px; }
+
+/* Demande d'autorisation : la commande ENTIÈRE défile, les trois réponses restent en bas. */
+.mh-demande { --risque: var(--info); --risque-text: var(--kind-lecture-text); flex: 1; min-height: 0; display: flex; flex-direction: column; gap: 5px; }
+.mh-demande[data-risque="verifier"] { --risque: var(--warning); --risque-text: var(--warning-text); }
+.mh-demande[data-risque="attention"] { --risque: var(--danger); --risque-text: var(--danger-text); }
+.mh-demande-tete { display: flex; align-items: center; gap: 6px; min-width: 0; }
+.mh-demande-tete .risque { height: 20px; padding: 0 8px; font-size: 10.5px; }
+.mh-question { min-width: 0; font-weight: 650; font-size: 12.5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+/* En demande : la phrase et les compteurs laissent la place à la commande, le réacteur rapetisse. */
+.mh[data-demande="oui"] .mh-phrase, .mh[data-demande="oui"] .mh-compteurs { display: none; }
+.mh[data-demande="oui"] .mh-reacteur { width: 26px; height: 26px; }
+.mh[data-demande="oui"] .mh-reacteur .orbite { zoom: .55; }
+:root[data-univers="sobre"] .mh[data-demande="oui"] .mh-reacteur .orbite { zoom: 1; }
+/* Sélecteurs renforcés : les univers retouchent .commande et .btn avec :root[data-univers=…]. */
+:root .mh pre.mh-commande {
+  flex: 1; min-height: 30px; max-height: none; margin: 0; padding: 5px 8px;
+  font-size: 11.5px; line-height: 1.4; border-color: color-mix(in oklab, var(--risque) 40%, var(--border));
+}
+.mh-commande:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+.mh-choix { display: flex; gap: 5px; }
+.mh-choix .btn { flex: 1 1 auto; min-width: 0; }
+.mh-choix .btn[data-choix="toujours"] { flex-grow: 2; }
+.mh-choix .btn[hidden] { display: none; }
+.mh-choix .btn, :root .mh .mh-choix .btn { min-height: 34px; padding: 2px 8px; font-size: 12px; line-height: 1.1; flex-direction: column; gap: 0; white-space: nowrap; }
+.mh-precision { display: block; font-size: 9.5px; font-weight: 500; opacity: .85; }
+.mh-demande[data-risque="attention"] .mh-choix .btn-primaire { background: var(--danger); color: var(--on-danger); box-shadow: none; }
+.mh-issue { margin: 0; padding: 6px 0; font-size: 12.5px; font-weight: 650; color: var(--text-muted); }
+.mh[data-etat="pret"] .mh-compteurs { display: none; } /* la phrase « Terminé · … » les dit déjà */
+.mh-autres { flex: none; margin-left: auto; font-size: 11px; color: var(--text-muted); white-space: nowrap; }
+.mh-issue[data-ton="alerte"] { color: var(--warning-text); }
+
+/* Voix mains libres : petite sphère « J'écoute… » (toujours visible tant que le mode est allumé). */
+.mh-voix { display: inline-flex; align-items: center; gap: 5px; font-size: 11px; color: var(--accent); }
+.mh-voix[hidden] { display: none; }
+.mh-voix-sphere { width: 9px; height: 9px; border-radius: 50%; background: radial-gradient(circle at 35% 35%, color-mix(in oklch, var(--accent) 40%, white), var(--accent)); box-shadow: 0 0 6px var(--accent); }
+.mh-voix[data-etat="ecoute"] .mh-voix-sphere, .mh-voix[data-etat="compte"] .mh-voix-sphere { box-shadow: 0 0 10px 2px var(--accent); }
+.mh-voix[data-etat="pause"] { color: var(--text-muted, inherit); }
+.mh-voix[data-etat="pause"] .mh-voix-sphere { background: color-mix(in oklch, var(--text) 30%, transparent); box-shadow: none; }

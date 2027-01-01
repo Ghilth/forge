@@ -1,0 +1,40 @@
+// Café lofi cosy — accords de piano électrique poussiéreux (septièmes), batterie douce balancée, craquements du
+// vinyle (fa majeur, 78 bpm). II-V-I et descentes de septièmes.
+export default {
+  titre: 'Tasse tiède, pluie fine',
+  tempo: 78,
+  swing: 0.18,
+  humain: 0.012,
+  tonique: 'F2',
+  mode: 'ionien',
+  progressions: [[2, 5, 1, 6], [4, 3, 2, 1], [1, 6, 2, 5], [4, 5, 3, 6]],
+  tailleAccord: 4,
+  instruments: {
+    touches: { type: 'cloche', rapport: 1, indice: 0.9, indiceFin: 0.15, decroissance: 2.8, gain: 0.08, reverb: 0.3, pan: -0.1 },
+    filtreTouches: { type: 'pince', onde: 'sine', harmoniques: [[1, 1], [2, 0.2], [3, 0.08]], decroissance: 2.2, brillance: 1800, gain: 0.07, reverb: 0.4, delai: 0.2, pan: 0.2 },
+    basse: { type: 'synth', ondes: ['sine', 'triangle'], gain: 0.18, env: { a: 0.01, d: 0.4, s: 0.6, r: 0.15 }, filtre: { type: 'lowpass', f: 300 } },
+    kick: { type: 'kick', f: 52, depart: 110, chute: 0.06, duree: 0.3, gain: 0.26 },
+    caisse: { type: 'bruit', bruit: 'rose', filtre: { type: 'lowpass', f: 2600, q: 0.6 }, duree: 0.14, corps: 170, gain: 0.12, reverb: 0.3 },
+    charley: { type: 'bruit', filtre: { type: 'bandpass', f: 7000, q: 0.8 }, duree: 0.035, gain: 0.04, flottementFiltre: 0.1, pan: 0.25 },
+    vinyle: { type: 'nappe', bruit: 'craquement', filtre: { type: 'bandpass', f: 2200, q: 0.3 }, gain: 0.1, attaque: 1 },
+    souffle: { type: 'nappe', bruit: 'rose', filtre: { type: 'lowpass', f: 1200 }, gain: 0.015, attaque: 1 },
+  },
+  couches: {
+    touches: { type: 'accords', instrument: 'touches', motifs: ['x---------x-----', 'x-------..x-----', 'x------------x--'], notes: 4, centre: 'C4', egrene: 0.022, vel: 0.7, legato: 1 },
+    melodie: { type: 'melodie', instrument: 'filtreTouches', densite: 0.2, mesures: 2, centre: 'A4', gamme: 'pentaMajeure', vel: 0.6 },
+    basse: { type: 'basse', instrument: 'basse', motifs: ['1-.....5..1-....', '1-......1-...5..', '1-....8.5.......'], centre: 'F2', vel: 0.8, legato: 0.9 },
+    kick: { type: 'rythme', instrument: 'kick', motifs: ['X.........X.....', 'X......x..X.....', 'X.........X..x..'], vel: 0.8 },
+    caisse: { type: 'rythme', instrument: 'caisse', motif: '....X.......X...', remplissage: '....X.......X..o', vel: 0.7 },
+    charley: { type: 'rythme', instrument: 'charley', motifs: ['x.x.x.x.x.x.x.x.', 'x.xox.x.x.xox.x.', 'x.x.x.xxx.x.x.x.'], vel: 0.6, proba: 0.9 },
+    vinyle: { type: 'nappe', instrument: 'vinyle' },
+    souffle: { type: 'nappe', instrument: 'souffle' },
+  },
+  sections: [
+    { nom: 'Le disque tourne', mesures: 4, couches: ['vinyle', 'souffle', 'touches'] },
+    { nom: 'Premier café', mesures: 16, couches: ['vinyle', 'touches', 'basse', 'kick', 'caisse', 'charley'], facultatives: ['melodie'] },
+    { nom: 'Fenêtre', mesures: 8, couches: ['vinyle', 'souffle', 'touches', 'melodie'] },
+    { nom: 'Deuxième café', mesures: 16, couches: ['vinyle', 'touches', 'basse', 'kick', 'caisse', 'charley', 'melodie'] },
+  ],
+  effets: { reverb: { duree: 2, niveau: 0.45 }, delai: { temps: 0.75, retour: 0.3, niveau: 0.3, coupe: 2200 } },
+  gain: 1,
+};

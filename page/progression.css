@@ -1,0 +1,199 @@
+/* FORGE — missions et trophées : barre d'XP, rapport de mission, bannière de trophée, fenêtre « Missions ».
+ * Couleurs du thème courant (variables de theme.css) : chaque univers les habille sans rien redéfinir.
+ * Les raretés ne colorent que des bordures et des icônes ; les textes restent en --text / --text-muted (contraste AA).
+ * Le garde-fou « moins d'animations » de theme.css coupe toutes les animations ci-dessous. */
+
+:root {
+  --rarete-commun: #8a94a6;
+  --rarete-rare: #3b8cf0;
+  --rarete-epique: #a35cf0;
+  --rarete-legendaire: #e8a317;
+  --flamme: #f08a24;
+}
+
+/* ───────── Lectures d'XP ───────── */
+.xp-lecture { display: inline-flex; align-items: center; gap: 6px; cursor: pointer; }
+.xp-lecture[hidden] { display: none; }
+.xp-entete { height: 30px; padding: 0 10px 0 6px; border: 1px solid var(--border); border-radius: var(--radius-pill, 999px);
+  background: color-mix(in oklch, var(--surface) 80%, transparent); color: var(--text); font: inherit; font-size: 12px;
+  font-weight: 700; letter-spacing: .08em; white-space: nowrap; }
+.xp-entete:hover { border-color: var(--accent); }
+.xp-entete:focus-visible, .be-xp:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.xp-ecusson { display: inline-grid; place-items: center; width: 20px; height: 20px; color: var(--accent-text, var(--accent)); }
+.xp-ecusson .ic { width: 16px; height: 16px; }
+.xp-texte { font-variant-numeric: tabular-nums; }
+.xp-jauge { position: relative; display: inline-block; width: 56px; height: 5px; border-radius: 3px; overflow: hidden;
+  background: color-mix(in oklch, var(--text) 16%, transparent); }
+.xp-jauge > i { position: absolute; inset: 0 auto 0 0; width: 0; border-radius: inherit; background: var(--accent);
+  box-shadow: 0 0 8px var(--accent-glow, transparent); transition: width .6s var(--ease, ease); }
+.xp-serie { display: inline-flex; align-items: center; gap: 2px; color: var(--text); }
+.xp-serie[hidden] { display: none; }
+.xp-serie .ic { width: 14px; height: 14px; color: var(--flamme); }
+.xp-serie[data-danger="oui"] .ic { opacity: .55; }
+.be-xp .xp-jauge { width: 40px; height: 4px; }
+.be-xp .xp-texte { letter-spacing: 0; font-weight: 400; }
+.xp-lecture.gain { animation: xp-gain .9s var(--ease, ease) 1; }
+@keyframes xp-gain {
+  0% { box-shadow: 0 0 0 0 color-mix(in oklch, var(--accent) 60%, transparent); }
+  40% { box-shadow: 0 0 0 6px color-mix(in oklch, var(--accent) 22%, transparent); }
+  100% { box-shadow: 0 0 0 10px transparent; }
+}
+
+/* ───────── Rapport de mission ───────── */
+.rapport { --ton: var(--accent); margin: var(--space-2, 8px) 0 var(--space-3, 12px); border: 1px solid var(--border);
+  border-left: 3px solid var(--ton); border-radius: var(--radius); background: color-mix(in oklch, var(--surface) 92%, var(--ton)); }
+.rapport[data-resultat="echouee"] { --ton: var(--danger); }
+.rapport[data-resultat="arretee"], .rapport[data-resultat="inconnu"] { --ton: var(--border-strong); }
+.rapport-tete { display: flex; align-items: center; gap: 8px; padding: 8px 12px; cursor: pointer; list-style: none; min-height: 40px; }
+.rapport-tete::-webkit-details-marker { display: none; }
+.rapport-tete:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; border-radius: var(--radius); }
+.rapport-icone { display: inline-grid; color: var(--ton); }
+.rapport[data-resultat="arretee"] .rapport-icone, .rapport[data-resultat="inconnu"] .rapport-icone { color: var(--text-muted); }
+.rapport-icone .ic { width: 16px; height: 16px; }
+.rapport-titre { font-weight: 700; font-size: .9em; white-space: nowrap; }
+.rapport-resume { flex: 1; min-width: 0; color: var(--text-muted); font-size: .86em; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.rapport-xp { padding: 2px 8px; border-radius: 999px; background: var(--accent); color: var(--on-accent); font-size: .8em; font-weight: 800; white-space: nowrap; }
+.rapport-chevron { display: inline-grid; color: var(--text-muted); transition: transform .2s var(--ease, ease); }
+.rapport-chevron .ic { width: 16px; height: 16px; }
+.rapport[open] .rapport-chevron { transform: rotate(180deg); }
+.rapport-corps { padding: 0 12px 12px; display: flex; flex-direction: column; gap: 8px; font-size: .9em; }
+.rapport-objectif { margin: 0; display: flex; gap: 8px; align-items: baseline; }
+.rapport-etiquette, .rapport-sous, .rapport-grille dt { color: var(--text-muted); font-size: .78em; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; }
+.rapport-objectif-texte { overflow-wrap: anywhere; }
+.rapport-grille { margin: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 6px; }
+.rapport-cellule { padding: 6px 8px; border: 1px solid var(--border); border-radius: var(--radius-sm, 6px); background: var(--surface); }
+.rapport-cellule dd { margin: 2px 0 0; font-weight: 600; font-variant-numeric: tabular-nums; }
+.rapport-cellule[data-ton="ok"] dd { color: var(--success-text, var(--text)); }
+.rapport-cellule[data-ton="ko"] dd { color: var(--danger-text, var(--text)); }
+.rapport-sous { margin: 4px 0 0; }
+.rapport-liste { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 3px; }
+.rapport-liste li { display: flex; align-items: center; gap: 8px; min-width: 0; }
+.rapport-liste li > .ic { width: 14px; height: 14px; flex: none; color: var(--text-muted); }
+.rapport-liste code { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-family: var(--font-code); font-size: .92em; }
+.rapport-delta { margin-left: auto; font-family: var(--font-code); font-size: .9em; white-space: nowrap; }
+.rapport-delta .plus { color: var(--success-text, var(--text)); }
+.rapport-delta .moins { color: var(--danger-text, var(--text)); }
+.rapport-etat { margin-left: auto; font-size: .8em; font-weight: 700; white-space: nowrap; }
+.rapport-liste li[data-ok="oui"] .rapport-etat { color: var(--success-text, var(--text)); }
+.rapport-liste li[data-ok="non"] .rapport-etat { color: var(--danger-text, var(--text)); }
+.rapport-xp-detail li { justify-content: space-between; }
+.rapport-points { font-weight: 700; font-variant-numeric: tabular-nums; }
+.rapport-erreur { margin: 0; color: var(--danger-text, var(--text)); overflow-wrap: anywhere; }
+.rapport-note { margin: 0; color: var(--text-muted); font-size: .9em; }
+.rapport-actions { display: flex; gap: 8px; }
+
+/* ───────── Bannière de trophée ───────── */
+.banniere-trophee { --r: var(--rarete-commun); position: fixed; z-index: 75; top: 64px; left: 50%; transform: translateX(-50%);
+  width: min(420px, calc(100vw - 32px)); display: flex; align-items: center; gap: 12px; padding: 12px 14px;
+  border: 1px solid var(--r); border-radius: var(--radius-lg, 12px); background: var(--surface); color: var(--text);
+  box-shadow: var(--shadow-3), 0 0 24px color-mix(in oklch, var(--r) 35%, transparent); animation: banniere-entree .45s var(--ease, ease) both; }
+.banniere-trophee[data-rarete="rare"] { --r: var(--rarete-rare); }
+.banniere-trophee[data-rarete="epique"] { --r: var(--rarete-epique); }
+.banniere-trophee[data-rarete="legendaire"] { --r: var(--rarete-legendaire); }
+.banniere-trophee.sortie { animation: banniere-sortie .22s ease both; }
+.banniere-trophee[data-discret="oui"] { top: auto; bottom: 36px; left: auto; right: 16px; transform: none; width: min(360px, calc(100vw - 32px));
+  box-shadow: var(--shadow-2); animation-name: banniere-discrete; }
+.banniere-icone { position: relative; flex: none; display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%;
+  background: color-mix(in oklch, var(--r) 22%, var(--surface)); color: var(--r); border: 1px solid var(--r); }
+.banniere-icone .ic { width: 22px; height: 22px; }
+.banniere-trophee:not([data-discret="oui"]) .banniere-icone::after { content: ''; position: absolute; inset: -6px; border-radius: 50%;
+  border: 2px solid var(--r); opacity: 0; animation: banniere-onde 1.1s ease-out .2s 1; }
+.banniere-texte { flex: 1; min-width: 0; }
+.banniere-texte p { margin: 0; }
+.banniere-sur { color: var(--text-muted); font-size: .75em; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }
+.banniere-nom { font-weight: 800; font-size: 1.05em; }
+.banniere-desc { color: var(--text-muted); font-size: .85em; }
+@keyframes banniere-entree { from { opacity: 0; transform: translate(-50%, -16px) scale(.96); } }
+@keyframes banniere-discrete { from { opacity: 0; transform: translateY(8px); } }
+@keyframes banniere-sortie { to { opacity: 0; } }
+@keyframes banniere-onde { 0% { opacity: .8; transform: scale(.8); } 100% { opacity: 0; transform: scale(1.5); } }
+
+/* ───────── Fenêtre « Missions » ───────── */
+.salle { width: min(860px, calc(100vw - 32px)); max-height: min(86vh, 900px); padding: 0; border: 1px solid var(--border);
+  border-radius: var(--radius-lg); background: var(--surface); color: var(--text); box-shadow: var(--shadow-3); overflow: hidden; }
+.salle[open] { display: flex; flex-direction: column; }
+.salle::backdrop { background: rgb(0 0 0 / .55); }
+.salle-tete { display: flex; align-items: center; justify-content: space-between; padding: 14px 16px 6px 24px; }
+.salle-tete h2 { margin: 0; display: flex; align-items: center; gap: 8px; font-size: 18px; }
+.salle-tete h2 .ic { width: 20px; height: 20px; color: var(--accent-text, var(--accent)); }
+.salle-onglets { display: flex; gap: 4px; padding: 0 20px; border-bottom: 1px solid var(--border); }
+.salle-onglet { display: inline-flex; align-items: center; gap: 6px; min-height: 40px; padding: 0 12px; border: 0; border-bottom: 2px solid transparent;
+  background: none; color: var(--text-muted); font: inherit; font-weight: 600; cursor: pointer; }
+.salle-onglet .ic { width: 16px; height: 16px; }
+.salle-onglet[aria-selected="true"] { color: var(--text); border-bottom-color: var(--accent); }
+.salle-onglet:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+.salle-corps { overflow: auto; padding: 16px 24px 24px; display: flex; flex-direction: column; gap: 14px; }
+.salle-corps:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+.salle-armure { display: grid; grid-template-columns: auto 1fr; gap: 12px 16px; align-items: center;
+  padding: 16px; border: 1px solid var(--border); border-radius: var(--radius); background: color-mix(in oklch, var(--surface) 90%, var(--accent)); }
+.salle-badge { position: relative; display: grid; place-items: center; width: 76px; height: 76px; color: var(--accent); }
+.salle-badge .ic { position: absolute; inset: 0; width: 100%; height: 100%; stroke-width: 1.4; filter: drop-shadow(0 0 8px var(--accent-glow, transparent)); }
+.salle-badge span { position: relative; font-weight: 800; font-size: 18px; color: var(--text); letter-spacing: .02em; }
+.salle-armure-infos p { margin: 0; }
+.salle-mark { font-size: 22px; font-weight: 800; letter-spacing: .04em; }
+.salle-nom { color: var(--text-muted); margin-bottom: 8px !important; }
+.salle-serie { grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+.salle-serie .ic { width: 22px; height: 22px; color: var(--flamme); }
+.salle-serie[data-active="non"] .ic { color: var(--text-muted); }
+.salle-serie strong { font-size: 20px; }
+.salle-serie small { flex-basis: 100%; color: var(--text-muted); }
+.jauge-xp { position: relative; height: 8px; border-radius: 4px; overflow: hidden; background: color-mix(in oklch, var(--text) 14%, transparent); }
+.jauge-xp > i { position: absolute; inset: 0 auto 0 0; border-radius: inherit; background: var(--accent); box-shadow: 0 0 10px var(--accent-glow, transparent); }
+.jauge-xp.grande { height: 10px; margin-bottom: 4px; }
+.jauge-xp.petite { flex: 1; height: 5px; min-width: 60px; }
+.salle-chiffres { margin: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 8px; }
+.salle-chiffres > div { padding: 10px 12px; border: 1px solid var(--border); border-radius: var(--radius-sm, 6px); }
+.salle-chiffres dt { color: var(--text-muted); font-size: 12px; }
+.salle-chiffres dd { margin: 2px 0 0; font-size: 20px; font-weight: 800; font-variant-numeric: tabular-nums; }
+.salle-sous { margin: 6px 0 0; font-size: 13px; letter-spacing: .06em; text-transform: uppercase; color: var(--text-muted); }
+.salle-graphique { margin: 0; }
+.salle-graphique svg { display: block; width: 100%; height: auto; }
+.salle-graphique .barre { fill: var(--accent); }
+.salle-graphique .barre.aujourdhui { fill: var(--accent); stroke: var(--text); stroke-width: 1.5; }
+.salle-graphique .barre.vide { fill: color-mix(in oklch, var(--text) 18%, transparent); }
+.salle-graphique .axe { stroke: var(--border-strong, var(--border)); }
+.salle-graphique .legende { fill: var(--text-muted); font-size: 10px; font-family: inherit; }
+.salle-graphique figcaption { margin-top: 4px; }
+.salle-recentes { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 6px; }
+.salle-recentes li { display: flex; align-items: center; gap: 10px; padding: 8px 10px; border: 1px solid var(--border); border-left: 3px solid var(--accent); border-radius: var(--radius-sm, 6px); }
+.salle-recentes li[data-resultat="echouee"] { border-left-color: var(--danger); }
+.salle-recentes li[data-resultat="arretee"] { border-left-color: var(--border-strong); }
+.salle-recente-texte { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+.salle-recente-objectif { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: 600; }
+.salle-recente-texte small { color: var(--text-muted); }
+.salle-recente-xp { font-weight: 800; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.salle-formule summary { cursor: pointer; font-weight: 600; }
+.salle-formule ul { margin: 6px 0 0; padding-left: 20px; color: var(--text-muted); font-size: .92em; }
+.salle-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+.salle-intro { margin: 0; }
+.salle-grille { margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 10px; }
+.trophee { --r: var(--rarete-commun); display: flex; gap: 12px; padding: 12px; border: 1px solid var(--border); border-radius: var(--radius); }
+.trophee[data-rarete="rare"] { --r: var(--rarete-rare); }
+.trophee[data-rarete="epique"] { --r: var(--rarete-epique); }
+.trophee[data-rarete="legendaire"] { --r: var(--rarete-legendaire); }
+.trophee[data-obtenu="oui"] { border-color: var(--r); background: color-mix(in oklch, var(--surface) 90%, var(--r)); }
+.trophee-icone { position: relative; flex: none; display: grid; place-items: center; width: 46px; height: 46px; border-radius: 50%;
+  border: 1px solid var(--r); color: var(--r); background: color-mix(in oklch, var(--r) 16%, var(--surface)); }
+.trophee-icone > .ic { width: 22px; height: 22px; }
+.trophee[data-obtenu="non"] .trophee-icone { border-style: dashed; border-color: var(--border-strong, var(--border)); color: var(--text-muted); background: transparent; }
+.trophee[data-obtenu="non"] .trophee-icone > .ic { opacity: .45; }
+.trophee-verrou { position: absolute; right: -4px; bottom: -4px; display: grid; place-items: center; width: 20px; height: 20px; border-radius: 50%;
+  background: var(--surface); border: 1px solid var(--border); color: var(--text-muted); }
+.trophee-verrou .ic { width: 11px; height: 11px; }
+.trophee-texte { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+.trophee-texte p { margin: 0; }
+.trophee-nom { font-weight: 700; }
+.trophee[data-cache="oui"] .trophee-nom { font-style: italic; color: var(--text-muted); }
+.trophee-desc { color: var(--text-muted); font-size: .86em; }
+.trophee-pied { margin-top: auto; padding-top: 6px; display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; font-size: .78em; }
+.trophee-rarete { display: inline-flex; align-items: center; gap: 4px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; white-space: nowrap; }
+.trophee-rarete::before { content: ''; width: 8px; height: 8px; border-radius: 50%; background: var(--r); }
+.trophee-date, .trophee-compte { color: var(--text-muted); font-variant-numeric: tabular-nums; }
+.trophee-compte { white-space: nowrap; }
+
+@media (max-width: 1280px) { .xp-entete .xp-jauge { display: none; } }
+@media (max-width: 820px) {
+  .salle-corps { padding: 12px 16px 16px; }
+  .salle-armure { grid-template-columns: 1fr; }
+  .salle-badge { display: none; }
+}

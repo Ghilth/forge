@@ -1,0 +1,60 @@
+{
+  "format": "forge-univers",
+  "version": 1,
+  "id": "afrofutur",
+  "nom": "Afrofuturisme béninois",
+  "description": "Nuit d'indigo, bronze et or : motifs d'appliqué et la flamme de la forge",
+  "famille": "Fun",
+  "mode": "sombre",
+  "code": "GU-01",
+  "accent": "#2ee6d6",
+  "arrondi": 3,
+  "polices": {
+    "titre": "\"GZ Unbounded\", \"GZ Lexend\", sans-serif",
+    "ui": "\"GZ Lexend\", system-ui, sans-serif",
+    "label": "\"GZ Lexend\", system-ui, sans-serif",
+    "code": "\"GZ JetBrains Mono\", ui-monospace, \"Cascadia Mono\", Consolas, monospace"
+  },
+  "palette": {
+    "bg": "#0d0b24",
+    "elev1": "#141238",
+    "elev2": "#1d1a4b",
+    "elev3": "#2a265f",
+    "surface": "#17143f",
+    "text": "#f7eedf",
+    "muted": "#cdbfa6",
+    "border": "#3d3566",
+    "accent2": "#f2b544",
+    "success": "#63e0a3",
+    "warning": "#f2b544",
+    "danger": "#ff6b57",
+    "info": "accent",
+    "kinds": { "lecture": "#62e3dd", "commande": "#c9a8ff", "modif": "#f2b544", "recherche": "#8ddc9d", "agent": "#ff9c70" },
+    "addBg": "#11332a",
+    "addFg": "#7ff0b6",
+    "delBg": "#3d1720",
+    "delFg": "#ff9a84",
+    "code": "#0a0920"
+  },
+  "drapeaux": { "boot": true, "decor": true, "lueur": true, "balayage": false, "effets": true, "sons": true, "musique": true },
+  "textes": {
+    "statut": { "pret": "EN LIGNE", "travail": "À L’ŒUVRE", "attente": "À VOUS", "erreur": "ACCROC" },
+    "codes": { "laterale": "◆ ATELIER", "centre": "◆ DIALOGUE", "activite": "◆ OUVRAGE" },
+    "verrou": "SUIVI",
+    "lectures": [["CLAUDE", "{statut}"], ["GESTES", "{actions}"], ["DURÉE", "{duree}"], ["LIEN", "{lien}"]],
+    "salut": { "titre": "FORGE // la cité s’illumine", "sous": "Quel ouvrage bâtissons-nous aujourd’hui ?", "brief": "OUVRAGE" },
+    "celebration": { "tests": ["OUVRAGE ACCOMPLI", "TOUS LES TESTS AU VERT"], "fin": ["C’EST FORGÉ", "L’ATELIER EST PRÊT"] },
+    "boot": { "titre": "FORGE // LA FLAMME S’ÉVEILLE", "lignes": [["FOYER", "ALLUMÉ"], ["BRONZE", "EN FUSION"], ["CLAUDE", "À L’ŒUVRE"]] },
+    "decode": null,
+    "jauge": "segments",
+    "inviteSons": "Faire résonner les tambours de la forge ?",
+    "aideAccent": "La lumière turquoise des circuits ; l’or et le bronze restent."
+  },
+  "apercu": "<i class=\"ap-ciel\"></i><i class=\"ap-bande\"></i><i class=\"ap-losanges\"></i><i class=\"ap-titre\">FORGE<em>la cité s’illumine</em></i><i class=\"ap-etincelle\"></i><i class=\"ap-bande bas\"></i>",
+  "credits": [
+    "Motifs géométriques originaux, dans l’esprit des bas-reliefs des palais royaux d’Abomey et des tentures appliquées d’Abomey (aucun symbole repris).",
+    "L’avatar est une étincelle de forge au-dessus d’une barre de fer.",
+    "Polices : Unbounded, Lexend, JetBrains Mono (OFL 1.1, voir page/polices/LICENCES.md)"
+  ],
+  "hologramme": {"noeud": "accent", "dossier": "accent2", "lien": "accent2", "lienOpacite": 0.22, "lueur": 0.9, "fusion": "additive", "forme": "lueur", "decor": ["anneau"], "rotation": 0.05}
+}

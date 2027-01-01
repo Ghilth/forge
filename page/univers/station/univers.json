@@ -1,0 +1,126 @@
+{
+  "format": "forge-univers",
+  "version": 1,
+  "id": "station",
+  "nom": "Station spatiale",
+  "description": "Tableau d'instruments calme, pour les longues journées",
+  "famille": "Science-fiction",
+  "mode": "sombre",
+  "code": "COMMS-02",
+  "accent": "#ffb020",
+  "arrondi": 4,
+  "polices": {
+    "titre": "\"GZ Barlow Condensed\", sans-serif",
+    "ui": "\"GZ Barlow\", system-ui, sans-serif",
+    "label": "\"GZ Barlow Condensed\", sans-serif",
+    "code": "\"GZ JetBrains Mono\", ui-monospace, \"Cascadia Mono\", Consolas, monospace"
+  },
+  "palette": {
+    "bg": "#111316",
+    "elev1": "#171a1e",
+    "elev2": "#1f2328",
+    "elev3": "#2a2f36",
+    "surface": "#1a1d22",
+    "text": "#eceff2",
+    "muted": "#a6adb6",
+    "border": "#2e333a",
+    "accent2": "#8ec5ff",
+    "success": "#72d69e",
+    "warning": "#ff9d4d",
+    "danger": "#ff6b5e",
+    "info": "#8ec5ff",
+    "kinds": {
+      "lecture": "#8ec5ff",
+      "commande": "#c4a7ff",
+      "modif": "accent",
+      "recherche": "#7fdcc8",
+      "agent": "#ff9fc6"
+    },
+    "addBg": "#15291f",
+    "addFg": "#7fe0a8",
+    "delBg": "#331a19",
+    "delFg": "#ff8f84",
+    "code": "#0d0f12"
+  },
+  "drapeaux": {
+    "boot": true,
+    "decor": false,
+    "lueur": false,
+    "balayage": false,
+    "effets": false,
+    "sons": true,
+    "musique": true
+  },
+  "textes": {
+    "statut": {
+      "pret": "NOMINAL",
+      "travail": "EN COURS",
+      "attente": "ATTENTE OPÉRATEUR",
+      "erreur": "ANOMALIE"
+    },
+    "codes": {
+      "laterale": "NAV-01",
+      "centre": "COMMS-02",
+      "activite": "TELEM-03"
+    },
+    "verrou": "SUIVI",
+    "lectures": [
+      [
+        "COMMS-02",
+        "{statut}"
+      ],
+      [
+        "ACTIONS",
+        "{actions}"
+      ],
+      [
+        "DURÉE",
+        "{duree}"
+      ],
+      [
+        "LIAISON",
+        "{lien}"
+      ]
+    ],
+    "salut": {
+      "titre": "FORGE // systèmes prêts",
+      "sous": "Quel est le programme du jour ?",
+      "brief": "PROG"
+    },
+    "celebration": {
+      "tests": [
+        "SÉQUENCE NOMINALE",
+        "TESTS VALIDÉS"
+      ],
+      "fin": [
+        "SÉQUENCE NOMINALE",
+        "OPÉRATION TERMINÉE"
+      ]
+    },
+    "boot": {
+      "titre": "SÉQUENCE DE DÉMARRAGE",
+      "lignes": [
+        [
+          "ALIMENTATION",
+          "OK"
+        ],
+        [
+          "COMMS-02",
+          "OK"
+        ],
+        [
+          "MODULE CLAUDE",
+          "NOMINAL"
+        ]
+      ]
+    },
+    "decode": null,
+    "inviteSons": "Activer les bips de la station ?",
+    "aideAccent": "La couleur des voyants et des valeurs."
+  },
+  "apercu": "<i class=\"ap-regle\"></i><i class=\"ap-code\">COMMS-02</i><i class=\"ap-valeur\">LIAISON NOMINALE</i><i class=\"ap-points\"><b></b><b></b><b></b><b class=\"eteint\"></b></i><i class=\"ap-trait\"></i>",
+  "credits": [
+    "Polices : Barlow, Barlow Condensed, JetBrains Mono (OFL 1.1, voir page/polices/LICENCES.md)"
+  ],
+  "hologramme": {"noeud": "accent", "dossier": "texte", "lien": "accent", "lienOpacite": 0.18, "lueur": 0.8, "fusion": "additive", "forme": "lueur", "decor": ["anneau", "etoiles"], "rotation": 0.04}
+}

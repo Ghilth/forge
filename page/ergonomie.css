@@ -1,0 +1,153 @@
+/* Ergonomie : tout se fait aussi à la souris. Projets (ouvrir un dossier, nouveau projet, projets récents), fenêtres
+   de dialogue, barre d'outils et menu « Plus », fenêtre des raccourcis clavier, tuiles d'actions de l'état vide. */
+
+/* ───────── Projets ───────── */
+.bouton-projet { display: flex; align-items: center; gap: var(--space-2); width: 100%; min-height: 40px; padding: 0 36px 0 38px; position: relative;
+  border-radius: var(--radius); border: 1px solid var(--border); background: var(--bg-elev-2); color: var(--text); font-weight: 600; text-align: left; cursor: pointer; }
+.bouton-projet:hover { border-color: var(--border-strong); }
+.bouton-projet:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.bouton-projet-nom { flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.bouton-projet[aria-expanded="true"] .choix-projet-fleche svg.ic { transform: rotate(180deg); }
+.choix-projet-fleche svg.ic { transition: transform var(--duree, .15s); }
+
+.panneau-projets { display: flex; flex-direction: column; gap: var(--space-2); min-height: 0; }
+:root:not([data-univers="sobre"]) .laterale:not([data-projets="ouverts"]) .panneau-projets { display: none; }
+:root:not([data-univers="sobre"]) .panneau-projets { margin-top: var(--space-2); padding: var(--space-2); border: 1px solid var(--border); border-radius: var(--radius);
+  background: var(--bg-elev-2); max-height: 46vh; overflow-y: auto; }
+.projets-actions { display: flex; flex-wrap: wrap; gap: var(--space-2); }
+.projets-actions .btn { flex: 1 1 auto; min-height: 32px; justify-content: center; }
+.projets-recents-titre { margin: var(--space-1) 0 0; font-size: .72em; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--text-muted); }
+:root:not([data-univers="sobre"]) .liste-projets { display: flex; flex-direction: column; gap: 2px; }
+.projet-ligne { display: flex; align-items: center; gap: 2px; }
+.liste-projets .projet-item { display: flex; align-items: center; gap: var(--space-2); flex: 1; min-width: 0; min-height: 40px; height: auto; padding: 4px 8px;
+  border: 1px solid transparent; border-radius: var(--radius-sm, 6px); background: none; color: var(--text); text-align: left; cursor: pointer; font-size: inherit; }
+.liste-projets .projet-item:hover { background: var(--hover); }
+.liste-projets .projet-item[aria-current="true"] { background: var(--accent-soft); border-color: color-mix(in oklab, var(--accent) 35%, transparent); }
+.liste-projets .projet-item:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+.projet-textes { display: flex; flex-direction: column; flex: 1; min-width: 0; line-height: 1.25; }
+.liste-projets .projet-nom { font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; flex: none; max-width: 100%; }
+.liste-projets .projet-chemin { font-size: .8em; color: var(--text-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; direction: ltr; flex: none; }
+.projet-date { flex: none; font-size: .74em; color: var(--text-muted); white-space: nowrap; }
+.projet-retirer { flex: none; width: 32px; height: 32px; opacity: .55; }
+.projet-ligne:hover .projet-retirer, .projet-retirer:focus-visible { opacity: 1; }
+@media (hover: none) { .projet-retirer { opacity: 1; } }
+
+:root[data-univers="sobre"] .vue-projets .panneau-projets { gap: 6px; flex: 1; min-height: 0; overflow-y: auto; }
+:root[data-univers="sobre"] .projets-actions { padding: 6px 12px 2px 20px; gap: 6px; }
+:root[data-univers="sobre"] .projets-actions .btn { min-height: 28px; border-radius: 2px; font-size: var(--ui); }
+:root[data-univers="sobre"] .projets-recents-titre { padding: 4px 12px 0 20px; font-size: 11px; }
+:root[data-univers="sobre"] .liste-projets { order: 0; gap: 0; }
+:root[data-univers="sobre"] .liste-projets .projet-item { min-height: 40px; border-radius: 0; padding: 2px 4px 2px 20px; font-size: var(--ui); }
+:root[data-univers="sobre"] .liste-projets .projet-item:hover { background: var(--liste-survol); }
+:root[data-univers="sobre"] .liste-projets .projet-item[aria-current="true"] { background: var(--liste-selection); border-color: transparent; }
+:root[data-univers="sobre"] .projet-retirer { width: 28px; height: 28px; margin-right: 6px; }
+:root[data-univers="sobre"] .choix-projet, :root[data-univers="sobre"] #titre-projet { display: none; }
+
+/* ───────── Fenêtres de dialogue (Nouveau projet, Raccourcis clavier) ───────── */
+.fenetre-dialogue { width: min(520px, calc(100vw - 32px)); max-height: calc(100vh - 48px); padding: 0; overflow: auto;
+  border: 1px solid var(--border-strong); border-radius: var(--radius-lg, 12px); background: var(--bg-elev-1, var(--bg)); color: var(--text);
+  box-shadow: 0 24px 60px -12px rgb(0 0 0 / .55); }
+.fenetre-dialogue::backdrop { background: rgb(0 0 0 / .45); }
+.fenetre-dialogue form, .fenetre-dialogue .fd-corps { display: flex; flex-direction: column; gap: var(--space-3); padding: var(--space-4, 20px); }
+.fd-tete { display: flex; align-items: center; gap: var(--space-2); }
+.fd-titre { display: flex; align-items: center; gap: var(--space-2); margin: 0; flex: 1; font-size: 1.15em; }
+.fd-titre svg.ic { color: var(--accent-text); }
+.fd-aide { margin: 0; color: var(--text-muted); font-size: .9em; font-weight: 400; }
+.fd-champ { display: flex; flex-direction: column; gap: 6px; }
+.fd-libelle { font-weight: 600; font-size: .92em; padding: 0; }
+.fd-champ input[type="text"] { height: 38px; padding: 0 10px; border-radius: var(--radius-sm, 6px); border: 1px solid var(--border-strong); background: var(--bg-elev-2); color: var(--text); font: inherit; }
+.fd-champ input[type="text"]:focus { outline: 2px solid var(--accent); outline-offset: 0; }
+.fd-champ input[aria-invalid="true"] { border-color: var(--danger, #d33); }
+.fd-ligne { display: flex; gap: var(--space-2); }
+.fd-ligne input { flex: 1; min-width: 0; font-family: var(--font-code); font-size: .86em !important; }
+.fd-apercu { margin: -4px 0 0; min-height: 1.2em; font-size: .84em; color: var(--text-muted); word-break: break-all; }
+.fd-apercu[data-erreur="oui"] { color: var(--danger-text, #e55); }
+.fd-options { display: flex; flex-direction: column; gap: var(--space-2); margin: 0; padding: 0; border: 0; }
+.fd-case { display: flex; align-items: flex-start; gap: var(--space-2); cursor: pointer; }
+.fd-case input { width: 18px; height: 18px; margin: 2px 0 0; accent-color: var(--accent); flex: none; }
+.fd-pied { display: flex; justify-content: flex-end; gap: var(--space-2); padding-top: var(--space-1); }
+.fd-pied .btn { min-height: 36px; }
+.fd-erreur { margin: 0; }
+
+/* ───────── Barre d'outils de l'en-tête ───────── */
+.entete-actions > .deborde { display: none !important; } /* rangé dans le menu « Plus » faute de place */
+.entete-actions > .icone-btn { min-width: 32px; min-height: 32px; }
+.outil-plus { position: relative; }
+.outil-plus[data-masques]:not([data-masques="0"])::after { content: attr(data-masques); position: absolute; top: 1px; right: 0; min-width: 14px; height: 14px; padding: 0 3px;
+  border-radius: 7px; background: var(--accent); color: var(--on-accent); font-size: 9px; font-weight: 700; line-height: 14px; text-align: center; }
+:root[data-univers="sobre"] #outil-nouvelle { display: none; } /* l'onglet « + » le fait déjà */
+:root[data-univers="sobre"] .entete-actions .icone-btn { width: 30px; height: 30px; min-width: 30px; min-height: 30px; }
+
+/* Menu « Plus » */
+.menu-actions { position: fixed; z-index: 58; min-width: 260px; max-width: calc(100vw - 16px); overflow-y: auto; padding: 6px;
+  border: 1px solid var(--border-strong); border-radius: var(--radius, 8px); background: var(--bg-elev-1); color: var(--text); box-shadow: var(--shadow-3, 0 12px 32px rgb(0 0 0 / .4)); }
+.menu-actions[hidden] { display: none; }
+.menu-categorie { margin: 6px 8px 2px; font-size: .7em; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--text-muted); }
+.menu-categorie:first-child { margin-top: 2px; }
+.menu-item { display: flex; align-items: center; gap: 10px; width: 100%; min-height: 32px; padding: 0 10px; border: 0; border-radius: var(--radius-sm, 6px);
+  background: none; color: var(--text); font: inherit; font-size: .92em; text-align: left; cursor: pointer; }
+.menu-item:hover, .menu-item:focus-visible { background: var(--hover); outline: none; }
+.menu-item:focus-visible { box-shadow: inset 0 0 0 2px var(--accent); }
+.menu-item svg.ic { width: 16px; height: 16px; flex: none; color: var(--text-muted); }
+.menu-item[aria-checked="true"] svg.ic { color: var(--accent-text); }
+.menu-item[aria-checked="true"] .menu-libelle::after { content: " ✓"; color: var(--accent-text); }
+.menu-libelle { flex: 1; }
+.menu-raccourci { flex: none; font-family: var(--font-code); font-size: .76em; color: var(--text-muted); background: none; border: 0; padding: 0; }
+
+/* ───────── Saisie : bouton « ? » à la place des raccourcis affichés ───────── */
+.composeur-espace { flex: 1; }
+.aide-raccourcis { color: var(--text-muted); }
+
+/* ───────── Fenêtre « Raccourcis clavier » ───────── */
+.fenetre-raccourcis { width: min(560px, calc(100vw - 32px)); }
+.raccourcis-groupe { margin: var(--space-2) 0 0; font-size: .74em; letter-spacing: .06em; text-transform: uppercase; color: var(--text-muted); }
+.raccourcis-liste { display: grid; grid-template-columns: 1fr auto; gap: 8px 16px; margin: 0; align-items: center; }
+.raccourcis-liste dt { font-size: .92em; }
+.raccourcis-liste dd { margin: 0; display: flex; flex-wrap: wrap; justify-content: flex-end; align-items: center; gap: 3px; font-size: .85em; color: var(--text-muted); }
+.raccourcis-liste kbd { padding: 1px 6px; border: 1px solid var(--border-strong); border-bottom-width: 2px; border-radius: 4px; background: var(--bg-elev-2); color: var(--text); font-family: var(--font-code); font-size: .9em; }
+.raccourcis-ou { margin: 0 6px; font-style: italic; }
+.raccourcis-note { color: var(--text-muted); font-size: .85em; }
+
+/* ───────── Tuiles d'actions de l'état vide (« Sobre ») ───────── */
+.tuiles-vide { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 8px; width: min(640px, 100%); margin: 22px auto 0; }
+.tuile-action { display: flex; align-items: center; gap: 10px; min-height: 52px; padding: 8px 12px; border: 1px solid var(--border); border-radius: var(--radius, 6px);
+  background: var(--bg-elev-1); color: var(--text); text-align: left; cursor: pointer; font: inherit; }
+.tuile-action:hover { border-color: var(--accent); background: var(--hover); }
+.tuile-action:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.tuile-action svg.ic { width: 20px; height: 20px; flex: none; color: var(--accent-text); }
+.tuile-action-texte { display: flex; flex-direction: column; min-width: 0; line-height: 1.25; }
+.tuile-action-texte strong { font-size: .92em; font-weight: 600; }
+.tuile-action-texte span { font-size: .8em; color: var(--text-muted); }
+
+/* ───────── Personnaliser : recherche et « Plus d'options » ───────── */
+.tiroir-recherche { position: relative; display: flex; align-items: center; padding: var(--space-2) var(--space-4); border-bottom: 1px solid var(--border); }
+.tiroir-recherche > span { position: absolute; left: calc(var(--space-4) + 10px); display: grid; color: var(--text-muted); pointer-events: none; }
+.tiroir-recherche svg.ic { width: 16px; height: 16px; }
+.tiroir-recherche input { flex: 1; min-width: 0; height: 36px; padding: 0 10px 0 34px; border-radius: var(--radius-sm, 6px); border: 1px solid var(--border-strong);
+  background: var(--bg-elev-2); color: var(--text); font: inherit; }
+.tiroir-recherche input:focus { outline: 2px solid var(--accent); outline-offset: 0; }
+.recherche-reglages-vide { margin: var(--space-3) var(--space-4) 0; font-size: .9em; color: var(--text-muted); }
+.tiroir .hors-recherche { display: none !important; }
+.plus-options { border-top: 1px dashed var(--border); padding-top: var(--space-2); }
+.plus-options > summary { list-style: none; display: inline-flex; align-items: center; gap: 6px; min-height: 32px; padding: 0 6px; margin-left: -6px;
+  border-radius: var(--radius-sm, 6px); color: var(--accent-text, var(--accent)); font-weight: 600; font-size: .9em; cursor: pointer; }
+.plus-options > summary::-webkit-details-marker { display: none; }
+.plus-options > summary:hover { background: var(--hover); }
+.plus-options > summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+.plus-options > summary svg.ic { width: 15px; height: 15px; transition: transform var(--duree, .15s); }
+.plus-options[open] > summary svg.ic { transform: rotate(90deg); }
+.plus-options-corps { display: flex; flex-direction: column; gap: var(--space-3); padding-top: var(--space-2); }
+.entete-actions > .lecteur { flex: none; overflow: visible; } /* la barre d'outils range ce qui ne tient pas, le lecteur ne s'écrase plus */
+
+/* Personnaliser : un interrupteur cliqué ne fait plus « disparaître » le tiroir. Sa case (invisible, position absolue)
+   se plaçait par rapport au tiroir, loin sous la partie visible : en recevant le focus, elle faisait défiler le
+   tiroir lui-même (overflow: hidden se défile quand même), dont tout le contenu partait hors de l'écran. */
+.interrupteur { position: relative; }
+.interrupteur input { inset: 0; width: 100%; height: 100%; margin: 0; }
+.tiroir { overflow: clip; }
+.entete .lectures.replie { display: none !important; }
+.lecteur .lecteur-glissiere { width: 64px; min-width: 0; flex: none; }
+.lecteur:not([data-place="barre-etat"]) .lecteur-fenetre { max-width: 120px; }
+@media (max-width: 1700px) { .lecteur:not([data-place="barre-etat"]) .lecteur-glissiere { display: none; } }
+@media (max-width: 1500px) { .lecteur:not([data-place="barre-etat"]) .lecteur-fenetre { display: none; } } /* titre dans l'info-bulle ; le bouton ♪ ouvre le choix */
+:root[data-univers="sobre"] .entete { grid-template-columns: minmax(170px, 1fr) auto; } /* l'onglet garde de quoi lire son titre : les outils en trop vont dans « Plus » */

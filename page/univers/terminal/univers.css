@@ -1,0 +1,145 @@
+/* FORGE — univers « Terminal rétro » : phosphore, monospace, cadres ASCII, écran cathodique.
+ * Tout est sous :root[data-univers="terminal"] ; le socle commun des univers est dans page/univers.css. */
+
+/* ═════════════════════════ 4. TERMINAL RÉTRO ═════════════════════════ */
+
+:root[data-univers="terminal"] {
+  --cadre: color-mix(in oklab, var(--glow) 55%, transparent);
+  --shadow-1: none; --shadow-2: none; --shadow-3: none;
+  --hover: color-mix(in oklab, var(--glow) 12%, transparent);
+  --accent-soft: color-mix(in oklab, var(--glow) 12%, var(--surface));
+  --phosphore: 0 0 2px color-mix(in oklab, var(--glow) 45%, transparent), 0 0 10px color-mix(in oklab, var(--glow) 22%, transparent);
+}
+:root[data-univers="terminal"] body { letter-spacing: .01em; }
+:root[data-univers="terminal"][data-crt="oui"] body { text-shadow: var(--phosphore); }
+:root[data-univers="terminal"] .fond-base { filter: none; background: radial-gradient(90% 80% at 50% 45%, color-mix(in oklab, var(--glow) 6%, var(--bg)), var(--bg) 75%); }
+/* Écran cathodique : lignes de balayage (16 %, vérifiées par contraste.cjs), coins assombris, courbure suggérée */
+:root[data-univers="terminal"][data-crt="oui"] .crt { display: block; position: fixed; inset: 0; z-index: 80; pointer-events: none;
+  background: repeating-linear-gradient(180deg, rgb(0 0 0 / .16) 0 1px, transparent 1px 3px); }
+:root[data-univers="terminal"][data-crt="oui"] .crt::before { content: ""; position: absolute; inset: 0; border-radius: 28px; box-shadow: inset 0 0 0 2px rgb(0 0 0 / .6), inset 0 0 90px 18px rgb(0 0 0 / .5); }
+:root[data-univers="terminal"][data-crt="oui"] .crt::after { content: ""; position: absolute; inset: 0; background: radial-gradient(120% 80% at 30% 0%, rgb(255 255 255 / .035), transparent 45%); }
+/* Panneaux : cadres doubles façon ASCII ═══ */
+:root[data-univers="terminal"] :is(.laterale, .centre, .activite, .entete, .tiroir) { border-radius: 0; border: 3px double var(--cadre); background: color-mix(in oklab, var(--bg-elev-1) 94%, transparent); box-shadow: none; -webkit-backdrop-filter: none; backdrop-filter: none; }
+:root[data-univers="terminal"] .code-panneau { left: 14px; right: auto; top: 2px; padding: 0 6px; background: var(--bg-elev-1); color: var(--text); font-family: var(--font-code); letter-spacing: .08em; font-size: 11px; }
+:root[data-univers="terminal"] .centre::after { background: linear-gradient(to top, var(--bg-elev-1) 40%, transparent); }
+/* Tout en monospace, étiquettes en capitales */
+:root[data-univers="terminal"] :is(.ariane-titre, .activite-titre h2, .tiroir-entete h2, .marque-nom) { font-family: var(--font-titre); font-weight: 400; text-transform: uppercase; letter-spacing: .02em; font-size: 1.4em; line-height: 1; }
+:root[data-univers="terminal"] .ariane-titre::before { content: "> "; color: var(--text-muted); }
+:root[data-univers="terminal"] :is(.titre-section, .section-titre, .etiquette, .histo-groupe, .ariane-projet, .laterale-pied, .activite-compte, .champ-label) { text-transform: uppercase; letter-spacing: .06em; }
+:root[data-univers="terminal"] .titre-section::before { content: "## "; color: var(--text-muted); }
+:root[data-univers="terminal"] .section-titre svg.ic, :root[data-univers="terminal"] .titre-section svg.ic { display: none; }
+:root[data-univers="terminal"] .section-titre::before { content: "["; } :root[data-univers="terminal"] .section-titre::after { content: "]"; }
+:root[data-univers="terminal"] .section-titre { color: var(--text); }
+/* Boutons : [ ENVOYER ], vidéo inverse au survol et au focus */
+:root[data-univers="terminal"] .btn { border-radius: 0; border: 1px solid var(--cadre); background: transparent; color: var(--text); font-weight: 600; letter-spacing: .06em; box-shadow: none; }
+:root[data-univers="terminal"] .btn::before { content: "["; margin-right: -2px; } :root[data-univers="terminal"] .btn::after { content: "]"; margin-left: -2px; }
+:root[data-univers="terminal"] .btn-primaire { background: var(--accent); color: var(--on-accent); border-color: var(--accent); text-shadow: none; }
+:root[data-univers="terminal"] :is(.btn, .icone-btn, .histo-item, .suggestion, .segment button, .carte-tete, .demo-menu button):hover { background: var(--accent); color: var(--on-accent); text-shadow: none; }
+:root[data-univers="terminal"] :is(.btn, .icone-btn, .histo-item, .suggestion, .segment button, .carte-tete):hover :is(.res-sous, .carte-meta, .histo-meta, .badge, .type, svg.ic) { color: var(--on-accent); }
+:root[data-univers="terminal"] .btn-danger, :root[data-univers="terminal"] .autor[data-risque="attention"] .autor-choix .btn-primaire { background: var(--danger); color: var(--on-danger); border-color: var(--danger); }
+:root[data-univers="terminal"] :focus-visible { outline: 2px dashed var(--glow); outline-offset: 3px; box-shadow: none; }
+:root[data-univers="terminal"] .btn:focus-visible { background: var(--accent); color: var(--on-accent); text-shadow: none; }
+:root[data-univers="terminal"] :is(.icone-btn, .demo-btn, .segment, .segment button, kbd, .badge, .type, .risque, .pastille-statut, .choix-projet select, .ajout-form input, .histo-item, .res-icone, .statut, .puce-piece, .puce-piece img, .puce-fichier, .dictee, .champ-valeur, .pilule-fichier) { border-radius: 0; }
+:root[data-univers="terminal"] .separateur { background: var(--cadre); }
+/* Latérale */
+:root[data-univers="terminal"] .logo { border-radius: 0; background: transparent; color: var(--text); border: 1px solid var(--cadre); box-shadow: none; }
+:root[data-univers="terminal"] .histo-item[aria-current="true"] { background: transparent; border: 1px dashed var(--cadre); }
+:root[data-univers="terminal"] .histo-item[aria-current="true"]::before { content: ">"; position: absolute; left: -2px; top: 8px; width: auto; height: auto; background: none; color: var(--text); }
+:root[data-univers="terminal"] .badge-app { background: transparent; border: 1px solid var(--cadre); }
+:root[data-univers="terminal"] .point-vert { border-radius: 0; box-shadow: none; animation: clignote 1s steps(1) infinite; }
+:root[data-univers="terminal"] .pastille-statut { background: transparent; border: 1px solid currentColor; }
+:root[data-univers="terminal"] .pastille-statut .puce { border-radius: 0; width: 8px; height: 12px; }
+:root[data-univers="terminal"] .pastille-statut[data-etat] .puce { animation: clignote 1s steps(1) infinite !important; transform: none; }
+/* Conversation : une transcription, pas des bulles */
+:root[data-univers="terminal"] .carte-claude, :root[data-univers="terminal"] .bulle-vous { border-radius: 0; background: transparent; box-shadow: none; border: 0; border-left: 1px solid var(--cadre); padding: 2px 0 2px var(--space-3); }
+:root[data-univers="terminal"] .bulle-vous { border-left: 0; border-right: 1px solid var(--cadre); padding: 2px var(--space-3) 2px 0; }
+:root[data-univers="terminal"] .bulle-vous::before { content: "VOUS>"; display: block; font-size: .82em; font-weight: 600; letter-spacing: .06em; color: var(--text-muted); }
+:root[data-univers="terminal"] .bulle-vous { white-space: normal; }
+:root[data-univers="terminal"] .bulle-vous p { margin: 0; white-space: pre-wrap; }
+:root[data-univers="terminal"] .msg-auteur { text-transform: uppercase; letter-spacing: .06em; font-weight: 600; }
+:root[data-univers="terminal"] .msg-auteur .msg-heure::before { content: "["; } :root[data-univers="terminal"] .msg-auteur .msg-heure::after { content: "]"; }
+:root[data-univers="terminal"] .avatar { border-radius: 0; background: transparent; border: 1px solid var(--cadre); color: var(--text); }
+:root[data-univers="terminal"] .avatar svg { display: none !important; }
+:root[data-univers="terminal"] .avatar::before { content: ">_"; font-family: var(--font-code); font-size: 12px; font-weight: 600; }
+:root[data-univers="terminal"] .carte-claude code, :root[data-univers="terminal"] .bulle-vous code { border-radius: 0; background: transparent; border: 0; padding: 0; text-decoration: underline 1px dotted var(--text-muted); text-underline-offset: 3px; }
+:root[data-univers="terminal"] .carte-claude strong { background: var(--accent); color: var(--on-accent); padding: 0 .2em; text-shadow: none; }
+:root[data-univers="terminal"] .carte-claude ul { list-style: none; padding-left: 1.6em; }
+:root[data-univers="terminal"] .carte-claude li::before { content: "*"; margin-left: -1.4em; margin-right: .8em; color: var(--text-muted); }
+:root[data-univers="terminal"] .curseur { width: .6em; height: 1.15em; border-radius: 0; background: var(--glow); animation: clignote 1.06s steps(1) infinite; }
+:root[data-univers="terminal"] .brouillon .carte-claude { border-style: dashed; }
+:root[data-univers="terminal"] .travaille { border-radius: 0; background: transparent; border: 1px dashed var(--cadre); }
+:root[data-univers="terminal"] .orbite { width: 1.4em; height: 1.4em; display: grid; place-items: center; }
+:root[data-univers="terminal"] .orbite span, :root[data-univers="terminal"] .orbite i { display: none; }
+:root[data-univers="terminal"] .orbite::after { content: "|"; position: static; inset: auto; background: none; border-radius: 0; font-family: var(--font-code); font-weight: 600; font-size: 1.1em; color: var(--text); animation: rotor .8s steps(1) infinite; }
+@keyframes rotor { 0% { content: "|"; } 25% { content: "/"; } 50% { content: "—"; } 75% { content: "\\"; } }
+:root[data-univers="terminal"] .note { border-radius: 0; background: transparent; }
+:root[data-univers="terminal"] .note pre { border-radius: 0; }
+/* Autorisation : cadre ASCII, bannière en vidéo inverse */
+:root[data-univers="terminal"] .autor { border-radius: 0; background: transparent; box-shadow: none; border: 3px double color-mix(in oklab, var(--risque) 75%, transparent); }
+:root[data-univers="terminal"] .autor-alerte { align-self: flex-start; padding: 1px 10px; background: var(--risque); color: var(--bg); text-shadow: none; letter-spacing: .1em; }
+:root[data-univers="terminal"] .autor-alerte::before { content: "*** "; } :root[data-univers="terminal"] .autor-alerte-texte::after { content: " ***"; }
+:root[data-univers="terminal"] .autor-alerte-code { color: var(--bg); margin-left: 12px; }
+:root[data-univers="terminal"] .autor-alerte-icone { display: none; }
+:root[data-univers="terminal"] .autor[data-risque="attention"] { border-color: var(--danger); background: repeating-linear-gradient(-45deg, color-mix(in oklab, var(--danger) 7%, transparent) 0 6px, transparent 6px 12px); }
+:root[data-univers="terminal"] .autor[data-risque="attention"] .autor-alerte::before { content: "!!! "; } :root[data-univers="terminal"] .autor[data-risque="attention"] .autor-alerte-texte::after { content: " !!!"; }
+:root[data-univers="terminal"] .autor-icone { border-radius: 0; background: transparent; border: 1px solid color-mix(in oklab, var(--risque) 60%, transparent); }
+:root[data-univers="terminal"] .commande { border-radius: 0; border: 1px dashed var(--cadre); background: var(--code-bg); }
+:root[data-univers="terminal"] .autor-issue::before { content: ">> "; }
+/* Composeur : une invite de commande */
+:root[data-univers="terminal"] .composeur { border-radius: 0; background: var(--bg-elev-1); border: 3px double var(--cadre); box-shadow: none; }
+:root[data-univers="terminal"] .composeur:focus-within { border-color: var(--glow); box-shadow: none; }
+:root[data-univers="terminal"] .saisie-zone::before { content: ">"; position: absolute; left: 0; top: 4px; color: var(--text); font-weight: 600; }
+:root[data-univers="terminal"] .composeur textarea { padding-left: 1.5em; caret-color: var(--glow); }
+:root[data-univers="terminal"] kbd { background: transparent; border-bottom-width: 1px; }
+:root[data-univers="terminal"] .micro.ecoute { background: var(--danger); color: var(--on-danger); animation: none; box-shadow: none; }
+:root[data-univers="terminal"] .micro-anneau i { background: var(--glow); box-shadow: none; border-radius: 0; }
+:root[data-univers="terminal"] .onde i { border-radius: 0; background: var(--glow); }
+/* Activité : un journal */
+:root[data-univers="terminal"] .activite-entete { border-bottom: 1px dashed var(--cadre); }
+:root[data-univers="terminal"] .segment { background: transparent; border-color: var(--cadre); }
+:root[data-univers="terminal"] .segment button[aria-checked="true"] { background: var(--accent); color: var(--on-accent); box-shadow: none; text-shadow: none; }
+:root[data-univers="terminal"] .carte { border-radius: 0; background: transparent; border: 1px dashed var(--cadre); }
+:root[data-univers="terminal"] .carte[data-statut="cours"] { border-style: solid; border-color: var(--glow); }
+:root[data-univers="terminal"] .carte[data-statut="cours"] > .carte-tete::after { display: none; }
+:root[data-univers="terminal"] .res-icone { background: transparent; border: 1px solid var(--cadre); }
+:root[data-univers="terminal"] .type { background: transparent; border: 0; padding: 0; }
+:root[data-univers="terminal"] .type::before { content: "<"; } :root[data-univers="terminal"] .type::after { content: ">"; }
+:root[data-univers="terminal"] .statut { background: transparent !important; border: 1px solid currentColor; width: 20px; height: 20px; }
+:root[data-univers="terminal"] :is(.brut, .diff) { border-radius: 0; border: 1px dashed var(--cadre); }
+:root[data-univers="terminal"] .jauge { font-size: .82em; color: var(--text); letter-spacing: .04em; }
+:root[data-univers="terminal"] .reticule-cadre { filter: none; --e: 1px; }
+:root[data-univers="terminal"] .reticule-libelle { background: var(--glow); color: var(--bg); padding: 0 4px; text-shadow: none; letter-spacing: .08em; font-family: var(--font-code); }
+:root[data-univers="terminal"] .lectures, :root[data-univers="terminal"] .lect-heure em { font-family: var(--font-code); letter-spacing: .06em; }
+:root[data-univers="terminal"] .lect em { color: var(--text); }
+/* Vide */
+:root[data-univers="terminal"] .vide { text-align: left; align-items: flex-start; }
+:root[data-univers="terminal"] .vide-logo { display: none; }
+:root[data-univers="terminal"] .vide h2 { font-family: var(--font-titre); font-weight: 400; font-size: 2em; line-height: 1.1; letter-spacing: .02em; }
+:root[data-univers="terminal"] .vide-sous { font-family: var(--font-code); font-size: 1em; color: var(--text) !important; }
+:root[data-univers="terminal"] .vide-sous::after { content: ""; display: inline-block; width: .6em; height: 1.1em; margin-left: 6px; vertical-align: text-bottom; background: var(--glow); animation: clignote 1.06s steps(1) infinite; }
+:root[data-univers="terminal"] .suggestion { border-radius: 0; background: transparent; border: 1px dashed var(--cadre); }
+:root[data-univers="terminal"] .suggestion:hover { transform: none; box-shadow: none; }
+:root[data-univers="terminal"] .suggestion:hover .brief { color: var(--on-accent); }
+:root[data-univers="terminal"] .brief { color: var(--text-muted); letter-spacing: .08em; }
+:root[data-univers="terminal"] .brief::before { content: "["; } :root[data-univers="terminal"] .brief::after { content: "]"; }
+/* Tiroir */
+:root[data-univers="terminal"] :is(.preset, .tuile, .carte-univers, .mes-themes li, .select, .ligne-champs input[type="text"], .bascule, .bascule::after, .demo-menu, .toast, .invite-sons) { border-radius: 0; }
+:root[data-univers="terminal"] .interrupteur input:checked + .bascule::after { background: var(--bg); }
+:root[data-univers="terminal"] input[type="range"]::-webkit-slider-runnable-track { border-radius: 0; }
+:root[data-univers="terminal"] input[type="range"]::-webkit-slider-thumb { border-radius: 0; background: var(--glow); border-color: var(--glow); }
+:root[data-univers="terminal"] .celeb-onde { display: none; }
+:root[data-univers="terminal"] .celeb-titre { font-family: var(--font-titre); font-weight: 400; font-size: 40px; letter-spacing: .06em; border: 3px double var(--glow); background: var(--bg); }
+:root[data-univers="terminal"] .celeb-sous { background: var(--bg); font-family: var(--font-code); }
+:root[data-univers="terminal"] .boot { background: var(--bg); }
+:root[data-univers="terminal"] .boot-centre { align-items: flex-start; text-align: left; }
+:root[data-univers="terminal"] .boot-anneau { display: none; }
+:root[data-univers="terminal"] .boot-titre { font-size: 28px; letter-spacing: .08em; font-weight: 400; }
+
+/* Repris de editeur.css */
+:root[data-univers="terminal"] .palette { border-radius: 0; }
+
+:root[data-univers="terminal"] :is(.palette-champ, .palette-option) { border-radius: 0; }
+
+:root[data-univers="terminal"] .palette-option[aria-selected="true"] { background: var(--accent); color: var(--on-accent); box-shadow: none; }
+
+:root[data-univers="terminal"] .palette-option[aria-selected="true"] :is(.palette-icone, .palette-detail, .palette-raccourci, .palette-coche, mark) { color: var(--on-accent); }

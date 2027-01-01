@@ -1,0 +1,155 @@
+{
+  "format": "forge-univers",
+  "version": 1,
+  "id": "medieval",
+  "nom": "Forge médiévale",
+  "description": "Fer, pierre et braises : les réponses sur parchemin, l'enclume qui bat",
+  "famille": "Fun",
+  "mode": "sombre",
+  "code": "ANVIL",
+  "accent": "#ff7a2a",
+  "arrondi": 2,
+  "polices": {
+    "titre": "\"GZ Cinzel\", Georgia, serif",
+    "ui": "\"GZ Alegreya\", Georgia, serif",
+    "label": "\"GZ Cinzel\", Georgia, serif",
+    "code": "\"GZ JetBrains Mono\", ui-monospace, \"Cascadia Mono\", Consolas, monospace"
+  },
+  "palette": {
+    "bg": "#120f0d",
+    "elev1": "#1b1714",
+    "elev2": "#25201b",
+    "elev3": "#342b23",
+    "surface": "#1f1a16",
+    "text": "#f1e6d3",
+    "muted": "#c4b29a",
+    "border": "#4a3b2d",
+    "accent2": "#f3b84e",
+    "success": "#9bd06f",
+    "warning": "#f3b84e",
+    "danger": "#ff5c47",
+    "info": "accent",
+    "kinds": {
+      "lecture": "#9fc6e6",
+      "commande": "#d6aaff",
+      "modif": "#ffb24d",
+      "recherche": "#a9d98c",
+      "agent": "#ff93a6"
+    },
+    "addBg": "#1f2f17",
+    "addFg": "#a7e07f",
+    "delBg": "#3a1712",
+    "delFg": "#ff9b88",
+    "code": "#0d0b09"
+  },
+  "drapeaux": {
+    "boot": true,
+    "decor": true,
+    "lueur": true,
+    "balayage": false,
+    "effets": true,
+    "sons": true,
+    "musique": true
+  },
+  "textes": {
+    "statut": {
+      "pret": "FEU PRÊT",
+      "travail": "À L’ENCLUME",
+      "attente": "VOTRE SCEAU",
+      "erreur": "MÉTAL FÊLÉ"
+    },
+    "codes": {
+      "laterale": "✦ REGISTRES",
+      "centre": "✦ ATELIER",
+      "activite": "✦ CHRONIQUE"
+    },
+    "verrou": "À LA FORGE",
+    "lectures": [
+      [
+        "FOYER",
+        "{statut}"
+      ],
+      [
+        "COUPS",
+        "{actions}"
+      ],
+      [
+        "DURÉE",
+        "{duree}"
+      ],
+      [
+        "LIEN",
+        "{lien}"
+      ]
+    ],
+    "salut": {
+      "titre": "FORGE // le feu est prêt",
+      "sous": "Quelle œuvre forgeons-nous aujourd’hui ?",
+      "brief": "COMMANDE"
+    },
+    "celebration": {
+      "tests": [
+        "ŒUVRE FORGÉE !",
+        "TOUTES LES ÉPREUVES RÉUSSIES"
+      ],
+      "fin": [
+        "ŒUVRE FORGÉE !",
+        "LE MÉTAL REFROIDIT"
+      ]
+    },
+    "boot": {
+      "titre": "FORGE // ON ATTISE LE FEU",
+      "lignes": [
+        [
+          "SOUFFLET",
+          "EN MARCHE"
+        ],
+        [
+          "BRAISES",
+          "ROUGES"
+        ],
+        [
+          "ENCLUME",
+          "PRÊTE"
+        ]
+      ]
+    },
+    "decode": null,
+    "jauge": "segments",
+    "inviteSons": "Faire chanter l’enclume et le soufflet ?",
+    "aideAccent": "La couleur des braises et du métal chauffé."
+  },
+  "apercu": "<i class=\"ap-pierre\"></i><i class=\"ap-braises\"><b></b><b></b><b></b><b></b><b></b></i><i class=\"ap-parchemin\">FORGE<em>le feu est prêt</em></i><i class=\"ap-enclume\"></i>",
+  "credits": [
+    "Glyphes d’état originaux, dans l’esprit des runes (aucune rune réelle reprise)",
+    "Polices : Cinzel, Cinzel Decorative, Alegreya, JetBrains Mono (OFL 1.1, voir page/polices/LICENCES.md)"
+  ],
+  "contrastesLocaux": [
+    [
+      "Parchemin : texte",
+      "#2b1d10",
+      "#efe1bf"
+    ],
+    [
+      "Parchemin : texte, bord sombre",
+      "#2b1d10",
+      "#ddc796"
+    ],
+    [
+      "Parchemin : gris",
+      "#5a4430",
+      "#ddc796"
+    ],
+    [
+      "Parchemin : encre rouge",
+      "#8a3407",
+      "#ddc796"
+    ],
+    [
+      "Parchemin : code",
+      "#2b1d10",
+      "#e4d1a6"
+    ]
+  ],
+  "hologramme": {"noeud": "accent", "dossier": "texte", "lien": "accent2", "lienOpacite": 0.2, "lueur": 0.9, "fusion": "additive", "forme": "lueur", "decor": ["etoiles"], "rotation": 0.03}
+}

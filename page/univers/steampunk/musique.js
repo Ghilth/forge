@@ -1,0 +1,41 @@
+// Steampunk — piano façon ragtime (main gauche « oum-pa », main droite syncopée), cuivres en appels, tic-tac des
+// engrenages (fa majeur, 96 bpm). Dominantes secondaires pour la couleur 1900.
+export default {
+  titre: 'Salle des machines, 1899',
+  tempo: 96,
+  swing: 0.05,
+  tonique: 'F2',
+  mode: 'ionien',
+  progressions: [[1, '6M', 2, 5], [1, '3M', 6, '2M'], [4, 1, '2M', 5], [1, 4, 5, 1]],
+  instruments: {
+    piano: { type: 'pince', onde: 'triangle', harmoniques: [[1, 1], [2, 0.45], [3, 0.2], [4, 0.08]], decroissance: 1.6, brillance: 4200, q: 0.8,
+      gain: 0.1, reverb: 0.25, pan: 0.15, flottement: 3 },
+    pianoGrave: { type: 'pince', onde: 'triangle', harmoniques: [[1, 1], [2, 0.5], [3, 0.15]], decroissance: 1.2, brillance: 2000,
+      gain: 0.13, reverb: 0.2, pan: -0.15 },
+    cuivres: { type: 'synth', ondes: ['sawtooth', 'sawtooth'], desaccord: 6, gain: 0.05, env: { a: 0.04, d: 0.15, s: 0.7, r: 0.15 },
+      filtre: { type: 'lowpass', f: 700, env: 1400, duree: 0.2, q: 1.5 }, vibrato: { f: 5, prof: 5 }, reverb: 0.35 },
+    tic: { type: 'bruit', filtre: { type: 'highpass', f: 3200, q: 2 }, duree: 0.018, gain: 0.07, pan: 0.3 },
+    tac: { type: 'bruit', filtre: { type: 'bandpass', f: 1300, q: 3 }, duree: 0.025, gain: 0.06, pan: -0.3 },
+    vapeur: { type: 'nappe', bruit: 'blanc', filtre: { type: 'bandpass', f: 3500, q: 0.8 }, gain: 0.025, attaque: 1.5 },
+    soufflet: { type: 'tambour', f: 55, duree: 0.3, gain: 0.12 },
+  },
+  couches: {
+    oum: { type: 'basse', instrument: 'pianoGrave', motifs: ['1.......5.......', '1.......8.......', '5.......1.......'], centre: 'F2', vel: 0.85, legato: 0.6 },
+    pa: { type: 'accords', instrument: 'piano', motif: '....x.......x...', notes: 3, centre: 'A3', legato: 0.5, vel: 0.6 },
+    droite: { type: 'melodie', instrument: 'piano', densite: 0.42, mesures: 2, centre: 'C5', vel: 0.8, legato: 0.8 },
+    cuivres: { type: 'accords', instrument: 'cuivres', motifs: ['..x....x..x.....', 'x-..x-..........', '......x-x-......'], notes: 3, centre: 'F4', legato: 0.8, vel: 0.65, proba: 0.9 },
+    tic: { type: 'rythme', instrument: 'tic', motif: 'X.......X.......', vel: 0.7 },
+    tac: { type: 'rythme', instrument: 'tac', motif: '....x.......x...', vel: 0.7 },
+    vapeur: { type: 'rythme', instrument: 'vapeur', motifs: ['................', '............x---', '................'], chaque: 4, decalage: 3 },
+    soufflet: { type: 'rythme', instrument: 'soufflet', motif: 'x.......x.......', vel: 0.6 },
+  },
+  sections: [
+    { nom: 'Mise en pression', mesures: 4, couches: ['tic', 'tac', 'soufflet'] },
+    { nom: 'Rag des engrenages', mesures: 16, couches: ['oum', 'pa', 'droite', 'tic', 'tac'], facultatives: ['vapeur'] },
+    { nom: 'Fanfare', mesures: 8, couches: ['oum', 'pa', 'cuivres', 'tic', 'tac', 'soufflet'] },
+    { nom: 'Second thème', mesures: 16, couches: ['oum', 'pa', 'droite', 'tic', 'tac'], facultatives: ['cuivres', 'vapeur'], progression: 1 },
+    { nom: 'Relâche', mesures: 8, couches: ['pa', 'tic', 'tac', 'vapeur'], facultatives: ['droite'] },
+  ],
+  effets: { reverb: { duree: 1.6, niveau: 0.4 }, delai: { temps: 0.5, retour: 0.2, niveau: 0.15 } },
+  gain: 1.75,
+};
