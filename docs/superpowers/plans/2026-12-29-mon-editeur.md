@@ -134,7 +134,7 @@ mon-editeur/
 - Produces: `traduire(ligne: string): EvenementUI[]`, avec `EvenementUI` =
   - `{type:'init', sessionId}`
   - `{type:'texte', delta}` (morceau de réponse en cours) / `{type:'message', texte}` (message assistant complet)
-  - `{type:'outil', id, parent: string|null, nom, resume, entree}` — `resume` lisible en français : « Lu fichier.py », « Commande : pytest », « Modifié quiz.py », « Cherché « x » », « Sous-agent : <description> », sinon le nom de l'outil
+  - `{type:'outil', id, parent: string|null, nom, resume, entree}` — `resume` lisible en français : « Lu fichier.py », « Commande : pytest », « Modifié panier.py », « Cherché « x » », « Sous-agent : <description> », sinon le nom de l'outil
   - `{type:'resultat-outil', id, parent, ok: boolean, sortie: string, diff: DiffUI|null}` ; `DiffUI = {fichier, lignes: {genre:'+'|'-'|' ', texte}[]}` construit depuis `structuredPatch` (ou `old_string`/`new_string` en repli)
   - `{type:'fin', ok, cout?: number, erreur?: string}` (message `result`)
   - `[]` pour toute ligne vide, non JSON ou de type inconnu

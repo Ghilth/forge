@@ -136,7 +136,7 @@ rien à installer ; la voix part chez Google ou Microsoft), la dictée locale Wh
 ┌──────────────┬───────────────────────────────┬─────────────────────────┐
 │ Projet ▾     │ Conversation                  │ Ce que fait Claude      │
 │ mon-projet     │                               │ 📄 Lu  cours_service.py  │
-│              │ Vous : corrige le bug du quiz │ 🔎 Cherché « tirage »    │
+│              │ Vous : corrige le bug du code│ 🔎 Cherché « promo »     │
 │ Historique   │ Claude : J'ai trouvé…         │ ▶ pytest -k quiz   ✓    │
 │ • Bug panier │                               │ ✏️ panier.js             │
 │ • Cours PDF  │ ┌ Autoriser cette commande ? ┐│   - ancienne ligne      │
