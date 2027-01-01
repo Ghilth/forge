@@ -1,12 +1,19 @@
 # FORGE
 
-**Travaillez avec Claude Code sans terminal.** FORGE est une petite application Windows qui ouvre Claude Code dans
-une vraie fenêtre : vous écrivez (ou parlez), vous voyez en direct, en français simple, ce que Claude lit, modifie
-et lance, et rien de sensible ne se fait sans votre accord. Tout reste sur votre ordinateur.
+**Travailler avec Claude Code sans terminal, et y prendre plaisir.** FORGE est une petite application Windows qui
+ouvre Claude Code dans une vraie fenêtre.
+
+- **Côté sérieux** : vous écrivez (ou parlez), vous voyez en direct, en français simple, ce que Claude lit, modifie
+  et lance, rien de sensible ne se fait sans votre accord, et tout reste sur votre ordinateur.
+- **Côté plaisir** : FORGE est né d'une envie toute simple, « avoir du fun quand je travaille, me sentir comme Iron
+  Man ». Vous choisissez votre univers (cockpit holographique, néons cyberpunk, synthwave, jeu vidéo 8-bit, jardin
+  zen…), vous lancez sa musique, et chaque demande devient une mission qui fait monter votre armure de niveau.
 
 ![FORGE au travail : la conversation au centre, une carte demande l'autorisation de lancer « git push origin main », et le panneau de droite résume ce que Claude a fait (fichiers lus, recherche, modifications, tests réussis)](docs/images/conversation-autorisation.png)
 
 ## Ce que fait FORGE
+
+**Pour travailler sereinement**
 
 - **Une fenêtre à elle**, sans terminal : double-clic sur l'icône, FORGE s'ouvre (Microsoft Edge en mode application).
 - **Cartes d'autorisation** : chaque commande sensible est montrée en entier, avec un niveau (Lecture, À vérifier,
@@ -14,17 +21,68 @@ et lance, et rien de sensible ne se fait sans votre accord. Tout reste sur votre
 - **« Ce que fait Claude »** : lectures, recherches, modifications (avec les lignes changées), commandes et tests,
   expliqués en mots simples.
 - **Rapport de mission** à la fin de chaque demande : ce qui a changé, tests, autorisations, durée.
-- **Voix** : dictée et mode **mains libres** (« Forge, … »), reconnus sur l'ordinateur une fois le modèle vocal
-  installé.
-- **Hologramme 3D** du projet, qui s'allume là où Claude travaille.
-- **Pièces jointes** : images et captures d'écran (Ctrl+V), fichiers.
-- **Projets** : « Ouvrir un dossier… », « Nouveau projet… », historique des conversations de chaque projet.
-- **Univers** au choix (science-fiction, fun, ou **Sobre** façon éditeur de code), musique, missions et trophées.
+- **100 % local** : FORGE n'écoute que votre ordinateur et n'envoie rien sur Internet ; seul Claude Code parle aux
+  serveurs d'Anthropic, comme dans un terminal.
+- **Pièces jointes** (images, captures d'écran avec Ctrl+V, fichiers) et **projets** (« Ouvrir un dossier… »,
+  « Nouveau projet… », historique des conversations de chaque projet).
+
+**Pour s'amuser en travaillant**
+
+- **13 univers** qui changent tout d'un coup : couleurs, formes, polices, décor animé, sons, célébrations, textes ;
+  chacun a sa propre musique. Science-fiction (Hologramme HUD, Cyberpunk néon, Station spatiale, Terminal rétro), Fun
+  (Afrofuturisme béninois, Forge médiévale, Synthwave années 80, Jeu vidéo pixel 8-bit), Calme (Jardin zen, Abysses
+  océaniques, Steampunk, Café lofi), et **Sobre**, façon éditeur de code (Dark Modern, Light Modern et 11 autres
+  thèmes), pour les jours où l'on veut de la simplicité.
+- **Musique** : celle de votre univers, créée en direct par FORGE ; la **radio FORGE**, des morceaux libres vérifiés
+  et crédités (lofi, jazz, piano, chiptune, synthwave…) ; ou **votre propre dossier** de musique. Coupée par défaut.
+- **Missions, armure et trophées** : chaque demande est une mission qui rapporte de l'XP ; votre armure monte de
+  **Mark I** à **Mark L**, votre série de jours brille comme une flamme, et 30 trophées attendent d'être décrochés.
+- **Allumage et célébrations** : une séquence de démarrage dans les univers de science-fiction et fun, un réacteur
+  (ou une enclume, un ensō…) qui s'anime quand Claude travaille, une célébration quand les tests passent ou qu'un
+  palier d'armure tombe.
+- **Hologramme 3D** du projet, qui s'allume là où Claude lit et modifie.
+- **Voix** : dictée et mode **mains libres** (« Forge, musique », « Forge, univers zen », ou une demande pour
+  Claude), reconnus sur l'ordinateur une fois le modèle vocal installé.
+- **Mini-HUD** : une petite fenêtre toujours au premier plan pour garder Claude à l'œil pendant que vous faites autre
+  chose, et y répondre aux autorisations.
+
+## Travailler en s'amusant
+
+La même conversation, dans six des treize univers. Tout se règle dans **Personnaliser** (ou à la voix : « Forge,
+univers synthwave ») ; le texte reste lisible partout, et **Sobre** est là quand vous préférez un éditeur de code tout
+simple.
 
 | | |
 |---|---|
-| ![Premier lancement : l'accueil de FORGE propose « Ouvrir un dossier… » et « Nouveau projet… »](docs/images/accueil-premier-lancement.png) | ![Rapport de mission : résultat, durée, fichiers modifiés, tests verts, autorisations demandées et accordées](docs/images/rapport-de-mission.png) |
-| ![La même conversation dans l'univers « Sobre », façon éditeur de code](docs/images/mode-sobre.png) | ![Personnaliser : choix de l'univers (Sobre, Hologramme HUD, Cyberpunk néon, Station spatiale, Terminal rétro…)](docs/images/personnaliser.png) |
+| ![La conversation de démonstration dans l'univers « Cyberpunk néon » : rose néon, cadres biseautés, ville sous la pluie en fond](docs/images/univers-cyberpunk.png) | ![La même conversation dans « Synthwave années 80 » : fond violet, grille de néon et titres en italique rose](docs/images/univers-synthwave.png) |
+| ![La même conversation dans « Afrofuturisme béninois » : nuit d'indigo, bronze et or, frises de motifs d'appliqué](docs/images/univers-afrofutur.png) | ![La même conversation dans « Jeu vidéo pixel 8-bit » : boîtes de dialogue de jeu de rôle et police pixelisée](docs/images/univers-pixel.png) |
+| ![La même conversation dans « Jardin zen » : papier de riz clair, un ensō à la place de l'avatar de Claude, accents rouges](docs/images/univers-zen.png) | ![La même conversation dans « Café lofi » : tons café, crème et caramel, titres manuscrits](docs/images/univers-cafe.png) |
+
+**La musique.** Un clic sur le titre (ou la note) du lecteur ouvre **Que voulez-vous écouter ?** : la musique de
+votre univers (synthétisée en direct, aucun fichier, aucun droit ; « Suivant » tire une autre variation), la radio
+FORGE (douze morceaux du domaine public ou sous Creative Commons, vérifiés sur leur page d'origine, auteurs affichés
+dans « Qui a fait ces morceaux ? ») ou vos propres fichiers. La musique baisse toute seule quand FORGE vous parle ou
+affiche une alerte.
+
+**La personnalisation.** Au-delà de l'univers : couleur principale, clair ou sombre, fond d'écran (dégradé ou votre
+image), taille du texte, polices, animations, sons. Vos réglages s'enregistrent comme thèmes, à exporter et importer ;
+et un univers entier n'est qu'un dossier, que l'on peut copier pour créer le sien ([docs/univers.md](docs/univers.md)).
+
+**La progression.** Une mission réussie rapporte de l'XP (plafonnée, pour que cela reste un jeu et pas une course),
+les paliers d'armure sont célébrés par l'univers, et la **Salle des trophées** garde quelques surprises cachées. Parmi
+les trophées visibles : Oiseau de nuit, Explorateur (les 13 univers), DJ (trois sources de musique)… Tout peut se
+masquer dans Personnaliser, sans rien perdre.
+
+| | |
+|---|---|
+| ![Le panneau « Que voulez-vous écouter ? » : la musique de mon univers, la radio FORGE ou ma musique, avec le volume et les options](docs/images/musique.png) | ![Personnaliser, section Ambiance : les univers rangés par famille, Science-fiction puis Fun, avec leur aperçu](docs/images/personnaliser-univers.png) |
+| ![La Salle des trophées : trois trophées obtenus après la première mission, les autres verrouillés avec leur progression](docs/images/trophees.png) | ![Rapport de mission : résultat, durée, fichiers modifiés, tests verts, autorisations demandées et accordées, XP gagnée](docs/images/rapport-de-mission.png) |
+
+Et le reste de FORGE :
+
+| | |
+|---|---|
+| ![Premier lancement : l'accueil de FORGE propose « Ouvrir un dossier… » et « Nouveau projet… »](docs/images/accueil-premier-lancement.png) | ![La même conversation dans l'univers « Sobre », façon éditeur de code](docs/images/mode-sobre.png) |
 
 ![L'hologramme 3D d'un petit projet de site web : dossiers et fichiers reliés autour d'un socle lumineux](docs/images/hologramme-3d.png)
 
@@ -319,7 +377,9 @@ utilisées d'abord : Ambiance (univers), Couleurs (« Couleur principale — la 
 actifs »), Clair ou sombre et Fond d'écran (« Sobre »), Texte, Disposition, Animations et alertes, Sons et musique,
 Voix, Missions, Autorisations, Mes thèmes. Chaque réglage a un nom simple et une ligne d'explication ; les réglages
 rares sont repliés sous **Plus d'options**. Le tiroir reste ouvert, à la même place, pendant qu'on essaie (avant, un
-interrupteur faisait « disparaître » son contenu). Univers rangés par famille — Science-fiction (Hologramme HUD, Cyberpunk néon, Station spatiale, Terminal rétro), Fun (Afrofuturisme béninois, Forge médiévale, Synthwave années 80, Jeu vidéo pixel 8-bit), ou Sobre, façon éditeur de code (Dark Modern, Light Modern et 11 autres thèmes), couleur d'accent, fond (dégradé, image à vous), matière, texte, disposition, animations (allumage, décor, célébrations), sons et voix (coupés par défaut), alertes (notifications Windows, mini-HUD automatique : coupées par défaut). Tout est gardé sur cet ordinateur ; vos thèmes s'enregistrent, s'exportent et s'importent.
+interrupteur faisait « disparaître » son contenu). Univers rangés par famille — Science-fiction (Hologramme HUD, Cyberpunk néon, Station spatiale, Terminal rétro), Fun (Afrofuturisme béninois, Forge médiévale, Synthwave années 80, Jeu vidéo pixel 8-bit), Calme (Jardin zen, Abysses océaniques, Steampunk, Café lofi), ou Sobre, façon éditeur de code (Dark Modern, Light Modern et 11 autres thèmes), couleur d'accent, fond (dégradé, image à vous), matière, texte, disposition, animations (allumage, décor, célébrations), sons et voix (coupés par défaut), alertes (notifications Windows, mini-HUD automatique : coupées par défaut). Tout est gardé sur cet ordinateur ; vos thèmes s'enregistrent, s'exportent et s'importent.
+
+![Personnaliser : recherche d'un réglage et choix de l'univers (Sobre, Hologramme HUD, Cyberpunk néon, Station spatiale, Terminal rétro…)](docs/images/personnaliser.png)
 
 ## Historique
 

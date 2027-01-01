@@ -133,6 +133,37 @@ try {
   await ouvrir('univers=hud&onglet=hologramme&holo=plein');
   await dodo(3000);
   await capturer('hologramme-3d');
+
+  // 7. La même conversation dans d'autres univers, un peu plus petite (galerie du README, moins de 400 Ko chacune).
+  await cdp('Emulation.setDeviceMetricsOverride', { width: 1200, height: 750, deviceScaleFactor: 1, mobile: false });
+  const SANS_BANNIERES = "(() => { const s = document.createElement('style'); s.textContent = '.banniere-trophee { display: none !important; }'; document.head.append(s); })()";
+  for (const u of ['cyberpunk', 'synthwave', 'afrofutur', 'pixel', 'zen', 'cafe']) {
+    await ouvrir(`univers=${u}`);
+    await attendreQue("document.querySelector('details.rapport')");
+    await js(SANS_BANNIERES);
+    await dodo(1200);
+    await capturer(`univers-${u}`);
+  }
+  await cdp('Emulation.setDeviceMetricsOverride', { width: LARGEUR, height: HAUTEUR, deviceScaleFactor: 1, mobile: false });
+
+  // 8. Le panneau de musique « Que voulez-vous écouter ? ».
+  await ouvrir('univers=synthwave&musique=1');
+  await js(SANS_BANNIERES);
+  await dodo(800);
+  await capturer('musique');
+
+  // 9. Personnaliser, à la hauteur du choix des univers rangés par famille, puis des couleurs.
+  await ouvrir('univers=afrofutur&drawer=1&section=univers');
+  await js(SANS_BANNIERES);
+  await js(`document.querySelector('.famille-univers[aria-label="Science-fiction"] .famille-titre')?.scrollIntoView({ block: 'start' })`);
+  await dodo(800);
+  await capturer('personnaliser-univers');
+
+  // 10. La salle des trophées après la mission de démonstration.
+  await ouvrir('univers=hud&missions=trophees');
+  await js(SANS_BANNIERES);
+  await dodo(1200);
+  await capturer('trophees');
 } finally {
   try { ws?.close(); } catch { /* fermé */ }
   edge.kill();

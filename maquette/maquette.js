@@ -132,72 +132,75 @@
 
   // ───────── Fausses données ─────────
   const HISTORIQUE = [
-    { groupe: "Aujourd'hui", titre: 'Bug du tirage des quiz', quand: 'il y a 2 min', app: true, id: 'h1' },
+    { groupe: "Aujourd'hui", titre: 'Bug du code promo du panier', quand: 'il y a 2 min', app: true, id: 'h1' },
     { groupe: "Aujourd'hui", titre: "Traduire la page d'accueil", quand: 'il y a 3 h', app: false, id: 'h2' },
-    { groupe: 'Hier', titre: "Ajouter l'export CSV des classes", quand: 'hier, 17:40', app: true, id: 'h3' },
+    { groupe: 'Hier', titre: "Ajouter l'export CSV des commandes", quand: 'hier, 17:40', app: true, id: 'h3' },
     { groupe: 'Hier', titre: 'Pourquoi le serveur redémarre ?', quand: 'hier, 10:12', app: false, id: 'h4' },
     { groupe: 'Cette semaine', titre: 'Graphique des ventes du mois', quand: 'lundi', app: true, id: 'h5' },
     { groupe: 'Cette semaine', titre: 'Revoir le README', quand: 'dimanche', app: true, id: 'h6' },
   ];
 
   const DIFF = {
-    fichier: 'backend/app/services/quiz_service.py',
+    fichier: 'src/panier.js',
     morceaux: [
-      { ancien: 86, nouveau: 86, titre: 'async def _questions_du_passage(redis, quiz, apprenant_id):', lignes: [
-        [' ', 'async def _questions_du_passage(redis, quiz, apprenant_id):'],
-        [' ', '    cle = f"quiz:tirage:{quiz.id}:{apprenant_id}"'],
-        ['-', '    tirage = random.sample(quiz.questions, quiz.nb_questions_tirees)'],
-        ['+', '    ids = [q["id"] for q in quiz.questions]'],
-        ['+', '    n = min(quiz.nb_questions_tirees or len(ids), len(ids))'],
-        ['+', '    tirage = random.sample(ids, n)'],
-        [' ', '    deja = await redis.set(cle, json.dumps(tirage), nx=True, ex=DUREE)'],
+      { ancien: 42, nouveau: 42, titre: 'export function appliquerCode(panier, code) {', lignes: [
+        [' ', 'export function appliquerCode(panier, code) {'],
+        [' ', '  const remise = REMISES[code.trim().toUpperCase()];'],
+        ['-', '  panier.remises.push(remise);'],
+        ['+', '  if (!remise) return { ok: false, raison: \'code inconnu\' };'],
+        ['+', '  if (panier.remises.some((r) => r.code === remise.code)) return { ok: false, raison: \'déjà utilisé\' };'],
+        ['+', '  panier.remises.push(remise);'],
+        [' ', '  return { ok: true };'],
       ] },
-      { ancien: 131, nouveau: 133, titre: '', lignes: [
-        [' ', '    if deja is None:'],
-        ['+', '        tirage = json.loads(await redis.get(cle))'],
-        [' ', '    return [q for q in quiz.questions if q["id"] in tirage]'],
+      { ancien: 77, nouveau: 79, titre: '', lignes: [
+        [' ', 'export function total(panier) {'],
+        ['-', '  return sousTotal(panier) - panier.remises.reduce((s, r) => s + r.montant, 0);'],
+        ['+', '  return Math.max(0, sousTotal(panier) - panier.remises.reduce((s, r) => s + r.montant, 0));'],
       ] },
     ],
   };
-  const PYTEST = `============================= test session starts =============================
-collected 214 items / 202 deselected / 12 selected
+  const PYTEST = `> mon-site@1.0.0 test
+> node --test
 
-app/tests/test_quiz.py ........                                          [ 66%]
-app/tests/test_quiz_tirage.py ....                                       [100%]
-
-====================== 12 passed, 202 deselected in 3.41s ======================`;
+✔ panier › ajoute un article (1.2ms)
+✔ panier › un code promo ne s'applique qu'une fois (0.8ms)
+✔ panier › un code inconnu est refusé (0.4ms)
+✔ panier › le total n'est jamais négatif (0.3ms)
+ℹ tests 12
+ℹ pass 12
+ℹ fail 0`;
   const GREP = `7 résultats dans 3 fichiers
-app/services/quiz_service.py:88:    tirage = random.sample(quiz.questions, …)
-app/services/quiz_service.py:131:    if deja is None:
-app/services/quiz_service.py:142:def _oublier_passage(redis, quiz_id, apprenant_id):
-app/routers/quiz.py:57:    # tirage mémorisé : recharger ne retire pas
-app/tests/test_quiz_tirage.py:12:def test_tirage_stable_au_rechargement(client):
-app/tests/test_quiz_tirage.py:31:def test_banque_plus_petite_que_le_tirage(client):
-app/tests/test_quiz_tirage.py:48:def test_soumission_efface_le_tirage(client):`;
+src/panier.js:42:export function appliquerCode(panier, code) {
+src/panier.js:44:  panier.remises.push(remise);
+src/panier.js:77:export function total(panier) {
+src/caisse.js:18:  const r = appliquerCode(panier, champCode.value);
+src/caisse.js:31:  afficherTotal(total(panier));
+tests/panier.test.js:12:test('un code promo ne s\'applique qu\'une fois', () => {
+tests/panier.test.js:27:test('le total n\'est jamais négatif', () => {`;
 
   const scenarioActions = () => [
-    { id: 'a1', type: 'lecture', cible: 'backend/app/services/quiz_service.py', sortie: '412 lignes lues', duree: 650 },
-    { id: 'a2', type: 'lecture', cible: 'backend/app/routers/quiz.py', sortie: '186 lignes lues', duree: 500 },
-    { id: 'a3', type: 'lecture', cible: 'backend/app/tests/test_quiz_tirage.py', sortie: '94 lignes lues', duree: 500 },
-    { id: 'a4', type: 'recherche', motif: 'tirage', dans: 'backend/app', sortie: GREP, nb: 7, duree: 700 },
-    { id: 'a5', type: 'agent', but: 'vérifier les autres usages du tirage', sortie: 'Aucun autre endroit ne refait de tirage : revision_service relit les questions par leur id, le schéma QuizResponse ne change pas.', duree: 600,
+    { id: 'a1', type: 'lecture', cible: 'src/panier.js', sortie: '128 lignes lues', duree: 650 },
+    { id: 'a2', type: 'lecture', cible: 'src/caisse.js', sortie: '96 lignes lues', duree: 500 },
+    { id: 'a3', type: 'lecture', cible: 'tests/panier.test.js', sortie: '64 lignes lues', duree: 500 },
+    { id: 'a4', type: 'recherche', motif: 'appliquerCode|total', dans: 'src', sortie: GREP, nb: 7, duree: 700 },
+    { id: 'a5', type: 'agent', but: 'vérifier les autres usages des remises', sortie: 'Aucun autre endroit ne modifie les remises : la caisse passe toujours par appliquerCode, et le récapitulatif de commande relit le total.', duree: 600,
       enfants: [
-        { id: 'a5a', type: 'lecture', cible: 'backend/app/services/revision_service.py', sortie: '238 lignes lues', duree: 600 },
-        { id: 'a5b', type: 'lecture', cible: 'backend/app/schemas/quiz.py', sortie: '121 lignes lues', duree: 500 },
+        { id: 'a5a', type: 'lecture', cible: 'src/recapitulatif.js', sortie: '71 lignes lues', duree: 600 },
+        { id: 'a5b', type: 'lecture', cible: 'src/remises.js', sortie: '38 lignes lues', duree: 500 },
       ] },
-    { id: 'a6', type: 'modif', cible: 'backend/app/services/quiz_service.py', diff: DIFF, duree: 900 },
-    { id: 'a7', type: 'commande', commande: 'pytest -k quiz', dans: 'backend', sortie: PYTEST, resultat: '12 tests réussis', duree: 1700, tests: true },
+    { id: 'a6', type: 'modif', cible: 'src/panier.js', diff: DIFF, duree: 900 },
+    { id: 'a7', type: 'commande', commande: 'npm test', dans: 'mon-site', sortie: PYTEST, resultat: '12 tests réussis', duree: 1700, tests: true },
   ];
 
-  const TEXTE_DEBUT = "Je regarde ça : je commence par lire le service des quiz et ses tests.";
-  const TEXTE_FIN = `J'ai trouvé le bug. Quand un quiz a moins de questions que le nombre à tirer (\`nb_questions_tirees\`), \`random.sample\` plantait. Et un élève qui rechargeait la page recevait parfois un **nouveau** tirage.
+  const TEXTE_DEBUT = "Je regarde ça : je commence par lire le panier, la caisse et leurs tests.";
+  const TEXTE_FIN = `J'ai trouvé le bug. Le même code promo pouvait être saisi plusieurs fois : la remise s'additionnait à chaque clic, et le total pouvait même devenir **négatif**.
 
-Ce que j'ai changé dans \`quiz_service.py\` :
+Ce que j'ai changé dans \`panier.js\` :
 
-- le tirage ne demande jamais plus de questions que la banque n'en contient ;
-- le tirage mémorisé dans Redis est relu au rechargement, au lieu d'en refaire un.
+- un code promo ne s'applique qu'une seule fois, et un code inconnu est refusé ;
+- le total ne descend jamais sous zéro.
 
-Les 12 tests du quiz passent. Je voudrais maintenant envoyer ces changements sur GitHub — j'ai besoin de votre accord.`;
+Les 12 tests passent. Je voudrais maintenant envoyer ces changements sur GitHub — j'ai besoin de votre accord.`;
 
   // ───────── État ─────────
   let actions = [];
@@ -424,8 +427,8 @@ Les 12 tests du quiz passent. Je voudrais maintenant envoyer ces changements sur
 
   async function scenario() {
     viderTout();
-    $('#titre-conv').textContent = 'Bug du tirage des quiz';
-    ajouterVous('Corrige le bug du tirage des quiz et lance les tests', [pieceImage()]);
+    $('#titre-conv').textContent = 'Bug du code promo du panier';
+    ajouterVous('Corrige le bug du code promo du panier et lance les tests', [pieceImage()]);
     const { jeton } = demarrerTravail();
     try {
       await pause(700);
@@ -672,7 +675,7 @@ Les 12 tests du quiz passent. Je voudrais maintenant envoyer ces changements sur
     g.fillStyle = '#f7768e'; g.fillRect(12, 89, 110, 4);
     return (vignetteCache = c.toDataURL('image/png'));
   }
-  const pieceImage = () => ({ id: 'p' + Math.random().toString(36).slice(2, 7), nom: 'erreur-quiz.png', taille: '184 Ko', image: vignette() });
+  const pieceImage = () => ({ id: 'p' + Math.random().toString(36).slice(2, 7), nom: 'erreur-panier.png', taille: '184 Ko', image: vignette() });
   const pieceFichier = () => ({ id: 'p' + Math.random().toString(36).slice(2, 7), nom: 'notes-du-bug.md', taille: '2 Ko' });
   function rendrePieces() {
     const zone = $('#pieces');
@@ -797,8 +800,8 @@ Les 12 tests du quiz passent. Je voudrais maintenant envoyer ces changements sur
   }
   function etatInitial() {
     viderTout();
-    $('#titre-conv').textContent = 'Bug du tirage des quiz';
-    ajouterVous('Corrige le bug du tirage des quiz et lance les tests', [pieceImage()], '14:02');
+    $('#titre-conv').textContent = 'Bug du code promo du panier';
+    ajouterVous('Corrige le bug du code promo du panier et lance les tests', [pieceImage()], '14:02');
     ajouterClaude(TEXTE_DEBUT, { h: '14:02' });
     actions = scenarioActions();
     const fini = (l) => l.forEach((a) => { a.statut = 'ok'; if (a.enfants) fini(a.enfants); });
@@ -816,7 +819,7 @@ Les 12 tests du quiz passent. Je voudrais maintenant envoyer ces changements sur
     const sugg = [
       ['lightbulb', 'Explique-moi ce projet'],
       ['wrench', 'Corrige les tests qui échouent'],
-      ['search', 'Où est gérée la connexion des élèves ?'],
+      ['search', 'Où est gérée la connexion des clients ?'],
       ['branch', "Résume ce qui a changé depuis hier"],
     ];
     const salut = Effets.salutation(); // null dans « Sobre »

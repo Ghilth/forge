@@ -141,6 +141,11 @@ Vous préférez une apparence plus calme ? **Personnaliser** > univers **Sobre**
 
 ![L'univers « Sobre »](images/mode-sobre.png)
 
+Envie au contraire de vous amuser en travaillant ? **Personnaliser** > **Ambiance** : choisissez votre univers
+(Cyberpunk néon, Synthwave, Afrofuturisme béninois, Jeu vidéo pixel 8-bit, Jardin zen…), puis cliquez sur la note du
+lecteur de musique, en haut, pour lancer la musique de cet univers ou la radio FORGE. Chaque demande réussie fait
+monter votre armure, de Mark I à Mark L.
+
 ## 8. (Facultatif) La voix sur l'ordinateur
 
 Pour dicter ou parler à FORGE (« Forge, … ») **sans que le son quitte l'ordinateur** : **Personnaliser** > **Voix** >
