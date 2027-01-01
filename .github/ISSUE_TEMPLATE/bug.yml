@@ -1,0 +1,40 @@
+name: Signaler un bug
+description: Quelque chose ne marche pas comme prévu
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: "Merci de prendre le temps de signaler ce problème ! N'écrivez ici aucun mot de passe ni donnée personnelle."
+  - type: textarea
+    id: quoi
+    attributes:
+      label: Que s'est-il passé ?
+      description: Décrivez le problème en quelques phrases.
+    validations:
+      required: true
+  - type: textarea
+    id: etapes
+    attributes:
+      label: Comment le reproduire ?
+      placeholder: "1. J'ouvre FORGE\n2. Je clique sur…\n3. …"
+    validations:
+      required: true
+  - type: textarea
+    id: attendu
+    attributes:
+      label: Qu'attendiez-vous ?
+  - type: input
+    id: windows
+    attributes:
+      label: Version de Windows
+      placeholder: "Windows 11 23H2"
+  - type: input
+    id: univers
+    attributes:
+      label: Univers utilisé
+      placeholder: "Hologramme HUD, Sobre…"
+  - type: textarea
+    id: captures
+    attributes:
+      label: Captures d'écran ou message d'erreur
+      description: Vous pouvez coller une image directement ici. Cachez les chemins ou noms personnels.

@@ -419,9 +419,9 @@ strict, car l'usage commercial n'est pas libre.
 
 - **Gratuit** pour un usage personnel, éducatif (écoles, universités, élèves), associatif (associations à but non
   lucratif) et pour la recherche.
-- **Utilisation commerciale** (vendre FORGE, l'intégrer dans un produit ou un service payant, l'utiliser dans une
-  entreprise à but lucratif) : elle demande l'accord de l'auteur et une licence payante. Contactez-moi via GitHub :
-  https://github.com/Ghilth
+- **Pas d'utilisation commerciale** : personne ne peut vendre FORGE, l'intégrer dans un produit ou un service payant,
+  ni l'utiliser dans une entreprise à but lucratif. FORGE n'est pas à vendre : c'est un projet à partager.
+- **Contributions bienvenues** : voir [CONTRIBUTING.md](CONTRIBUTING.md).
 - En partageant FORGE (modifié ou non), gardez le fichier `LICENSE.md` et sa ligne « Required Notice ».
 
 Les composants d'autres auteurs livrés avec FORGE gardent leur propre licence : polices (SIL Open Font License,

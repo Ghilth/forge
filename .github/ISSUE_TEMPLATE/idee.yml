@@ -1,0 +1,21 @@
+name: Proposer une idée
+description: Une fonction, un univers, une amélioration
+labels: [idée]
+body:
+  - type: textarea
+    id: idee
+    attributes:
+      label: Votre idée
+      description: Qu'aimeriez-vous pouvoir faire avec FORGE ?
+    validations:
+      required: true
+  - type: textarea
+    id: pourquoi
+    attributes:
+      label: Pourquoi ?
+      description: Dans quelle situation cela vous aiderait-il ?
+  - type: textarea
+    id: exemple
+    attributes:
+      label: Un exemple ou une image
+      description: Un croquis, une capture d'un autre logiciel… tout ce qui aide à comprendre.
